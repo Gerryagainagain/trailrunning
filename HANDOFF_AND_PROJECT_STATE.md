@@ -1,6 +1,6 @@
 # 🏃‍♂️ RUNNING GUIDE – HANDOFF & PROJECT STATE DOCUMENT
 
-**Document Version:** 12.20 (Wetter- & Ausrüstungs-Briefing 7G-HM auf 3 °C & Sonne kalibriert · v12.20)  
+**Document Version:** 12.21 (Schuh-Empfehlung im 7G-HM Briefing entfernt · v12.21)  
 **Last Updated:** November 29, 2026  
 **Repository:** `https://github.com/Gerryagainagain/trailrunning.git`  
 **Live Application URLs:**
@@ -19,7 +19,10 @@
 
 ---
 
-## 📌 1. Project Overview & Release Freeze State (v12.20)
+## 📌 1. Project Overview & Release Freeze State (v12.21)
+
+- **7G-HM Briefing bereinigt (v12.21):**
+  - Schuhe komplett aus dem Ausrüstungs-Briefing entfernt (keine überflüssigen Angaben).
 
 - **7G-HM Briefing an Witterung angepasst (v12.20):**
   - Startzeit auf **09:50 Uhr (Startgruppe 2)** synchronisiert.
