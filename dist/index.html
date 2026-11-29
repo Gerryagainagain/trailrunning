@@ -16,8 +16,8 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="tokens.css?v=12.26">
-  <link rel="stylesheet" href="styles.css?v=12.26">
+  <link rel="stylesheet" href="tokens.css?v=12.27">
+  <link rel="stylesheet" href="styles.css?v=12.27">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -1546,7 +1546,7 @@
       right: auto;
       bottom: auto;
       width: min(980px, 92vw);
-      max-height: 90vh;
+      max-height: 88vh;
       background: #111218;
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-top: 1px solid rgba(255, 255, 255, 0.28);
@@ -1562,8 +1562,8 @@
       display: flex;
       flex-direction: column;
       overflow-y: auto;
-      padding: 2.2rem 2.4rem;
-      gap: 1.4rem;
+      padding: 1.35rem 1.75rem 1.6rem;
+      gap: 0.85rem;
       box-sizing: border-box;
     }
 
@@ -1571,45 +1571,45 @@
     .metrics-bar-5 {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 12px;
+      gap: 8px;
       background: rgba(255, 255, 255, 0.025);
       border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 18px;
-      padding: 20px 22px;
-      margin-bottom: 20px;
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 0;
     }
     .metric-cell {
       text-align: left;
     }
     .metric-num {
-      font-size: 42px;
+      font-size: 28px;
       font-weight: 900;
       line-height: 1;
-      letter-spacing: -2px;
+      letter-spacing: -1px;
       font-variant-numeric: tabular-nums;
       color: #FFFFFF;
     }
     .metric-sub {
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 800;
       letter-spacing: 0.8px;
       text-transform: uppercase;
       color: rgba(255, 255, 255, 0.45);
-      margin-top: 6px;
+      margin-top: 3px;
     }
 
     .map-frame {
       position: relative;
       background: #000000;
       border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 18px;
+      border-radius: 14px;
       overflow: hidden;
-      margin-bottom: 22px;
+      margin-bottom: 0;
     }
     .map-img {
       width: 100%;
       height: auto;
-      max-height: 420px;
+      max-height: clamp(200px, 24vh, 260px);
       object-fit: cover;
       object-position: center bottom;
       display: block;
@@ -1767,20 +1767,43 @@
       pointer-events: auto;
     }
 
-    .race-drawer-header {
+    .race-drawer-top-bar {
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
       align-items: center;
-      padding-bottom: 0.75rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      gap: 12px;
+      width: 100%;
+      min-height: 34px;
+      padding-bottom: 0.25rem;
+    }
+
+    .race-drawer-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .race-drawer-title {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-white);
+      line-height: 1.15;
+      margin: 0;
     }
 
     .race-drawer-close {
       background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       color: var(--text-secondary);
       width: 32px;
       height: 32px;
+      min-width: 32px;
+      min-height: 32px;
       border-radius: 50%;
       cursor: pointer;
       display: flex;
@@ -1789,27 +1812,19 @@
       font-size: 0.95rem;
       line-height: 1;
       transition: all 0.15s ease;
+      flex-shrink: 0;
     }
 
     .race-drawer-close:hover {
-      background: rgba(255, 255, 255, 0.20);
+      background: rgba(255, 255, 255, 0.22);
       color: var(--text-white);
       transform: scale(1.08);
     }
 
-    .race-drawer-hero {
+    .race-drawer-hero-meta {
       display: flex;
       flex-direction: column;
-      gap: 0.4rem;
-    }
-
-    .race-drawer-title {
-      font-family: var(--font-display);
-      font-size: 1.65rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text-white);
-      line-height: 1.15;
+      gap: 0.35rem;
     }
 
     .race-drawer-subtitle {
@@ -3005,16 +3020,18 @@
   <div class="race-drawer-backdrop" id="raceDrawerBackdrop" onclick="closeRaceDrawer()"></div>
   
   <aside class="race-drawer" id="raceDrawer" aria-label="Wettkampf-Briefing">
-    <div class="race-drawer-header">
+    <div class="race-drawer-top-bar">
+      <div class="race-drawer-title-wrap">
+        <h2 class="race-drawer-title" id="drawerTitle">—</h2>
+        <a id="drawerOrganizerLink" class="race-drawer-org-btn" target="_blank" rel="noopener noreferrer" style="display:none;">Ausschreibung ↗</a>
+      </div>
       <button class="race-drawer-close" onclick="closeRaceDrawer()" aria-label="Schließen">✕</button>
     </div>
 
-    <div class="race-drawer-hero">
-      <h2 class="race-drawer-title" id="drawerTitle">—</h2>
-      <div class="race-drawer-subtitle" id="drawerSubtitle">—</div>
-      <div class="race-drawer-target-pill" id="drawerTargetPill">—</div>
+    <div class="race-drawer-hero-meta" id="drawerHeroMeta">
+      <div class="race-drawer-subtitle" id="drawerSubtitle" style="display:none;">—</div>
+      <div class="race-drawer-target-pill" id="drawerTargetPill" style="display:none;">—</div>
       <div class="race-drawer-actions">
-        <a id="drawerOrganizerLink" class="race-drawer-org-btn" target="_blank" rel="noopener noreferrer" style="display:none;">Offizielle Ausschreibung ↗</a>
         <a id="drawerRouteLink" class="race-drawer-route-btn" target="_blank" rel="noopener noreferrer" style="display:none;">Komoot Strecken-Route ↗</a>
       </div>
     </div>
@@ -4458,6 +4475,9 @@
       }
 
       let contentHtml = '';
+      const metaEl = document.getElementById('drawerHeroMeta');
+      if (metaEl) metaEl.style.display = b.useCockpit ? 'none' : 'flex';
+
       if (b.useCockpit) {
         if (subEl) subEl.style.display = 'none';
         if (pillEl) pillEl.style.display = 'none';
