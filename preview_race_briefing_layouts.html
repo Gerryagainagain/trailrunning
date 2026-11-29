@@ -503,32 +503,25 @@
       display: none !important;
     }
 
-    .apple-window-wrap {
-      background: radial-gradient(120% 120% at 50% 0%, rgba(64, 156, 255, 0.22) 0%, rgba(10, 16, 26, 0.95) 100%), #0A0D14;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 28px;
-      padding: 32px 32px 40px;
-      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.9);
-      position: relative;
-    }
-
-    /* macOS Window Shell - Strikte einheitliche Höhe gegen Layout-Shifts */
+    /* macOS Window Shell - Einziges echtes Fenster (Keine doppelten Rahmen) */
     .macos-window {
-      background: rgba(22, 25, 35, 0.94);
+      background: radial-gradient(120% 120% at 50% 0%, rgba(45, 75, 120, 0.25) 0%, rgba(13, 16, 24, 0.98) 100%), #0D1018;
       backdrop-filter: blur(30px);
       -webkit-backdrop-filter: blur(30px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-top: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 20px;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-top: 1px solid rgba(255, 255, 255, 0.30);
+      border-radius: 22px;
+      box-shadow: 0 35px 90px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(255, 255, 255, 0.05);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      height: 590px;
+      height: 610px;
+      box-sizing: border-box;
+      margin: 0 auto;
     }
     @media (max-height: 850px) {
       .macos-window {
-        height: 540px;
+        height: 550px;
       }
     }
 
@@ -931,24 +924,24 @@
       line-height: 1.3;
     }
 
-    /* Below the Window: Apple Showcase Tab Bar */
+    /* Integrierte Reiterleiste am unteren Fensterrand */
     .apple-showcase-nav {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 32px;
-      margin-top: 24px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      flex-wrap: wrap;
+      padding: 10px 18px 12px;
+      background: rgba(255, 255, 255, 0.02);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      flex-shrink: 0;
     }
     .apple-showcase-tab {
       background: none;
       border: none;
       color: rgba(255, 255, 255, 0.5);
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
-      padding: 8px 0;
+      padding: 6px 0;
       cursor: pointer;
       position: relative;
       transition: color 0.15s ease;
@@ -962,7 +955,7 @@
     .apple-showcase-tab.active::after {
       content: "";
       position: absolute;
-      bottom: -11px;
+      bottom: -4px;
       left: 0;
       right: 0;
       height: 2px;
@@ -1199,134 +1192,132 @@
           <span class="section-badge">macOS Showcase Window (MacBook Air)</span>
         </div>
 
-        <div class="apple-window-wrap">
-          <!-- Floating macOS Window -->
-          <div class="macos-window">
-            <!-- macOS Titlebar -->
-            <div class="macos-titlebar">
-              <div class="macos-traffic-lights">
-                <span class="macos-dot red"></span>
-                <span class="macos-dot yellow"></span>
-                <span class="macos-dot green"></span>
+        <!-- Floating macOS Window (Kein doppelter Rahmen) -->
+        <div class="macos-window">
+          <!-- macOS Titlebar -->
+          <div class="macos-titlebar">
+            <div class="macos-traffic-lights">
+              <span class="macos-dot red"></span>
+              <span class="macos-dot yellow"></span>
+              <span class="macos-dot green"></span>
+            </div>
+            <div class="macos-window-title">Siebengebirgs-Halbmarathon 2026 · 21,4 km</div>
+            <div class="macos-actions">
+              <a href="https://siebengebirgsmarathon.net/" target="_blank" class="macos-pill-action">Ausschreibung ↗</a>
+            </div>
+          </div>
+
+          <!-- VIEW 1: STRECKENVERLAUF & HÖHENPROFIL -->
+          <div class="macos-tab-view view-map active">
+            <!-- 5 Big Numbers -->
+            <div class="metrics-bar-5">
+              <div class="metric-cell">
+                <div class="metric-num">21.4</div>
+                <div class="metric-sub">Kilometer</div>
               </div>
-              <div class="macos-window-title">Siebengebirgs-Halbmarathon 2026 · 21,4 km</div>
-              <div class="macos-actions">
-                <a href="https://siebengebirgsmarathon.net/" target="_blank" class="macos-pill-action">Ausschreibung ↗</a>
+              <div class="metric-cell">
+                <div class="metric-num">+360</div>
+                <div class="metric-sub">Höhenmeter</div>
+              </div>
+              <div class="metric-cell">
+                <div class="metric-num">09:50</div>
+                <div class="metric-sub">Start Gruppe 2</div>
+              </div>
+              <div class="metric-cell">
+                <div class="metric-num">2:28</div>
+                <div class="metric-sub">Zielzeit (h) [Hyp.]</div>
+              </div>
+              <div class="metric-cell">
+                <div class="metric-num">3°C</div>
+                <div class="metric-sub">Sonne</div>
               </div>
             </div>
 
-            <!-- VIEW 1: STRECKENVERLAUF & HÖHENPROFIL -->
-            <div class="macos-tab-view view-map active">
-              <!-- 5 Big Numbers -->
-              <div class="metrics-bar-5">
-                <div class="metric-cell">
-                  <div class="metric-num">21.4</div>
-                  <div class="metric-sub">Kilometer</div>
-                </div>
-                <div class="metric-cell">
-                  <div class="metric-num">+360</div>
-                  <div class="metric-sub">Höhenmeter</div>
-                </div>
-                <div class="metric-cell">
-                  <div class="metric-num">09:50</div>
-                  <div class="metric-sub">Start Gruppe 2</div>
-                </div>
-                <div class="metric-cell">
-                  <div class="metric-num">2:28</div>
-                  <div class="metric-sub">Zielzeit (h) [Hyp.]</div>
-                </div>
-                <div class="metric-cell">
-                  <div class="metric-num">3°C</div>
-                  <div class="metric-sub">Sonne</div>
-                </div>
-              </div>
-
-              <!-- Map with Komoot Overlay (Uncropped) -->
-              <div class="map-frame" style="margin-bottom: 0;">
-                <a href="https://www.komoot.com/de-de/tour/3389646526" target="_blank" class="map-komoot-overlay">
-                  Komoot Tour <span class="arrow">↗</span>
-                </a>
-                <img src="assets/7ghm_route_map.jpg" alt="7G-HM Streckenkarte &amp; Höhenprofil" class="map-img">
-              </div>
+            <!-- Map with Komoot Overlay (Uncropped) -->
+            <div class="map-frame" style="margin-bottom: 0;">
+              <a href="https://www.komoot.com/de-de/tour/3389646526" target="_blank" class="map-komoot-overlay">
+                Komoot Tour <span class="arrow">↗</span>
+              </a>
+              <img src="assets/7ghm_route_map.jpg" alt="7G-HM Streckenkarte &amp; Höhenprofil" class="map-img">
             </div>
+          </div>
 
-            <!-- VIEW 2: MARSCHTABELLE & TAKTIK -->
-            <div class="macos-tab-view view-roadbook">
-              <div class="section-label" style="margin-bottom: 14px;">
-                <span>RACEPLAN · ROADBOOK</span>
-                <span class="section-badge">Timeline Roadbook</span>
-              </div>
-              <div class="timeline-marsch" style="margin-bottom: 0;">
-                <div class="timeline-row">
-                  <div class="timeline-dot"></div>
-                  <div class="timeline-box-3col">
-                    <div class="t-km">KM 0 – 4,5</div>
-                    <div class="t-tactic">Rhythmus finden. Kältephase mit Handschuhen/Buff. Diszipliniert unter 122 bpm bleiben.</div>
-                    <div class="t-vp">KM 4,5: Tee im Gehen</div>
-                  </div>
-                </div>
-                <div class="timeline-row">
-                  <div class="timeline-dot"></div>
-                  <div class="timeline-box-3col">
-                    <div class="t-km">KM 4,5 – 12,0</div>
-                    <div class="t-tactic">Broderkonsberg &amp; Asberg. Steile Rampen zügig im Power-Hiking gehen (Azidose vermeiden!). Eigene Malto-Flask trinken.</div>
-                    <div class="t-vp">KM 9 &amp; 12: Cola &amp; Banane</div>
-                  </div>
-                </div>
-                <div class="timeline-row">
-                  <div class="timeline-dot"></div>
-                  <div class="timeline-box-3col">
-                    <div class="t-km">KM 12,0 – 16,0</div>
-                    <div class="t-tactic">Breite Waldautobahnen. Rhythmisches Rollenlassen bei Ø 126–130 bpm. Kompakter Schritt.</div>
-                    <div class="t-vp">KM 16,0: Letzter Tee</div>
-                  </div>
-                </div>
-                <div class="timeline-row">
-                  <div class="timeline-dot"></div>
-                  <div class="timeline-box-3col">
-                    <div class="t-km">KM 16,0 – 21,4</div>
-                    <div class="t-tactic">Rollender Auslauf nach Aegidienberg. Alle Reserven mobilisieren. Zielkorridor 2:28 – 2:33 h finishen.</div>
-                    <div class="t-vp" style="color:#FFFFFF;">Ziel Bürgerhaus</div>
-                  </div>
-                </div>
-              </div>
+          <!-- VIEW 2: MARSCHTABELLE & TAKTIK -->
+          <div class="macos-tab-view view-roadbook">
+            <div class="section-label" style="margin-bottom: 14px;">
+              <span>RACEPLAN · ROADBOOK</span>
+              <span class="section-badge">Timeline Roadbook</span>
             </div>
-
-            <!-- VIEW 3: AUSRÜSTUNG & GRAB & GO -->
-            <div class="macos-tab-view view-gear">
-              <div class="setup-grid" style="margin-bottom: 0;">
-                <div class="setup-card">
-                  <div class="setup-header">WETTER-SETUP · 3 °C &amp; SONNE</div>
-                  <ul class="bullet-list">
-                    <li class="bullet-item">
-                      <span class="dot">•</span>
-                      <div><strong>Kleidung:</strong> Dünnes Longsleeve + Windweste (keine dicke Winterjacke, Hitzestau vermeiden).</div>
-                    </li>
-                    <li class="bullet-item">
-                      <span class="dot">•</span>
-                      <div><strong>Peripherie:</strong> Dünnhandschuhe und Buff für die ersten 20 min, danach bei Betriebstemperatur in die Westentasche stecken.</div>
-                    </li>
-                  </ul>
+            <div class="timeline-marsch" style="margin-bottom: 0;">
+              <div class="timeline-row">
+                <div class="timeline-dot"></div>
+                <div class="timeline-box-3col">
+                  <div class="t-km">KM 0 – 4,5</div>
+                  <div class="t-tactic">Rhythmus finden. Kältephase mit Handschuhen/Buff. Diszipliniert unter 122 bpm bleiben.</div>
+                  <div class="t-vp">KM 4,5: Tee im Gehen</div>
                 </div>
-
-                <div class="setup-card">
-                  <div class="setup-header">VERPFLEGUNG · GRAB &amp; GO</div>
-                  <ul class="bullet-list">
-                    <li class="bullet-item">
-                      <span class="dot">•</span>
-                      <div><strong>Treibstoff:</strong> Genau 1× 500 ml Softflask Malto körpernah in der Weste (kühlt nicht aus).</div>
-                    </li>
-                    <li class="bullet-item">
-                      <span class="dot">•</span>
-                      <div><strong>Stationen:</strong> An allen 4 Ladestationen nur im Gehen warmen Tee/Cola greifen (max. 10–15 s). Keine Stehpausen.</div>
-                    </li>
-                  </ul>
+              </div>
+              <div class="timeline-row">
+                <div class="timeline-dot"></div>
+                <div class="timeline-box-3col">
+                  <div class="t-km">KM 4,5 – 12,0</div>
+                  <div class="t-tactic">Broderkonsberg &amp; Asberg. Steile Rampen zügig im Power-Hiking gehen (Azidose vermeiden!). Eigene Malto-Flask trinken.</div>
+                  <div class="t-vp">KM 9 &amp; 12: Cola &amp; Banane</div>
+                </div>
+              </div>
+              <div class="timeline-row">
+                <div class="timeline-dot"></div>
+                <div class="timeline-box-3col">
+                  <div class="t-km">KM 12,0 – 16,0</div>
+                  <div class="t-tactic">Breite Waldautobahnen. Rhythmisches Rollenlassen bei Ø 126–130 bpm. Kompakter Schritt.</div>
+                  <div class="t-vp">KM 16,0: Letzter Tee</div>
+                </div>
+              </div>
+              <div class="timeline-row">
+                <div class="timeline-dot"></div>
+                <div class="timeline-box-3col">
+                  <div class="t-km">KM 16,0 – 21,4</div>
+                  <div class="t-tactic">Rollender Auslauf nach Aegidienberg. Alle Reserven mobilisieren. Zielkorridor 2:28 – 2:33 h finishen.</div>
+                  <div class="t-vp" style="color:#FFFFFF;">Ziel Bürgerhaus</div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Apple Showcase Segmented Navigation underneath (Apple.com Style) -->
+          <!-- VIEW 3: AUSRÜSTUNG & GRAB & GO -->
+          <div class="macos-tab-view view-gear">
+            <div class="setup-grid" style="margin-bottom: 0;">
+              <div class="setup-card">
+                <div class="setup-header">WETTER-SETUP · 3 °C &amp; SONNE</div>
+                <ul class="bullet-list">
+                  <li class="bullet-item">
+                    <span class="dot">•</span>
+                    <div><strong>Kleidung:</strong> Dünnes Longsleeve + Windweste (keine dicke Winterjacke, Hitzestau vermeiden).</div>
+                  </li>
+                  <li class="bullet-item">
+                    <span class="dot">•</span>
+                    <div><strong>Peripherie:</strong> Dünnhandschuhe und Buff für die ersten 20 min, danach bei Betriebstemperatur in die Westentasche stecken.</div>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="setup-card">
+                <div class="setup-header">VERPFLEGUNG · GRAB &amp; GO</div>
+                <ul class="bullet-list">
+                  <li class="bullet-item">
+                    <span class="dot">•</span>
+                    <div><strong>Treibstoff:</strong> Genau 1× 500 ml Softflask Malto körpernah in der Weste (kühlt nicht aus).</div>
+                  </li>
+                  <li class="bullet-item">
+                    <span class="dot">•</span>
+                    <div><strong>Stationen:</strong> An allen 4 Ladestationen nur im Gehen warmen Tee/Cola greifen (max. 10–15 s). Keine Stehpausen.</div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Apple Showcase Segmented Navigation am unteren Fensterrand -->
           <div class="apple-showcase-nav">
             <button class="apple-showcase-tab active" onclick="switchAppleTab(this, 'map')">1. Streckenverlauf &amp; Höhenprofil</button>
             <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'roadbook')">2. Marschtabelle &amp; Taktik</button>
@@ -1604,7 +1595,6 @@
           <span class="section-badge">macOS Showcase Window (MacBook Air)</span>
         </div>
 
-        <div class="apple-window-wrap">
           <!-- Floating macOS Window -->
           <div class="macos-window">
             <!-- macOS Titlebar -->
@@ -1737,15 +1727,14 @@
                 </div>
               </div>
             </div>
-          </div>
 
-          <!-- Apple Showcase Segmented Navigation underneath -->
-          <div class="apple-showcase-nav">
-            <button class="apple-showcase-tab active" onclick="switchAppleTab(this, 'map')">1. Streckenverlauf &amp; Höhenprofil</button>
-            <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'roadbook')">2. Marschtabelle &amp; Taktik</button>
-            <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'gear')">3. Ausrüstung &amp; Grab &amp; Go</button>
+            <!-- Integrierte Apple Segmented Navigation am unteren Fensterrand -->
+            <div class="apple-showcase-nav">
+              <button class="apple-showcase-tab active" onclick="switchAppleTab(this, 'map')">1. Streckenverlauf &amp; Höhenprofil</button>
+              <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'roadbook')">2. Marschtabelle &amp; Taktik</button>
+              <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'gear')">3. Ausrüstung &amp; Grab &amp; Go</button>
+            </div>
           </div>
-        </div>
       </div>
 
       <!-- Bottom Setup Cards (Belgenbachtrail) -->
@@ -1993,7 +1982,6 @@
           <span class="section-badge">macOS Showcase Window (MacBook Air)</span>
         </div>
 
-        <div class="apple-window-wrap">
           <!-- Floating macOS Window -->
           <div class="macos-window">
             <!-- macOS Titlebar -->
@@ -2118,15 +2106,14 @@
                 </div>
               </div>
             </div>
-          </div>
 
-          <!-- Apple Showcase Segmented Navigation underneath -->
-          <div class="apple-showcase-nav">
-            <button class="apple-showcase-tab active" onclick="switchAppleTab(this, 'map')">1. Streckenverlauf &amp; Höhenprofil</button>
-            <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'roadbook')">2. Marschtabelle &amp; Taktik</button>
-            <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'gear')">3. Ausrüstung &amp; Grab &amp; Go</button>
+            <!-- Integrierte Apple Segmented Navigation am unteren Fensterrand -->
+            <div class="apple-showcase-nav">
+              <button class="apple-showcase-tab active" onclick="switchAppleTab(this, 'map')">1. Streckenverlauf &amp; Höhenprofil</button>
+              <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'roadbook')">2. Marschtabelle &amp; Taktik</button>
+              <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'gear')">3. Ausrüstung &amp; Grab &amp; Go</button>
+            </div>
           </div>
-        </div>
       </div>
 
       <!-- Bottom Setup Cards (RET22) -->
@@ -2374,7 +2361,6 @@
           <span class="section-badge">macOS Showcase Window (MacBook Air)</span>
         </div>
 
-        <div class="apple-window-wrap">
           <!-- Floating macOS Window -->
           <div class="macos-window">
             <!-- macOS Titlebar -->
@@ -2499,15 +2485,14 @@
                 </div>
               </div>
             </div>
-          </div>
 
-          <!-- Apple Showcase Segmented Navigation underneath -->
-          <div class="apple-showcase-nav">
-            <button class="apple-showcase-tab active" onclick="switchAppleTab(this, 'map')">1. Streckenverlauf &amp; Höhenprofil</button>
-            <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'roadbook')">2. Marschtabelle &amp; Taktik</button>
-            <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'gear')">3. Ausrüstung &amp; Grab &amp; Go</button>
+            <!-- Integrierte Apple Segmented Navigation am unteren Fensterrand -->
+            <div class="apple-showcase-nav">
+              <button class="apple-showcase-tab active" onclick="switchAppleTab(this, 'map')">1. Streckenverlauf &amp; Höhenprofil</button>
+              <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'roadbook')">2. Marschtabelle &amp; Taktik</button>
+              <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'gear')">3. Ausrüstung &amp; Grab &amp; Go</button>
+            </div>
           </div>
-        </div>
       </div>
 
       <!-- Bottom Setup Cards (TS16) -->
@@ -2755,7 +2740,6 @@
           <span class="section-badge">macOS Showcase Window (MacBook Air)</span>
         </div>
 
-        <div class="apple-window-wrap">
           <!-- Floating macOS Window -->
           <div class="macos-window">
             <!-- macOS Titlebar -->
@@ -2880,15 +2864,14 @@
                 </div>
               </div>
             </div>
-          </div>
 
-          <!-- Apple Showcase Segmented Navigation underneath -->
-          <div class="apple-showcase-nav">
-            <button class="apple-showcase-tab active" onclick="switchAppleTab(this, 'map')">1. Streckenverlauf &amp; Höhenprofil</button>
-            <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'roadbook')">2. Marschtabelle &amp; Taktik</button>
-            <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'gear')">3. Ausrüstung &amp; Grab &amp; Go</button>
+            <!-- Integrierte Apple Segmented Navigation am unteren Fensterrand -->
+            <div class="apple-showcase-nav">
+              <button class="apple-showcase-tab active" onclick="switchAppleTab(this, 'map')">1. Streckenverlauf &amp; Höhenprofil</button>
+              <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'roadbook')">2. Marschtabelle &amp; Taktik</button>
+              <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'gear')">3. Ausrüstung &amp; Grab &amp; Go</button>
+            </div>
           </div>
-        </div>
       </div>
 
       <!-- Bottom Setup Cards (Drachenlauf) -->
@@ -2953,7 +2936,7 @@
     }
 
     function switchAppleTab(btn, viewName) {
-      const parentWrap = btn.closest('.apple-window-wrap');
+      const parentWrap = btn.closest('.macos-window');
       if (parentWrap) {
         parentWrap.querySelectorAll('.apple-showcase-tab').forEach(el => el.classList.remove('active'));
         btn.classList.add('active');

@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="tokens.css?v=12.29">
-  <link rel="stylesheet" href="styles.css?v=12.29">
+  <link rel="stylesheet" href="styles.css?v=12.30">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -1610,6 +1610,19 @@
       flex-direction: column;
       gap: 0.75rem;
     }
+    .race-drawer.showcase-mode {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      max-width: 1040px !important;
+      width: min(1040px, 95vw) !important;
+      max-height: 94vh !important;
+      overflow: visible !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+
     .cockpit-col-roadbook {
       display: flex;
       flex-direction: column;
@@ -1617,29 +1630,36 @@
 
     .map-frame {
       position: relative;
-      background: #000000;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      margin: 0 auto;
+      max-width: 100%;
       overflow: hidden;
-      margin-bottom: 0;
-      width: 100%;
     }
     .map-img {
-      width: 100%;
+      max-width: 100%;
+      max-height: 100%;
       height: auto;
       object-fit: contain;
       display: block;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
     }
     .map-komoot-overlay {
       position: absolute;
-      top: 12px;
-      right: 12px;
-      background: rgba(10, 10, 14, 0.85);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      top: 10px;
+      right: 10px;
+      background: rgba(15, 17, 24, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 999px;
-      padding: 5px 12px;
+      padding: 6px 12px;
       font-size: 11px;
       font-weight: 800;
       color: #FFFFFF;
@@ -1647,13 +1667,13 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
       transition: all 0.15s ease;
       z-index: 10;
     }
     .map-komoot-overlay:hover {
-      background: rgba(255, 255, 255, 0.15);
-      border-color: rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.45);
       transform: translateY(-1px);
     }
 
@@ -4483,108 +4503,106 @@
         if (metaEl) metaEl.style.display = 'none';
 
         contentHtml = `
-          <div class="apple-window-wrap">
-            <!-- Floating macOS Window -->
-            <div class="macos-window">
-              <!-- macOS Titlebar -->
-              <div class="macos-titlebar">
-                <div class="macos-traffic-lights">
-                  <span class="macos-dot red" onclick="closeRaceDrawer()" title="Schließen"></span>
-                  <span class="macos-dot yellow"></span>
-                  <span class="macos-dot green"></span>
-                </div>
-                <div class="macos-window-title">${b.title}</div>
-                <div class="macos-actions">
-                  ${b.organizerUrl ? `
-                    <a href="${b.organizerUrl}" target="_blank" rel="noopener noreferrer" class="macos-pill-action">
-                      ${b.organizerLabel || 'Ausschreibung ↗'}
-                    </a>
-                  ` : ''}
-                  <button class="race-drawer-close" onclick="closeRaceDrawer()" aria-label="Schließen" style="width:26px; height:26px; min-width:26px; min-height:26px; font-size:12px;">✕</button>
-                </div>
+          <!-- Single macOS Window (Kein doppelter Rahmen) -->
+          <div class="macos-window">
+            <!-- macOS Titlebar -->
+            <div class="macos-titlebar">
+              <div class="macos-traffic-lights">
+                <span class="macos-dot red" onclick="closeRaceDrawer()" title="Schließen"></span>
+                <span class="macos-dot yellow"></span>
+                <span class="macos-dot green"></span>
               </div>
-
-              <!-- VIEW 1: MAP & PROFILE (Streckenverlauf & Höhenprofil) -->
-              <div class="macos-tab-view view-map active">
-                ${b.metrics ? `
-                  <div class="metrics-bar-5">
-                    ${b.metrics.map(m => `
-                      <div class="metric-cell">
-                        <div class="metric-num">${m.val}</div>
-                        <div class="metric-sub">${m.lbl}</div>
-                      </div>
-                    `).join('')}
-                  </div>
+              <div class="macos-window-title">${b.title}</div>
+              <div class="macos-actions">
+                ${b.organizerUrl ? `
+                  <a href="${b.organizerUrl}" target="_blank" rel="noopener noreferrer" class="macos-pill-action">
+                    ${b.organizerLabel || 'Ausschreibung ↗'}
+                  </a>
                 ` : ''}
-
-                ${b.mapImg ? `
-                  <div class="map-frame" style="margin-bottom:0;">
-                    ${(b.komootUrl || b.routeUrl) ? `
-                      <a href="${b.komootUrl || b.routeUrl}" target="_blank" rel="noopener noreferrer" class="map-komoot-overlay">
-                        ${b.routeLabel || 'Strecken-Route ↗'}
-                      </a>
-                    ` : ''}
-                    <img src="${b.mapImg}" alt="${b.title} Streckenkarte &amp; Höhenprofil" class="map-img">
-                  </div>
-                ` : ''}
-              </div>
-
-              <!-- VIEW 2: MARSCHTABELLE & TAKTIK -->
-              <div class="macos-tab-view view-roadbook">
-                <div class="section-label" style="margin-bottom:14px;">
-                  <span>RACEPLAN · ROADBOOK</span>
-                  <span class="section-badge">Timeline Roadbook</span>
-                </div>
-                ${b.roadbook ? `
-                  <div class="timeline-marsch" style="margin-bottom:0;">
-                    ${b.roadbook.map(row => `
-                      <div class="timeline-row">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-box-3col">
-                          <div class="t-km">${row.km}</div>
-                          <div class="t-tactic">${row.tactic}</div>
-                          <div class="t-vp" style="${row.isFinish ? 'color:#FFF;' : ''}">${row.vp}</div>
-                        </div>
-                      </div>
-                    `).join('')}
-                  </div>
-                ` : ''}
-              </div>
-
-              <!-- VIEW 3: AUSRÜSTUNG & GRAB & GO -->
-              <div class="macos-tab-view view-gear">
-                <div class="setup-grid" style="margin-bottom:0;">
-                  ${b.weatherSetup ? `
-                    <div class="setup-card">
-                      <div class="setup-header">${b.weatherSetup.title}</div>
-                      <ul class="bullet-list">
-                        ${b.weatherSetup.bullets.map(it => `
-                          <li class="bullet-item">
-                            <span class="dot">•</span>
-                            <div><strong>${it.label}:</strong> ${it.text}</div>
-                          </li>
-                        `).join('')}
-                      </ul>
-                    </div>
-                  ` : ''}
-                  ${b.nutritionSetup ? `
-                    <div class="setup-card">
-                      <div class="setup-header">${b.nutritionSetup.title}</div>
-                      <ul class="bullet-list">
-                        ${b.nutritionSetup.bullets.map(it => `
-                          <li class="bullet-item">
-                            <span class="dot">•</span>
-                            <div><strong>${it.label}:</strong> ${it.text}</div>
-                          </li>
-                        `).join('')}
-                      </ul>
-                    </div>
-                  ` : ''}
-                </div>
+                <button class="race-drawer-close" onclick="closeRaceDrawer()" aria-label="Schließen" style="width:26px; height:26px; min-width:26px; min-height:26px; font-size:12px;">✕</button>
               </div>
             </div>
 
-            <!-- Apple Showcase Segmented Navigation underneath -->
+            <!-- VIEW 1: MAP & PROFILE (Streckenverlauf & Höhenprofil) -->
+            <div class="macos-tab-view view-map active">
+              ${b.metrics ? `
+                <div class="metrics-bar-5">
+                  ${b.metrics.map(m => `
+                    <div class="metric-cell">
+                      <div class="metric-num">${m.val}</div>
+                      <div class="metric-sub">${m.lbl}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+
+              ${b.mapImg ? `
+                <div class="map-frame" style="margin-bottom:0;">
+                  ${(b.komootUrl || b.routeUrl) ? `
+                    <a href="${b.komootUrl || b.routeUrl}" target="_blank" rel="noopener noreferrer" class="map-komoot-overlay">
+                      ${b.routeLabel || 'Strecken-Route ↗'}
+                    </a>
+                  ` : ''}
+                  <img src="${b.mapImg}" alt="${b.title} Streckenkarte &amp; Höhenprofil" class="map-img">
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- VIEW 2: MARSCHTABELLE & TAKTIK -->
+            <div class="macos-tab-view view-roadbook">
+              <div class="section-label" style="margin-bottom:14px;">
+                <span>RACEPLAN · ROADBOOK</span>
+                <span class="section-badge">Timeline Roadbook</span>
+              </div>
+              ${b.roadbook ? `
+                <div class="timeline-marsch" style="margin-bottom:0;">
+                  ${b.roadbook.map(row => `
+                    <div class="timeline-row">
+                      <div class="timeline-dot"></div>
+                      <div class="timeline-box-3col">
+                        <div class="t-km">${row.km}</div>
+                        <div class="t-tactic">${row.tactic}</div>
+                        <div class="t-vp" style="${row.isFinish ? 'color:#FFF;' : ''}">${row.vp}</div>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- VIEW 3: AUSRÜSTUNG & GRAB & GO -->
+            <div class="macos-tab-view view-gear">
+              <div class="setup-grid" style="margin-bottom:0;">
+                ${b.weatherSetup ? `
+                  <div class="setup-card">
+                    <div class="setup-header">${b.weatherSetup.title}</div>
+                    <ul class="bullet-list">
+                      ${b.weatherSetup.bullets.map(it => `
+                        <li class="bullet-item">
+                          <span class="dot">•</span>
+                          <div><strong>${it.label}:</strong> ${it.text}</div>
+                        </li>
+                      `).join('')}
+                    </ul>
+                  </div>
+                ` : ''}
+                ${b.nutritionSetup ? `
+                  <div class="setup-card">
+                    <div class="setup-header">${b.nutritionSetup.title}</div>
+                    <ul class="bullet-list">
+                      ${b.nutritionSetup.bullets.map(it => `
+                        <li class="bullet-item">
+                          <span class="dot">•</span>
+                          <div><strong>${it.label}:</strong> ${it.text}</div>
+                        </li>
+                      `).join('')}
+                    </ul>
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+
+            <!-- Integrierte Apple Segmented Navigation am unteren Fensterrand -->
             <div class="apple-showcase-nav">
               <button class="apple-showcase-tab active" onclick="switchAppleTab(this, 'map')">1. Streckenverlauf &amp; Höhenprofil</button>
               <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'roadbook')">2. Marschtabelle &amp; Taktik</button>
@@ -4722,7 +4740,7 @@
     }
 
     function switchAppleTab(btn, viewName) {
-      const parentWrap = btn.closest('.apple-window-wrap');
+      const parentWrap = btn.closest('.macos-window');
       if (parentWrap) {
         parentWrap.querySelectorAll('.apple-showcase-tab').forEach(el => el.classList.remove('active'));
         btn.classList.add('active');
