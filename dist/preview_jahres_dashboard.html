@@ -3309,28 +3309,58 @@
       ts16: {
         title: 'Tschirgant Sky Run TS16',
         subtitle: 'Samstag, 12. Juni 2027 · Imst / Tirol',
-        targetPill: 'Alpiner Skyrun · 16,9 km · ~850 Hm',
+        targetPill: '[HYPOTHESE – Abstimmung offen] · ~850 Hm Aufstieg',
         organizerUrl: 'https://tschirgant-sky.run/trailrun-tirol-ts16-adventure/',
         organizerLabel: 'Offizielle Ausschreibung ↗',
         routeUrl: 'https://tracedetrail.fr/en/trace/224096',
-        routeLabel: 'Strecken-Track (Trace de Trail #224096) ↗',
-        sections: [
+        routeLabel: 'Trace de Trail Track ↗',
+        useCockpit: true,
+        metrics: [
+          { val: '16.9', lbl: 'Kilometer' },
+          { val: '+850', lbl: 'Höhenmeter D+' },
+          { val: '09:30', lbl: 'Start Imst' },
+          { val: '2:15', lbl: 'Zielzeit (h) [Hyp.]' },
+          { val: '18°C', lbl: 'Alpin / Tal' }
+        ],
+        mapImg: 'assets/ts16_route_map.jpg',
+        komootUrl: 'https://tracedetrail.fr/en/trace/224096',
+        roadbook: [
           {
-            title: 'Eckdaten',
-            type: 'grid',
-            items: [
-              { label: 'Startort', val: 'Imst / Tirol' },
-              { label: 'Distanz / Hm', val: '16,9 km · ~850 Hm Aufstieg' },
-              { label: 'Profil', val: 'Alpine Steige & Bergpfade' },
-              { label: 'Charakter', val: 'Skyrunning' }
-            ]
+            km: 'KM 0 – 5,0',
+            tactic: 'Start Imst Sportzentrum, flaches bis welliges Einrollen durchs Tal nach Karrösten. Ruhiger Rhythmus, HF strikt < 120 bpm deckeln.',
+            vp: 'VP 1 (KM 5,0): Wasser & Malto'
           },
           {
-            title: 'Rennstrategie & Streckenprofil',
-            type: 'text',
-            text: 'Hohe alpine Konzentration. Trittsicherheit auf Geröll und Wurzelpassagen, Steilhänge im Power-Hiking (ohne Stöcke).<br><a href="https://tracedetrail.fr/en/trace/224096" target="_blank" rel="noopener noreferrer" style="color:var(--apple-cyan); font-weight:700; text-decoration:underline; display:inline-block; margin-top:6px;">Offizieller Strecken-Track auf Trace de Trail (Trace #224096) ↗</a><br><a href="https://tschirgant-sky.run/wp-content/uploads/2025/06/de-tschirgantskyrun-ts16.pdf" target="_blank" rel="noopener noreferrer" style="color:var(--apple-cyan); font-weight:700; text-decoration:underline; display:inline-block; margin-top:4px;">Offizielles Streckenprofil & Höhenprofil (PDF) ↗</a>'
+            km: 'KM 5,0 – 10,0',
+            tactic: 'Steiler Hauptanstieg in den Tschirgantwald (> 20–30 % Steigung, +650 Hm). Konsequentes Power-Hiking, Schrittfrequenz stabil halten, Azidose vermeiden.',
+            vp: 'VP 2 (KM 10,0): Karröster Alm / Tee'
+          },
+          {
+            km: 'KM 10,0 – 14,0',
+            tactic: 'Alpiner Singletrail-Downhill zurück nach Karrösten. Hohe Konzentration auf Wurzel- und Felsabschnitten, federnder Laufschritt, Bremskräfte dosieren.',
+            vp: 'VP 3 (KM 14,0): Cola & Wasser'
+          },
+          {
+            km: 'KM 14,0 – 16,9',
+            tactic: 'Rhythmisches Rollenlassen am Talboden zurück nach Imst. Alle Reserven für den Schlusssprint ins Sportzentrum mobilisieren.',
+            vp: 'Ziel Sportzentrum Imst',
+            isFinish: true
           }
-        ]
+        ],
+        weatherSetup: {
+          title: 'WETTER-SETUP · ALPINER FRÜHSOMMER (CA. 18 °C TAL / 12 °C BERG)',
+          bullets: [
+            { label: 'Kleidung', text: 'Leichtes Singlet / Shirt, UV-Cap, ultraleichte Windweste im Rucksack für exponierte Bergabschnitte.' },
+            { label: 'Schuhwerk', text: 'Aggressives Trailprofil mit bissigem Nass-/Felsgrip für steile Waldböden und alpines Geröll.' }
+          ]
+        },
+        nutritionSetup: {
+          title: 'VERPFLEGUNG · GRAB & GO (16,9 KM)',
+          bullets: [
+            { label: 'Treibstoff', text: '2× 500 ml Softflasks (1× Malto-Lösung körpernah, 1× reines Wasser zur Mundspülung).' },
+            { label: 'Stationen', text: 'An allen 3 VPs (KM 5 / 10 / 14) zügig im Gehen zugreifen (Wasser/Tee/Cola). Keine Stehzeiten.' }
+          ]
+        }
       },
       drachenlauf: {
         title: 'Drachenlauf Siebengebirge',
