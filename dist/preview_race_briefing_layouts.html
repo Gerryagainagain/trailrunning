@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Race Briefing — Marschtabelle ohne Pace-Spalte (Apple Minimal)</title>
+  <title>Race Briefing Cockpit — 7G-HM &amp; Belgenbachtrail (Apple Minimal)</title>
   <link rel="stylesheet" href="tokens.css?v=12.21">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -19,49 +19,103 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Switcher Nav */
-    .variant-nav {
+    /* Top Sticky Navigation */
+    .top-nav-wrap {
       position: sticky;
       top: 16px;
       z-index: 100;
       display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    /* Race Selector Pills */
+    .race-nav {
+      display: flex;
       gap: 6px;
-      background: rgba(18, 19, 26, 0.92);
+      background: rgba(18, 19, 26, 0.95);
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 999px;
       padding: 5px;
-      margin-bottom: 28px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
     }
-    .variant-btn {
+    .race-btn {
       background: transparent;
       border: none;
-      color: rgba(255, 255, 255, 0.55);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 8px 16px;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 8px 20px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.16s ease;
       white-space: nowrap;
     }
-    .variant-btn:hover {
+    .race-btn:hover {
       color: #FFFFFF;
       background: rgba(255, 255, 255, 0.08);
     }
-    .variant-btn.active {
+    .race-btn.active {
       background: #FFFFFF;
       color: #000000;
-      font-weight: 800;
-      box-shadow: 0 2px 10px rgba(255, 255, 255, 0.25);
+      font-weight: 900;
+      box-shadow: 0 2px 12px rgba(255, 255, 255, 0.3);
     }
 
-    /* Main Container */
-    .cockpit-box {
+    /* Sub Switcher: Marschtabelle Styles */
+    .style-nav {
+      display: flex;
+      gap: 5px;
+      background: rgba(18, 19, 26, 0.85);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 999px;
+      padding: 4px;
+    }
+    .style-btn {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.45);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .style-btn:hover {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .style-btn.active {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-weight: 800;
+    }
+
+    /* Race Containers */
+    .race-pane {
+      display: none;
       width: 100%;
       max-width: 980px;
+      animation: fadeIn 0.2s ease-out;
+    }
+    .race-pane.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Apple Minimal Cockpit Card */
+    .cockpit-box {
+      width: 100%;
       background: #111218;
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 28px;
@@ -70,7 +124,7 @@
       position: relative;
     }
 
-    /* Title Row */
+    /* Header */
     .cockpit-title-row {
       display: flex;
       justify-content: space-between;
@@ -132,7 +186,7 @@
       margin-top: 8px;
     }
 
-    /* Map with Komoot Overlay Link */
+    /* Map Card with Komoot Overlay */
     .map-frame {
       position: relative;
       background: #000000;
@@ -200,21 +254,17 @@
       text-transform: none;
     }
 
-    /* Slots */
-    .marsch-slot {
+    /* Style Slots inside each race */
+    .style-slot {
       display: none;
       animation: fadeIn 0.18s ease-out;
     }
-    .marsch-slot.active {
+    .style-slot.active {
       display: block;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(3px); }
-      to { opacity: 1; transform: translateY(0); }
     }
 
     /* -------------------------------------------------------------
-       VARIANTE 1: TIMELINE ROADBOOK (OHNE PACE) — DAS USER-SCREENSHOT REFINED
+       STYLE A: TIMELINE ROADBOOK (OHNE PACE)
        ------------------------------------------------------------- */
     .timeline-marsch {
       display: flex;
@@ -260,7 +310,7 @@
       border-radius: 16px;
       padding: 18px 22px;
       display: grid;
-      grid-template-columns: 160px 1fr 200px;
+      grid-template-columns: 160px 1fr 210px;
       align-items: center;
       gap: 20px;
       transition: background 0.15s ease;
@@ -289,7 +339,7 @@
     }
 
     /* -------------------------------------------------------------
-       VARIANTE 2: MINIMAL LINES TABLE (3 SPALTEN)
+       STYLE B: MINIMAL LINES TABLE (3 SPALTEN)
        ------------------------------------------------------------- */
     .table-3col {
       width: 100%;
@@ -326,7 +376,7 @@
     }
 
     /* -------------------------------------------------------------
-       VARIANTE 3: FLOATING CARD-STRIPS (3 SPALTEN)
+       STYLE C: FLOATING CARD-STRIPS
        ------------------------------------------------------------- */
     .strip-matrix-3col {
       display: flex;
@@ -340,7 +390,7 @@
       border-radius: 16px;
       padding: 18px 22px;
       display: grid;
-      grid-template-columns: 160px 1fr 200px;
+      grid-template-columns: 160px 1fr 210px;
       align-items: center;
       gap: 20px;
       transition: all 0.15s ease;
@@ -351,7 +401,7 @@
     }
 
     /* -------------------------------------------------------------
-       VARIANTE 4: GELÄNDE & HÖHENPROFIL MATRIX (HM STATT PACE)
+       STYLE D: GELÄNDE & HÖHENPROFIL (HM STATT PACE)
        ------------------------------------------------------------- */
     .table-terrain {
       width: 100%;
@@ -394,52 +444,7 @@
       white-space: nowrap;
     }
 
-    /* -------------------------------------------------------------
-       VARIANTE 5: APPLE SPLIT-ROWS MIT VP-PILL
-       ------------------------------------------------------------- */
-    .split-pill-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-    .split-pill-card {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      padding: 16px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      transition: all 0.15s;
-    }
-    .split-pill-card:hover {
-      background: rgba(255, 255, 255, 0.05);
-    }
-    .spc-left {
-      width: 150px;
-      flex-shrink: 0;
-    }
-    .spc-center {
-      flex: 1;
-      font-size: 12.5px;
-      line-height: 1.45;
-      color: rgba(255, 255, 255, 0.75);
-    }
-    .spc-vp-pill {
-      flex-shrink: 0;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: rgba(255, 255, 255, 0.7);
-      white-space: nowrap;
-    }
-
-    /* Common Setup Bullets (Wetter & Verpflegung) */
+    /* Common Setup Bullets */
     .setup-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -487,325 +492,537 @@
 </head>
 <body>
 
-  <!-- Switcher: 5 Varianten ohne Pace-Spalte -->
-  <nav class="variant-nav">
-    <button class="variant-btn active" onclick="switchMarsch('v1')">1. Timeline Roadbook</button>
-    <button class="variant-btn" onclick="switchMarsch('v2')">2. Minimal Lines Table</button>
-    <button class="variant-btn" onclick="switchMarsch('v3')">3. Floating Card-Strips</button>
-    <button class="variant-btn" onclick="switchMarsch('v4')">4. Gelände &amp; Höhenprofil</button>
-    <button class="variant-btn" onclick="switchMarsch('v5')">5. Split-Row mit VP-Pills</button>
-  </nav>
-
-  <!-- DAS MASTER-LAYOUT 1 -->
-  <div class="cockpit-box">
-
-    <!-- Header -->
-    <div class="cockpit-title-row">
-      <h1 class="cockpit-title">Siebengebirgs-Halbmarathon</h1>
-      <a href="https://siebengebirgsmarathon.net/" target="_blank" class="minimal-link">Ausschreibung ↗</a>
+  <!-- Top Sticky Navigation: Race Switcher & Marschtabelle Style Switcher -->
+  <div class="top-nav-wrap">
+    <div class="race-nav">
+      <button class="race-btn active" onclick="switchRace('race-7g')">Siebengebirgs-HM (21,4k)</button>
+      <button class="race-btn" onclick="switchRace('race-belgenbach')">Belgenbachtrail (30,7k · Eifel)</button>
     </div>
 
-    <!-- 5 Huge Numbers (Apple Typography) -->
-    <div class="metrics-bar-5">
-      <div class="metric-cell">
-        <div class="metric-num">21.4</div>
-        <div class="metric-sub">Kilometer</div>
-      </div>
-      <div class="metric-cell">
-        <div class="metric-num">+360</div>
-        <div class="metric-sub">Höhenmeter</div>
-      </div>
-      <div class="metric-cell">
-        <div class="metric-num">09:50</div>
-        <div class="metric-sub">Start Gruppe 2</div>
-      </div>
-      <div class="metric-cell">
-        <div class="metric-num">2:28</div>
-        <div class="metric-sub">Zielzeit (h)</div>
-      </div>
-      <div class="metric-cell">
-        <div class="metric-num">3°C</div>
-        <div class="metric-sub">Sonne</div>
-      </div>
+    <div class="style-nav">
+      <button class="style-btn active" onclick="switchStyle('timeline')">1. Timeline Roadbook</button>
+      <button class="style-btn" onclick="switchStyle('table')">2. Minimal Lines Table</button>
+      <button class="style-btn" onclick="switchStyle('strips')">3. Floating Strips</button>
+      <button class="style-btn" onclick="switchStyle('terrain')">4. Gelände &amp; Höhenprofil</button>
     </div>
+  </div>
 
-    <!-- Key Visual Map mit Komoot-Overlay oben rechts -->
-    <div class="map-frame">
-      <a href="https://www.komoot.com/de-de/tour/3389646526" target="_blank" class="map-komoot-overlay">
-        Komoot Tour <span class="arrow">↗</span>
-      </a>
-      <img src="assets/7ghm_route_map.jpg" alt="7G-HM Streckenkarte &amp; Höhenprofil" class="map-img">
-    </div>
 
-    <!-- HIER WECHSELN DIE 5 MARSCHTABELLE-VARIANTEN (OHNE PACE-SPALTE) -->
+  <!-- ========================================================
+       RENNEN 1: SIEBENGEBIRGS-HALBMARATHON (21,4 KM)
+       ======================================================== -->
+  <div id="race-7g" class="race-pane active">
+    <div class="cockpit-box">
 
-    <!-- ========================================================
-         VARIANTE 1: TIMELINE ROADBOOK (OHNE PACE) — SCREENSHOT REFINED
-         ======================================================== -->
-    <div id="v1" class="marsch-slot active">
-      <div class="section-label">
-        <span>RACEPLAN · ROADBOOK</span>
-        <span class="section-badge">Variante 1: Timeline mit verbundenen Meilensteinen</span>
+      <div class="cockpit-title-row">
+        <h1 class="cockpit-title">Siebengebirgs-Halbmarathon</h1>
+        <a href="https://siebengebirgsmarathon.net/" target="_blank" class="minimal-link">Ausschreibung ↗</a>
       </div>
-      <div class="timeline-marsch">
-        <div class="timeline-row">
-          <div class="timeline-dot"></div>
-          <div class="timeline-box-3col">
+
+      <!-- 5 Big Numbers -->
+      <div class="metrics-bar-5">
+        <div class="metric-cell">
+          <div class="metric-num">21.4</div>
+          <div class="metric-sub">Kilometer</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num">+360</div>
+          <div class="metric-sub">Höhenmeter</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num">09:50</div>
+          <div class="metric-sub">Start Gruppe 2</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num">2:28</div>
+          <div class="metric-sub">Zielzeit (h)</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num">3°C</div>
+          <div class="metric-sub">Sonne</div>
+        </div>
+      </div>
+
+      <!-- Map with Komoot Overlay -->
+      <div class="map-frame">
+        <a href="https://www.komoot.com/de-de/tour/3389646526" target="_blank" class="map-komoot-overlay">
+          Komoot Tour <span class="arrow">↗</span>
+        </a>
+        <img src="assets/7ghm_route_map.jpg" alt="7G-HM Streckenkarte &amp; Höhenprofil" class="map-img">
+      </div>
+
+      <!-- MARSCHTABELLE SLOTS: 7G-HM -->
+
+      <!-- 7G: Style 1 Timeline -->
+      <div class="style-slot style-timeline active">
+        <div class="section-label">
+          <span>RACEPLAN · ROADBOOK</span>
+          <span class="section-badge">Timeline Roadbook</span>
+        </div>
+        <div class="timeline-marsch">
+          <div class="timeline-row">
+            <div class="timeline-dot"></div>
+            <div class="timeline-box-3col">
+              <div class="t-km">KM 0 – 4,5</div>
+              <div class="t-tactic">Rhythmus finden. Kältephase mit Handschuhen/Buff. Diszipliniert unter 122 bpm bleiben.</div>
+              <div class="t-vp">KM 4,5: Tee im Gehen</div>
+            </div>
+          </div>
+          <div class="timeline-row">
+            <div class="timeline-dot"></div>
+            <div class="timeline-box-3col">
+              <div class="t-km">KM 4,5 – 12,0</div>
+              <div class="t-tactic">Broderkonsberg &amp; Asberg. Steile Rampen zügig im Power-Hiking gehen (Azidose vermeiden!). Eigene Malto-Flask trinken.</div>
+              <div class="t-vp">KM 9 &amp; 12: Cola &amp; Banane</div>
+            </div>
+          </div>
+          <div class="timeline-row">
+            <div class="timeline-dot"></div>
+            <div class="timeline-box-3col">
+              <div class="t-km">KM 12,0 – 16,0</div>
+              <div class="t-tactic">Breite Waldautobahnen. Rhythmisches Rollenlassen bei Ø 126–130 bpm. Kompakter Schritt.</div>
+              <div class="t-vp">KM 16,0: Letzter Tee</div>
+            </div>
+          </div>
+          <div class="timeline-row">
+            <div class="timeline-dot"></div>
+            <div class="timeline-box-3col">
+              <div class="t-km">KM 16,0 – 21,4</div>
+              <div class="t-tactic">Rollender Auslauf nach Aegidienberg. Alle Reserven mobilisieren. Zielkorridor 2:28 – 2:33 h finishen.</div>
+              <div class="t-vp" style="color:#FFFFFF;">Ziel Bürgerhaus</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7G: Style 2 Lines Table -->
+      <div class="style-slot style-table">
+        <div class="section-label">
+          <span>RACEPLAN · ROADBOOK</span>
+          <span class="section-badge">Minimal Lines Table</span>
+        </div>
+        <table class="table-3col">
+          <thead>
+            <tr>
+              <th style="width: 170px;">Abschnitt</th>
+              <th>Taktik, Gelände &amp; Puls-Deckel</th>
+              <th style="width: 210px; text-align: right;">Verpflegung</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-size:17px; font-weight:900; color:#FFF;">KM 0 – 4,5</td>
+              <td style="color:rgba(255,255,255,0.72); line-height:1.45;">Rhythmus finden. Kältephase mit Handschuhen/Buff. Diszipliniert unter 122 bpm bleiben.</td>
+              <td style="text-align: right; color:rgba(255,255,255,0.55); font-weight:700;">KM 4,5: Tee im Gehen</td>
+            </tr>
+            <tr>
+              <td style="font-size:17px; font-weight:900; color:#FFF;">KM 4,5 – 12,0</td>
+              <td style="color:rgba(255,255,255,0.72); line-height:1.45;">Broderkonsberg &amp; Asberg. Steile Rampen zügig im Power-Hiking gehen (Azidose vermeiden!). Eigene Malto-Flask.</td>
+              <td style="text-align: right; color:rgba(255,255,255,0.55); font-weight:700;">KM 9 &amp; 12: Cola &amp; Banane</td>
+            </tr>
+            <tr>
+              <td style="font-size:17px; font-weight:900; color:#FFF;">KM 12,0 – 16,0</td>
+              <td style="color:rgba(255,255,255,0.72); line-height:1.45;">Breite Waldautobahnen. Rhythmisches Rollenlassen bei Ø 126–130 bpm. Kompakter Schritt.</td>
+              <td style="text-align: right; color:rgba(255,255,255,0.55); font-weight:700;">KM 16,0: Letzter Tee</td>
+            </tr>
+            <tr>
+              <td style="font-size:17px; font-weight:900; color:#FFF;">KM 16,0 – 21,4</td>
+              <td style="color:rgba(255,255,255,0.72); line-height:1.45;">Rollender Auslauf nach Aegidienberg. Alle Reserven mobilisieren. Ziel 2:28 h finishen.</td>
+              <td style="text-align: right; color:#FFF; font-weight:700;">Ziel Bürgerhaus</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 7G: Style 3 Floating Strips -->
+      <div class="style-slot style-strips">
+        <div class="section-label">
+          <span>RACEPLAN · ROADBOOK</span>
+          <span class="section-badge">Floating Strips</span>
+        </div>
+        <div class="strip-matrix-3col">
+          <div class="strip-card-3col">
             <div class="t-km">KM 0 – 4,5</div>
             <div class="t-tactic">Rhythmus finden. Kältephase mit Handschuhen/Buff. Diszipliniert unter 122 bpm bleiben.</div>
             <div class="t-vp">KM 4,5: Tee im Gehen</div>
           </div>
-        </div>
-
-        <div class="timeline-row">
-          <div class="timeline-dot"></div>
-          <div class="timeline-box-3col">
+          <div class="strip-card-3col">
             <div class="t-km">KM 4,5 – 12,0</div>
-            <div class="t-tactic">Broderkonsberg &amp; Asberg. Steile Rampen zügig im Power-Hiking gehen (Azidose vermeiden!). Eigene Malto-Flask trinken.</div>
+            <div class="t-tactic">Broderkonsberg &amp; Asberg. Steile Rampen zügig im Power-Hiking gehen (Azidose vermeiden!). Eigene Malto-Flask.</div>
             <div class="t-vp">KM 9 &amp; 12: Cola &amp; Banane</div>
           </div>
-        </div>
-
-        <div class="timeline-row">
-          <div class="timeline-dot"></div>
-          <div class="timeline-box-3col">
+          <div class="strip-card-3col">
             <div class="t-km">KM 12,0 – 16,0</div>
             <div class="t-tactic">Breite Waldautobahnen. Rhythmisches Rollenlassen bei Ø 126–130 bpm. Kompakter Schritt.</div>
             <div class="t-vp">KM 16,0: Letzter Tee</div>
           </div>
-        </div>
-
-        <div class="timeline-row">
-          <div class="timeline-dot"></div>
-          <div class="timeline-box-3col">
+          <div class="strip-card-3col">
             <div class="t-km">KM 16,0 – 21,4</div>
-            <div class="t-tactic">Rollender Auslauf nach Aegidienberg. Alle Reserven mobilisieren. Zielkorridor 2:28 – 2:33 h finishen.</div>
-            <div class="t-vp" style="color:#FFFFFF;">Ziel Bürgerhaus</div>
+            <div class="t-tactic">Rollender Auslauf nach Aegidienberg. Alle Reserven mobilisieren. Ziel 2:28 h finishen.</div>
+            <div class="t-vp" style="color:#FFF;">Ziel Bürgerhaus</div>
           </div>
         </div>
       </div>
+
+      <!-- 7G: Style 4 Terrain & Profile -->
+      <div class="style-slot style-terrain">
+        <div class="section-label">
+          <span>RACEPLAN · ROADBOOK</span>
+          <span class="section-badge">Gelände &amp; Höhenmeter-Bilanz</span>
+        </div>
+        <table class="table-terrain">
+          <thead>
+            <tr>
+              <th style="width: 150px;">Abschnitt</th>
+              <th style="width: 140px;">Gelände / Hm</th>
+              <th>Taktik &amp; HF-Deckel</th>
+              <th style="width: 200px; text-align: right;">Verpflegung</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-size:16px; font-weight:900; color:#FFF;">KM 0 – 4,5</td>
+              <td><span class="hm-tag">+40 / -80 Hm</span></td>
+              <td style="color:rgba(255,255,255,0.72); line-height:1.45;">Rhythmus finden. Kältephase (Handschuhe/Buff). Diszipliniert unter 122 bpm bleiben.</td>
+              <td style="text-align: right; color:rgba(255,255,255,0.55); font-weight:700;">KM 4,5: Tee im Gehen</td>
+            </tr>
+            <tr>
+              <td style="font-size:16px; font-weight:900; color:#FFF;">KM 4,5 – 12,0</td>
+              <td><span class="hm-tag" style="color:#FFF; background:rgba(255,255,255,0.12);">+210 / -60 Hm</span></td>
+              <td style="color:rgba(255,255,255,0.72); line-height:1.45;">Broderkonsberg &amp; Asberg. Steile Rampen zügig im Power-Hiking gehen (Azidose vermeiden!).</td>
+              <td style="text-align: right; color:rgba(255,255,255,0.55); font-weight:700;">KM 9 &amp; 12: Cola &amp; Banane</td>
+            </tr>
+            <tr>
+              <td style="font-size:16px; font-weight:900; color:#FFF;">KM 12,0 – 16,0</td>
+              <td><span class="hm-tag">+30 / -120 Hm</span></td>
+              <td style="color:rgba(255,255,255,0.72); line-height:1.45;">Breite Waldautobahnen. Rhythmisches Rollenlassen bei Ø 126–130 bpm. Kompakter Schritt.</td>
+              <td style="text-align: right; color:rgba(255,255,255,0.55); font-weight:700;">KM 16,0: Letzter Tee</td>
+            </tr>
+            <tr>
+              <td style="font-size:16px; font-weight:900; color:#FFF;">KM 16,0 – 21,4</td>
+              <td><span class="hm-tag">+80 / -90 Hm</span></td>
+              <td style="color:rgba(255,255,255,0.72); line-height:1.45;">Rollender Auslauf nach Aegidienberg. Alle Reserven mobilisieren. Ziel 2:28 h finishen.</td>
+              <td style="text-align: right; color:#FFF; font-weight:700;">Ziel Bürgerhaus</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Bottom Setup Cards (7G-HM) -->
+      <div class="setup-grid">
+        <div class="setup-card">
+          <div class="setup-header">WETTER-SETUP · 3 °C &amp; SONNE</div>
+          <ul class="bullet-list">
+            <li class="bullet-item">
+              <span class="dot">•</span>
+              <div><strong>Kleidung:</strong> Dünnes Longsleeve + Windweste (keine dicke Winterjacke, Hitzestau vermeiden).</div>
+            </li>
+            <li class="bullet-item">
+              <span class="dot">•</span>
+              <div><strong>Peripherie:</strong> Dünnhandschuhe und Buff für die ersten 20 min, danach bei Betriebstemperatur in die Westentasche stecken.</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="setup-card">
+          <div class="setup-header">VERPFLEGUNG · GRAB &amp; GO</div>
+          <ul class="bullet-list">
+            <li class="bullet-item">
+              <span class="dot">•</span>
+              <div><strong>Treibstoff:</strong> Genau 1× 500 ml Softflask Malto körpernah in der Weste (kühlt nicht aus).</div>
+            </li>
+            <li class="bullet-item">
+              <span class="dot">•</span>
+              <div><strong>Stationen:</strong> An allen 4 Ladestationen nur im Gehen warmen Tee/Cola greifen (max. 10–15 s). Keine Stehpausen.</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
     </div>
+  </div>
 
-    <!-- ========================================================
-         VARIANTE 2: MINIMAL LINES TABLE (3 SPALTEN OHNE PACE)
-         ======================================================== -->
-    <div id="v2" class="marsch-slot">
-      <div class="section-label">
-        <span>RACEPLAN · ROADBOOK</span>
-        <span class="section-badge">Variante 2: Minimal Divider Lines (3 Spalten)</span>
+
+  <!-- ========================================================
+       RENNEN 2: BELGENBACHTRAIL 2027 (30,7 KM · 941 HM · EIFEL)
+       ======================================================== -->
+  <div id="race-belgenbach" class="race-pane">
+    <div class="cockpit-box">
+
+      <div class="cockpit-title-row">
+        <div>
+          <h1 class="cockpit-title">Belgenbachtrail 2027</h1>
+          <div style="font-size:12px; color:rgba(255,255,255,0.45); margin-top:4px;">Monschau-Konzen · Nordeifel (30,7 km · 941 Hm)</div>
+        </div>
+        <a href="https://belgenbachtrail.de/" target="_blank" class="minimal-link">Ausschreibung ↗</a>
       </div>
-      <table class="table-3col">
-        <thead>
-          <tr>
-            <th style="width: 170px;">Abschnitt</th>
-            <th>Taktik, Gelände &amp; Puls-Deckel</th>
-            <th style="width: 220px; text-align: right;">Verpflegung (Grab &amp; Go)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td style="font-size:17px; font-weight:900; color:#FFF;">KM 0 – 4,5</td>
-            <td style="color:rgba(255,255,255,0.72); line-height:1.45;">Rhythmus finden. Kältephase mit Handschuhen/Buff. Diszipliniert unter 122 bpm bleiben.</td>
-            <td style="text-align: right; color:rgba(255,255,255,0.55); font-weight:700;">KM 4,5: Tee im Gehen</td>
-          </tr>
-          <tr>
-            <td style="font-size:17px; font-weight:900; color:#FFF;">KM 4,5 – 12,0</td>
-            <td style="color:rgba(255,255,255,0.72); line-height:1.45;">Broderkonsberg &amp; Asberg. Steile Rampen zügig im Power-Hiking gehen (Azidose vermeiden!). Eigene Malto-Flask.</td>
-            <td style="text-align: right; color:rgba(255,255,255,0.55); font-weight:700;">KM 9 &amp; 12: Cola &amp; Banane</td>
-          </tr>
-          <tr>
-            <td style="font-size:17px; font-weight:900; color:#FFF;">KM 12,0 – 16,0</td>
-            <td style="color:rgba(255,255,255,0.72); line-height:1.45;">Breite Waldautobahnen. Rhythmisches Rollenlassen bei Ø 126–130 bpm. Kompakter Schritt.</td>
-            <td style="text-align: right; color:rgba(255,255,255,0.55); font-weight:700;">KM 16,0: Letzter Tee</td>
-          </tr>
-          <tr>
-            <td style="font-size:17px; font-weight:900; color:#FFF;">KM 16,0 – 21,4</td>
-            <td style="color:rgba(255,255,255,0.72); line-height:1.45;">Rollender Auslauf nach Aegidienberg. Alle Reserven mobilisieren. Zielkorridor 2:28 – 2:33 h finishen.</td>
-            <td style="text-align: right; color:#FFF; font-weight:700;">Ziel Bürgerhaus</td>
-          </tr>
-        </tbody>
-      </table>
+
+      <!-- 5 Big Numbers für Belgenbach -->
+      <div class="metrics-bar-5">
+        <div class="metric-cell">
+          <div class="metric-num">30.7</div>
+          <div class="metric-sub">Kilometer</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num">+941</div>
+          <div class="metric-sub">Höhenmeter</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num">10:00</div>
+          <div class="metric-sub">Start Konzen</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num">3:45</div>
+          <div class="metric-sub">Zielzeit (h) [Hyp.]</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num">6°C</div>
+          <div class="metric-sub">Bewölkt</div>
+        </div>
+      </div>
+
+      <!-- Belgenbach Key Visual mit Komoot Overlay -->
+      <div class="map-frame">
+        <a href="https://www.komoot.com/de-de/tour/belgenbachtrail" target="_blank" class="map-komoot-overlay">
+          Komoot Tour <span class="arrow">↗</span>
+        </a>
+        <img src="assets/belgenbach_cover.jpg" alt="Belgenbachtrail Strecke &amp; Trails" class="map-img">
+      </div>
+
+      <!-- MARSCHTABELLE SLOTS: BELGENBACH (5 Abschnitte / VPs) -->
+
+      <!-- Belgenbach: Style 1 Timeline -->
+      <div class="style-slot style-timeline active">
+        <div class="section-label">
+          <span>RACEPLAN · ROADBOOK (5 SEKTUREN)</span>
+          <span class="section-badge">Timeline Roadbook</span>
+        </div>
+        <div class="timeline-marsch">
+          <div class="timeline-row">
+            <div class="timeline-dot"></div>
+            <div class="timeline-box-3col">
+              <div class="t-km">KM 0 – 6,5</div>
+              <div class="t-tactic">Start Konzen, Einrollen ins Belgenbachtal. Schieferpfade, Puls diszipliniert &lt; 120 bpm halten.</div>
+              <div class="t-vp">VP 1 (KM 6,5): Warmer Tee</div>
+            </div>
+          </div>
+          <div class="timeline-row">
+            <div class="timeline-dot"></div>
+            <div class="timeline-box-3col">
+              <div class="t-km">KM 6,5 – 14,0</div>
+              <div class="t-tactic">Rurtal-Passage &amp; technische Wurzelpfade. Rhythmus finden, keine Bremskräfte vergeuden, saubere Trittsicherheit.</div>
+              <div class="t-vp">VP 2 (KM 14,0): Malto nachfüllen</div>
+            </div>
+          </div>
+          <div class="timeline-row">
+            <div class="timeline-dot"></div>
+            <div class="timeline-box-3col">
+              <div class="t-km">KM 14,0 – 21,5</div>
+              <div class="t-tactic">Steile Anstiege aus dem Tal. Zügiges Power-Hiking an allen Rampen (&gt; 12 % Steigung), ZNS &amp; Laktat im grünen Bereich.</div>
+              <div class="t-vp">VP 3 (KM 21,5): Cola &amp; Banane</div>
+            </div>
+          </div>
+          <div class="timeline-row">
+            <div class="timeline-dot"></div>
+            <div class="timeline-box-3col">
+              <div class="t-km">KM 21,5 – 27,0</div>
+              <div class="t-tactic">Höhenplateau &amp; Matschpassagen. Rollenlassen bei Ø 125–128 bpm, kompakte Schrittfrequenz beibehalten.</div>
+              <div class="t-vp">VP 4 (KM 27,0): Letzter Tee</div>
+            </div>
+          </div>
+          <div class="timeline-row">
+            <div class="timeline-dot"></div>
+            <div class="timeline-box-3col">
+              <div class="t-km">KM 27,0 – 30,7</div>
+              <div class="t-tactic">Schlussanstieg nach Monschau-Konzen. Alle verbleibenden Körner mobilisieren. Finisher-Durchzug ins Ziel.</div>
+              <div class="t-vp" style="color:#FFFFFF;">Ziel Konzen (Sportheim)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Belgenbach: Style 2 Lines Table -->
+      <div class="style-slot style-table">
+        <div class="section-label">
+          <span>RACEPLAN · ROADBOOK (5 SEKTUREN)</span>
+          <span class="section-badge">Minimal Lines Table</span>
+        </div>
+        <table class="table-3col">
+          <thead>
+            <tr>
+              <th style="width: 170px;">Abschnitt</th>
+              <th>Taktik, Gelände &amp; Puls-Deckel</th>
+              <th style="width: 220px; text-align: right;">Verpflegung</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-size:17px; font-weight:900; color:#FFF;">KM 0 – 6,5</td>
+              <td style="color:rgba(255,255,255,0.72); line-height:1.45;">Start Konzen, Einrollen ins Belgenbachtal. Schieferpfade, Puls diszipliniert &lt; 120 bpm halten.</td>
+              <td style="text-align: right; color:rgba(255,255,255,0.55); font-weight:700;">VP 1 (KM 6,5): Warmer Tee</td>
+            </tr>
+            <tr>
+              <td style="font-size:17px; font-weight:900; color:#FFF;">KM 6,5 – 14,0</td>
+              <td style="color:rgba(255,255,255,0.72); line-height:1.45;">Rurtal-Passage &amp; technische Wurzelpfade. Rhythmus finden, keine Bremskräfte vergeuden, Trittsicherheit.</td>
+              <td style="text-align: right; color:rgba(255,255,255,0.55); font-weight:700;">VP 2 (KM 14,0): Malto</td>
+            </tr>
+            <tr>
+              <td style="font-size:17px; font-weight:900; color:#FFF;">KM 14,0 – 21,5</td>
+              <td style="color:rgba(255,255,255,0.72); line-height:1.45;">Steile Anstiege aus dem Tal. Zügiges Power-Hiking an allen Rampen (&gt; 12 %), Laktat im grünen Bereich.</td>
+              <td style="text-align: right; color:rgba(255,255,255,0.55); font-weight:700;">VP 3 (KM 21,5): Cola/Banane</td>
+            </tr>
+            <tr>
+              <td style="font-size:17px; font-weight:900; color:#FFF;">KM 21,5 – 27,0</td>
+              <td style="color:rgba(255,255,255,0.72); line-height:1.45;">Höhenplateau &amp; Matschpassagen. Rollenlassen bei Ø 125–128 bpm, kompakte Schrittfrequenz.</td>
+              <td style="text-align: right; color:rgba(255,255,255,0.55); font-weight:700;">VP 4 (KM 27,0): Letzter Tee</td>
+            </tr>
+            <tr>
+              <td style="font-size:17px; font-weight:900; color:#FFF;">KM 27,0 – 30,7</td>
+              <td style="color:rgba(255,255,255,0.72); line-height:1.45;">Schlussanstieg nach Monschau-Konzen. Alle verbleibenden Körner mobilisieren. Finisher-Durchzug.</td>
+              <td style="text-align: right; color:#FFF; font-weight:700;">Ziel Konzen (Sportheim)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Belgenbach: Style 3 Floating Strips -->
+      <div class="style-slot style-strips">
+        <div class="section-label">
+          <span>RACEPLAN · ROADBOOK (5 SEKTUREN)</span>
+          <span class="section-badge">Floating Strips</span>
+        </div>
+        <div class="strip-matrix-3col">
+          <div class="strip-card-3col">
+            <div class="t-km">KM 0 – 6,5</div>
+            <div class="t-tactic">Start Konzen, Einrollen ins Belgenbachtal. Schieferpfade, Puls diszipliniert &lt; 120 bpm halten.</div>
+            <div class="t-vp">VP 1 (KM 6,5): Warmer Tee</div>
+          </div>
+          <div class="strip-card-3col">
+            <div class="t-km">KM 6,5 – 14,0</div>
+            <div class="t-tactic">Rurtal-Passage &amp; technische Wurzelpfade. Rhythmus finden, keine Bremskräfte vergeuden, Trittsicherheit.</div>
+            <div class="t-vp">VP 2 (KM 14,0): Malto</div>
+          </div>
+          <div class="strip-card-3col">
+            <div class="t-km">KM 14,0 – 21,5</div>
+            <div class="t-tactic">Steile Anstiege aus dem Tal. Zügiges Power-Hiking an allen Rampen (&gt; 12 %), Laktat im grünen Bereich.</div>
+            <div class="t-vp">VP 3 (KM 21,5): Cola/Banane</div>
+          </div>
+          <div class="strip-card-3col">
+            <div class="t-km">KM 21,5 – 27,0</div>
+            <div class="t-tactic">Höhenplateau &amp; Matschpassagen. Rollenlassen bei Ø 125–128 bpm, kompakte Schrittfrequenz.</div>
+            <div class="t-vp">VP 4 (KM 27,0): Letzter Tee</div>
+          </div>
+          <div class="strip-card-3col">
+            <div class="t-km">KM 27,0 – 30,7</div>
+            <div class="t-tactic">Schlussanstieg nach Monschau-Konzen. Alle verbleibenden Körner mobilisieren. Finisher-Durchzug.</div>
+            <div class="t-vp" style="color:#FFF;">Ziel Konzen (Sportheim)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Belgenbach: Style 4 Terrain & Profile -->
+      <div class="style-slot style-terrain">
+        <div class="section-label">
+          <span>RACEPLAN · ROADBOOK (5 SEKTUREN)</span>
+          <span class="section-badge">Gelände &amp; Höhenmeter-Bilanz</span>
+        </div>
+        <table class="table-terrain">
+          <thead>
+            <tr>
+              <th style="width: 150px;">Abschnitt</th>
+              <th style="width: 140px;">Gelände / Hm</th>
+              <th>Taktik &amp; HF-Deckel</th>
+              <th style="width: 220px; text-align: right;">Verpflegung</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-size:16px; font-weight:900; color:#FFF;">KM 0 – 6,5</td>
+              <td><span class="hm-tag">+80 / -160 Hm</span></td>
+              <td style="color:rgba(255,255,255,0.72); line-height:1.45;">Start Konzen, Einrollen ins Belgenbachtal. Schieferpfade, Puls diszipliniert &lt; 120 bpm halten.</td>
+              <td style="text-align: right; color:rgba(255,255,255,0.55); font-weight:700;">VP 1 (KM 6,5): Tee</td>
+            </tr>
+            <tr>
+              <td style="font-size:16px; font-weight:900; color:#FFF;">KM 6,5 – 14,0</td>
+              <td><span class="hm-tag">+190 / -180 Hm</span></td>
+              <td style="color:rgba(255,255,255,0.72); line-height:1.45;">Rurtal-Passage &amp; technische Wurzelpfade. Rhythmus finden, keine Bremskräfte vergeuden.</td>
+              <td style="text-align: right; color:rgba(255,255,255,0.55); font-weight:700;">VP 2 (KM 14,0): Malto</td>
+            </tr>
+            <tr>
+              <td style="font-size:16px; font-weight:900; color:#FFF;">KM 14,0 – 21,5</td>
+              <td><span class="hm-tag" style="color:#FFF; background:rgba(255,255,255,0.12);">+340 / -190 Hm</span></td>
+              <td style="color:rgba(255,255,255,0.72); line-height:1.45;">Steile Anstiege aus dem Tal. Zügiges Power-Hiking an allen Rampen (&gt; 12 %), Laktat schonen.</td>
+              <td style="text-align: right; color:rgba(255,255,255,0.55); font-weight:700;">VP 3 (KM 21,5): Cola/Banane</td>
+            </tr>
+            <tr>
+              <td style="font-size:16px; font-weight:900; color:#FFF;">KM 21,5 – 27,0</td>
+              <td><span class="hm-tag">+150 / -130 Hm</span></td>
+              <td style="color:rgba(255,255,255,0.72); line-height:1.45;">Höhenplateau &amp; Matschpassagen. Rollenlassen bei Ø 125–128 bpm, kompakte Schrittfrequenz.</td>
+              <td style="text-align: right; color:rgba(255,255,255,0.55); font-weight:700;">VP 4 (KM 27,0): Letzter Tee</td>
+            </tr>
+            <tr>
+              <td style="font-size:16px; font-weight:900; color:#FFF;">KM 27,0 – 30,7</td>
+              <td><span class="hm-tag">+181 / -40 Hm</span></td>
+              <td style="color:rgba(255,255,255,0.72); line-height:1.45;">Schlussanstieg nach Monschau-Konzen. Alle verbleibenden Körner mobilisieren. Finisher-Durchzug.</td>
+              <td style="text-align: right; color:#FFF; font-weight:700;">Ziel Konzen (Sportheim)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Bottom Setup Cards (Belgenbachtrail) -->
+      <div class="setup-grid">
+        <div class="setup-card">
+          <div class="setup-header">WETTER-SETUP · MÄRZ IN DER EIFEL (CA. 6 °C)</div>
+          <ul class="bullet-list">
+            <li class="bullet-item">
+              <span class="dot">•</span>
+              <div><strong>Kleidung:</strong> Langarm-Funktionsshirt + leichte Trailweste (kühle Bachtäler, Windschutz auf Hochflächen).</div>
+            </li>
+            <li class="bullet-item">
+              <span class="dot">•</span>
+              <div><strong>Peripherie:</strong> Dünne Handschuhe und Schlauchtuch für die ersten schattigen Rurtal-Kilometer.</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="setup-card">
+          <div class="setup-header">VERPFLEGUNG · GRAB &amp; GO (30,7 KM)</div>
+          <ul class="bullet-list">
+            <li class="bullet-item">
+              <span class="dot">•</span>
+              <div><strong>Treibstoff:</strong> 2× 500 ml Softflasks mit Malto-Lösung körpernah in der Weste (ausreichend für 30+ km).</div>
+            </li>
+            <li class="bullet-item">
+              <span class="dot">•</span>
+              <div><strong>Stationen:</strong> An allen 4 Verpflegungspunkten (KM 6,5 / 14 / 21,5 / 27) im Gehen warmen Tee/Cola greifen. Keine Stehpausen.</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
     </div>
-
-    <!-- ========================================================
-         VARIANTE 3: FLOATING CARD-STRIPS (3 SPALTEN)
-         ======================================================== -->
-    <div id="v3" class="marsch-slot">
-      <div class="section-label">
-        <span>RACEPLAN · ROADBOOK</span>
-        <span class="section-badge">Variante 3: Gestapelte Apple Glass Strips</span>
-      </div>
-      <div class="strip-matrix-3col">
-        <div class="strip-card-3col">
-          <div class="t-km">KM 0 – 4,5</div>
-          <div class="t-tactic">Rhythmus finden. Kältephase (Handschuhe/Buff an). Diszipliniert unter 122 bpm bleiben.</div>
-          <div class="t-vp">KM 4,5: Tee im Gehen</div>
-        </div>
-
-        <div class="strip-card-3col">
-          <div class="t-km">KM 4,5 – 12,0</div>
-          <div class="t-tactic">Broderkonsberg &amp; Asberg. Steile Rampen zügig im Power-Hiking gehen (Azidose vermeiden!). Eigene Malto-Flask.</div>
-          <div class="t-vp">KM 9 &amp; 12: Cola &amp; Banane</div>
-        </div>
-
-        <div class="strip-card-3col">
-          <div class="t-km">KM 12,0 – 16,0</div>
-          <div class="t-tactic">Breite Waldautobahnen. Rhythmisches Rollenlassen bei Ø 126–130 bpm. Kompakter Schritt.</div>
-          <div class="t-vp">KM 16,0: Letzter Tee</div>
-        </div>
-
-        <div class="strip-card-3col">
-          <div class="t-km">KM 16,0 – 21,4</div>
-          <div class="t-tactic">Rollender Auslauf nach Aegidienberg. Alle Reserven mobilisieren. Ziel 2:28 h finishen.</div>
-          <div class="t-vp" style="color:#FFF;">Ziel Bürgerhaus</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ========================================================
-         VARIANTE 4: GELÄNDE & HÖHENPROFIL (HM STATT PACE)
-         ======================================================== -->
-    <div id="v4" class="marsch-slot">
-      <div class="section-label">
-        <span>RACEPLAN · ROADBOOK</span>
-        <span class="section-badge">Variante 4: Gelände &amp; Höhenmeter-Bilanz</span>
-      </div>
-      <table class="table-terrain">
-        <thead>
-          <tr>
-            <th style="width: 150px;">Abschnitt</th>
-            <th style="width: 140px;">Gelände / Hm</th>
-            <th>Taktik &amp; HF-Deckel</th>
-            <th style="width: 200px; text-align: right;">Verpflegung</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td style="font-size:16px; font-weight:900; color:#FFF;">KM 0 – 4,5</td>
-            <td><span class="hm-tag">+40 / -80 Hm</span></td>
-            <td style="color:rgba(255,255,255,0.72); line-height:1.45;">Rhythmus finden. Kältephase (Handschuhe/Buff). Diszipliniert unter 122 bpm bleiben.</td>
-            <td style="text-align: right; color:rgba(255,255,255,0.55); font-weight:700;">KM 4,5: Tee im Gehen</td>
-          </tr>
-          <tr>
-            <td style="font-size:16px; font-weight:900; color:#FFF;">KM 4,5 – 12,0</td>
-            <td><span class="hm-tag" style="color:#FFF; background:rgba(255,255,255,0.12);">+210 / -60 Hm</span></td>
-            <td style="color:rgba(255,255,255,0.72); line-height:1.45;">Broderkonsberg &amp; Asberg. Steile Rampen zügig im Power-Hiking gehen (Azidose vermeiden!).</td>
-            <td style="text-align: right; color:rgba(255,255,255,0.55); font-weight:700;">KM 9 &amp; 12: Cola &amp; Banane</td>
-          </tr>
-          <tr>
-            <td style="font-size:16px; font-weight:900; color:#FFF;">KM 12,0 – 16,0</td>
-            <td><span class="hm-tag">+30 / -120 Hm</span></td>
-            <td style="color:rgba(255,255,255,0.72); line-height:1.45;">Breite Waldautobahnen. Rhythmisches Rollenlassen bei Ø 126–130 bpm. Kompakter Schritt.</td>
-            <td style="text-align: right; color:rgba(255,255,255,0.55); font-weight:700;">KM 16,0: Letzter Tee</td>
-          </tr>
-          <tr>
-            <td style="font-size:16px; font-weight:900; color:#FFF;">KM 16,0 – 21,4</td>
-            <td><span class="hm-tag">+80 / -90 Hm</span></td>
-            <td style="color:rgba(255,255,255,0.72); line-height:1.45;">Rollender Auslauf nach Aegidienberg. Alle Reserven mobilisieren. Ziel 2:28 h finishen.</td>
-            <td style="text-align: right; color:#FFF; font-weight:700;">Ziel Bürgerhaus</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <!-- ========================================================
-         VARIANTE 5: SPLIT-ROWS MIT VP-PILL (KOMPAKT & MINIMAL)
-         ======================================================== -->
-    <div id="v5" class="marsch-slot">
-      <div class="section-label">
-        <span>RACEPLAN · ROADBOOK</span>
-        <span class="section-badge">Variante 5: Apple Split-Rows mit dezenten VP-Pills</span>
-      </div>
-      <div class="split-pill-list">
-        <div class="split-pill-card">
-          <div class="spc-left">
-            <div style="font-size:17px; font-weight:900; color:#FFF;">KM 0 – 4,5</div>
-            <div style="font-size:10.5px; color:rgba(255,255,255,0.4); text-transform:uppercase; margin-top:2px;">Einrollen</div>
-          </div>
-          <div class="spc-center">
-            Rhythmus finden. Kältephase mit Handschuhen und Buff. Puls diszipliniert unter 122 bpm halten.
-          </div>
-          <div class="spc-vp-pill">KM 4,5: Tee im Gehen</div>
-        </div>
-
-        <div class="split-pill-card">
-          <div class="spc-left">
-            <div style="font-size:17px; font-weight:900; color:#FFF;">KM 4,5 – 12,0</div>
-            <div style="font-size:10.5px; color:rgba(255,255,255,0.4); text-transform:uppercase; margin-top:2px;">Klettern</div>
-          </div>
-          <div class="spc-center">
-            Broderkonsberg &amp; Asberg. Steile Rampen zügig im Power-Hiking gehen (Azidose vermeiden!). Eigene Malto-Flask.
-          </div>
-          <div class="spc-vp-pill">KM 9 &amp; 12: Cola &amp; Banane</div>
-        </div>
-
-        <div class="split-pill-card">
-          <div class="spc-left">
-            <div style="font-size:17px; font-weight:900; color:#FFF;">KM 12,0 – 16,0</div>
-            <div style="font-size:10.5px; color:rgba(255,255,255,0.4); text-transform:uppercase; margin-top:2px;">Waldwege</div>
-          </div>
-          <div class="spc-center">
-            Breite Waldautobahnen. Rhythmisches Rollenlassen bei Ø 126–130 bpm. Kompakter Schritt.
-          </div>
-          <div class="spc-vp-pill">KM 16,0: Letzter Tee</div>
-        </div>
-
-        <div class="split-pill-card">
-          <div class="spc-left">
-            <div style="font-size:17px; font-weight:900; color:#FFF;">KM 16,0 – 21,4</div>
-            <div style="font-size:10.5px; color:rgba(255,255,255,0.4); text-transform:uppercase; margin-top:2px;">Finale</div>
-          </div>
-          <div class="spc-center">
-            Rollender Auslauf nach Aegidienberg. Alle Reserven mobilisieren. Zielkorridor 2:28 – 2:33 h finishen.
-          </div>
-          <div class="spc-vp-pill" style="color:#FFF; border-color:rgba(255,255,255,0.25);">Ziel Bürgerhaus</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Setup Bullets (Wetter & Verpflegung) -->
-    <div class="setup-grid">
-      <div class="setup-card">
-        <div class="setup-header">WETTER-SETUP · 3 °C &amp; SONNE</div>
-        <ul class="bullet-list">
-          <li class="bullet-item">
-            <span class="dot">•</span>
-            <div><strong>Kleidung:</strong> Dünnes Longsleeve + Windweste (keine dicke Winterjacke, Hitzestau vermeiden).</div>
-          </li>
-          <li class="bullet-item">
-            <span class="dot">•</span>
-            <div><strong>Peripherie:</strong> Dünnhandschuhe und Buff für die ersten 20 min, danach bei Betriebstemperatur in die Westentasche stecken.</div>
-          </li>
-        </ul>
-      </div>
-
-      <div class="setup-card">
-        <div class="setup-header">VERPFLEGUNG · GRAB &amp; GO</div>
-        <ul class="bullet-list">
-          <li class="bullet-item">
-            <span class="dot">•</span>
-            <div><strong>Treibstoff:</strong> Genau 1× 500 ml Softflask Malto körpernah in der Weste (kühlt nicht aus).</div>
-          </li>
-          <li class="bullet-item">
-            <span class="dot">•</span>
-            <div><strong>Stationen:</strong> An allen 4 Ladestationen nur im Gehen warmen Tee/Cola greifen (max. 10–15 s). Keine Stehpausen.</div>
-          </li>
-        </ul>
-      </div>
-    </div>
-
   </div>
 
   <script>
-    function switchMarsch(id) {
-      document.querySelectorAll('.marsch-slot').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('.variant-btn').forEach(el => el.classList.remove('active'));
+    function switchRace(raceId) {
+      document.querySelectorAll('.race-pane').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.race-btn').forEach(el => el.classList.remove('active'));
       
-      const target = document.getElementById(id);
-      if (target) target.classList.add('active');
+      const targetPane = document.getElementById(raceId);
+      if (targetPane) targetPane.classList.add('active');
 
-      const btn = Array.from(document.querySelectorAll('.variant-btn')).find(b => b.getAttribute('onclick').includes(id));
-      if (btn) btn.classList.add('active');
+      const clickedBtn = Array.from(document.querySelectorAll('.race-btn')).find(b => b.getAttribute('onclick').includes(raceId));
+      if (clickedBtn) clickedBtn.classList.add('active');
+    }
+
+    function switchStyle(styleName) {
+      document.querySelectorAll('.style-btn').forEach(el => el.classList.remove('active'));
+      const activeBtn = Array.from(document.querySelectorAll('.style-btn')).find(b => b.getAttribute('onclick').includes(styleName));
+      if (activeBtn) activeBtn.classList.add('active');
+
+      document.querySelectorAll('.style-slot').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll(`.style-${styleName}`).forEach(el => el.classList.add('active'));
     }
   </script>
 
