@@ -1622,191 +1622,118 @@
 
             <!-- VIEW 1: MAP & PROFILE (Streckenverlauf & Höhenprofil) -->
             <div class="macos-tab-view view-map active">
-              <!-- Left Pane: 4 Pinned Metric Cards + Schlüsselpunkte -->
-              <div class="macos-left-pane">
-                <div class="macos-metrics-strip">
-                  <div class="macos-metric-pill">
-                    <div class="num">30.7</div>
-                    <div class="lbl">Kilometer</div>
-                  </div>
-                  <div class="macos-metric-pill">
-                    <div class="num">+941</div>
-                    <div class="lbl">Höhenmeter</div>
-                  </div>
-                  <div class="macos-metric-pill">
-                    <div class="num">10:00</div>
-                    <div class="lbl">Start Konzen</div>
-                  </div>
-                  <div class="macos-metric-pill">
-                    <div class="num">3:45</div>
-                    <div class="lbl">Ziel [Hyp.]</div>
-                  </div>
+              <!-- Borderless 5 Key Metrics -->
+              <div class="metrics-bar-5">
+                <div class="metric-cell">
+                  <div class="metric-num">30.7</div>
+                  <div class="metric-sub">Kilometer</div>
                 </div>
-
-                <div class="macos-list-header">Schlüsselpunkte &amp; Bachtäler</div>
-                <div class="macos-stage-list">
-                  <div class="macos-stage-row">
-                    <div class="macos-stage-info">
-                      <div class="macos-stage-km">KM 0,0 · Sportheim Konzen</div>
-                      <div class="macos-stage-desc">Start &amp; Einrollen ins Belgenbachtal</div>
-                    </div>
-                    <div class="macos-stage-badge">10:00</div>
-                  </div>
-                  <div class="macos-stage-row">
-                    <div class="macos-stage-info">
-                      <div class="macos-stage-km">KM 6,5 · Belgenbacher Mühle</div>
-                      <div class="macos-stage-desc">Schieferpfade &amp; Einstieg Rurtal</div>
-                    </div>
-                    <div class="macos-stage-badge">+80 Hm</div>
-                  </div>
-                  <div class="macos-stage-row">
-                    <div class="macos-stage-info">
-                      <div class="macos-stage-km">KM 14,0 · Grünental / Rur</div>
-                      <div class="macos-stage-desc">Wurzelpassagen &amp; steile Rampen (&gt; 12 %)</div>
-                    </div>
-                    <div class="macos-stage-badge">+340 Hm</div>
-                  </div>
-                  <div class="macos-stage-row">
-                    <div class="macos-stage-info">
-                      <div class="macos-stage-km">KM 30,7 · Konzen Sportheim</div>
-                      <div class="macos-stage-desc">Schlussanstieg aus dem Tal ins Ziel</div>
-                    </div>
-                    <div class="macos-stage-badge" style="color:#FFF; background:rgba(255,255,255,0.15);">Ziel</div>
-                  </div>
+                <div class="metric-cell">
+                  <div class="metric-num">+941</div>
+                  <div class="metric-sub">Höhenmeter</div>
+                </div>
+                <div class="metric-cell">
+                  <div class="metric-num">10:00</div>
+                  <div class="metric-sub">Start Konzen</div>
+                </div>
+                <div class="metric-cell">
+                  <div class="metric-num">3:45</div>
+                  <div class="metric-sub">Zielzeit [Hyp.]</div>
+                </div>
+                <div class="metric-cell">
+                  <div class="metric-num">6°C</div>
+                  <div class="metric-sub">Bewölkt</div>
                 </div>
               </div>
 
-              <!-- Right Pane: Hero Visual Poster -->
-              <div class="macos-right-pane">
-                <div class="macos-poster-visual">
-                  <a href="https://www.peak-flow.app/?rennen=79ad147d-c935-4c51-a356-6efd4af7edff" target="_blank" class="map-komoot-overlay">
-                    Peak Flow Route ↗
-                  </a>
-                  <img src="assets/belgenbach_route_map.jpg" alt="Belgenbachtrail Streckenkarte" class="macos-poster-img">
-                </div>
-                <div class="macos-poster-body">
-                  <div class="macos-poster-hero-name">Belgenbachtrail 2027 · 30,7k (941 Hm)</div>
-                  <div class="macos-poster-meta-grid">
-                    <div class="macos-meta-card">
-                      <div class="macos-meta-lbl">STRECKE &amp; TERRAIN</div>
-                      <div class="macos-meta-val">Singletrails, Schieferpfade &amp; Rurtal-Wurzeln</div>
-                    </div>
-                    <div class="macos-meta-card">
-                      <div class="macos-meta-lbl">ZIELKORRIDOR</div>
-                      <div class="macos-meta-val">3:40 – 3:55 h [Hypothese] · Fokus ZNS-Ökonomie</div>
-                    </div>
-                  </div>
-                </div>
+              <!-- Map with Peak Flow Overlay (Clean direct framing) -->
+              <div class="map-frame" style="margin-bottom: 0;">
+                <a href="https://www.peak-flow.app/?rennen=79ad147d-c935-4c51-a356-6efd4af7edff" target="_blank" class="map-komoot-overlay">
+                  Peak Flow Route <span class="arrow">↗</span>
+                </a>
+                <img src="assets/belgenbach_route_map.jpg" alt="Belgenbachtrail Streckenkarte &amp; Höhenprofil" class="map-img">
               </div>
             </div>
 
-            <!-- VIEW 2: ROADBOOK & TACTICS (Marschtabelle & Renntaktik) -->
+            <!-- VIEW 2: MARSCHTABELLE & TAKTIK -->
             <div class="macos-tab-view view-roadbook">
-              <!-- Left Pane: Pacing & Heart Rate Tactical Cards -->
-              <div class="macos-left-pane">
-                <div class="macos-list-header">Puls- &amp; Renntaktik-Direktiven</div>
-                <div class="macos-card-grid">
-                  <div class="macos-card-box">
-                    <div class="macos-card-box-header">
-                      <span class="macos-card-box-title">Einrollen Belgenbachtal</span>
-                      <span class="macos-card-box-badge">&lt; 120 bpm</span>
-                    </div>
-                    <div class="macos-card-box-text">Puls diszipliniert halten. Schieferpfade sauber antreten und keine hektischen Überholmanöver im Trail-Stau.</div>
-                  </div>
-                  <div class="macos-card-box">
-                    <div class="macos-card-box-header">
-                      <span class="macos-card-box-title">Steilanstiege Rurtal</span>
-                      <span class="macos-card-box-badge">Power-Hiking &gt; 12%</span>
-                    </div>
-                    <div class="macos-card-box-text">Steile Uphills aus dem Flusstal kompromisslos im Power-Hiking gehen, um Laktatanhäufung vor KM 20 zu verhindern.</div>
-                  </div>
-                  <div class="macos-card-box">
-                    <div class="macos-card-box-header">
-                      <span class="macos-card-box-title">Höhenplateau</span>
-                      <span class="macos-card-box-badge">125–128 bpm</span>
-                    </div>
-                    <div class="macos-card-box-text">KM 21,5–27: Rollenlassen bei moderater Intensität, kompakte Schrittfrequenz bei Schlamm- und Matschpassagen.</div>
+              <div class="section-label" style="margin-bottom: 14px;">
+                <span>RACEPLAN · ROADBOOK</span>
+                <span class="section-badge">Timeline Roadbook</span>
+              </div>
+              <div class="timeline-marsch" style="margin-bottom: 0;">
+                <div class="timeline-row">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-box-3col">
+                    <div class="t-km">KM 0 – 6,5</div>
+                    <div class="t-tactic">Start Konzen, Einrollen ins Belgenbachtal. Schieferpfade, Puls diszipliniert &lt; 120 bpm halten.</div>
+                    <div class="t-vp">VP 1 (KM 6,5): Warmer Tee</div>
                   </div>
                 </div>
-              </div>
-
-              <!-- Right Pane: Full Marschtabelle Table -->
-              <div class="macos-right-pane" style="padding: 14px 16px; background: rgba(22, 26, 36, 0.95);">
-                <div class="macos-poster-hero-name" style="font-size:14px; margin-bottom: 6px;">Marschtabelle · 5 Sektoren</div>
-                <table class="macos-table-styled">
-                  <tr>
-                    <td style="font-weight:900; color:#FFF; width:110px;">KM 0 – 6,5</td>
-                    <td>Start Konzen, Einrollen Belgenbachtal (&lt; 120 bpm).</td>
-                    <td style="text-align:right; color:var(--apple-cyan); font-weight:800; width:110px;">VP 1: Tee</td>
-                  </tr>
-                  <tr>
-                    <td style="font-weight:900; color:#FFF;">KM 6,5 – 14,0</td>
-                    <td>Rurtal-Passage &amp; Wurzelpfade. Trittsicherheit, Fluss.</td>
-                    <td style="text-align:right; color:var(--apple-cyan); font-weight:800;">VP 2: Malto</td>
-                  </tr>
-                  <tr>
-                    <td style="font-weight:900; color:#FFF;">KM 14,0 – 21,5</td>
-                    <td>Steile Anstiege (+340 Hm). Power-Hiking an allen Rampen.</td>
-                    <td style="text-align:right; color:var(--apple-cyan); font-weight:800;">VP 3: Cola</td>
-                  </tr>
-                  <tr>
-                    <td style="font-weight:900; color:#FFF;">KM 21,5 – 27,0</td>
-                    <td>Höhenplateau &amp; Matschpassagen. Rollen Ø 125–128 bpm.</td>
-                    <td style="text-align:right; color:var(--apple-cyan); font-weight:800;">VP 4: Tee</td>
-                  </tr>
-                  <tr>
-                    <td style="font-weight:900; color:#FFF;">KM 27,0 – 30,7</td>
-                    <td>Schlussanstieg nach Konzen. Alle Reserven mobilisieren.</td>
-                    <td style="text-align:right; color:#FFF; font-weight:800;">Ziel Konzen</td>
-                  </tr>
-                </table>
+                <div class="timeline-row">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-box-3col">
+                    <div class="t-km">KM 6,5 – 14,0</div>
+                    <div class="t-tactic">Rurtal-Passage &amp; technische Wurzelpfade. Rhythmus finden, keine Bremskräfte vergeuden, saubere Trittsicherheit.</div>
+                    <div class="t-vp">VP 2 (KM 14,0): Malto nachfüllen</div>
+                  </div>
+                </div>
+                <div class="timeline-row">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-box-3col">
+                    <div class="t-km">KM 14,0 – 21,5</div>
+                    <div class="t-tactic">Steile Anstiege aus dem Tal (+340 Hm). Zügiges Power-Hiking an allen Rampen (&gt; 12 % Steigung), ZNS &amp; Laktat im grünen Bereich.</div>
+                    <div class="t-vp">VP 3 (KM 21,5): Cola &amp; Banane</div>
+                  </div>
+                </div>
+                <div class="timeline-row">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-box-3col">
+                    <div class="t-km">KM 21,5 – 27,0</div>
+                    <div class="t-tactic">Höhenplateau &amp; Matschpassagen. Rhythmisches Rollenlassen bei Ø 125–128 bpm. Kompakte Schrittfrequenz.</div>
+                    <div class="t-vp">VP 4 (KM 27,0): Warmer Tee</div>
+                  </div>
+                </div>
+                <div class="timeline-row">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-box-3col">
+                    <div class="t-km">KM 27,0 – 30,7</div>
+                    <div class="t-tactic">Schlussanstieg nach Konzen. Alle Reserven mobilisieren. Zielkorridor 3:40 – 3:55 h finishen.</div>
+                    <div class="t-vp" style="color:#FFFFFF;">Ziel Sportheim Konzen</div>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <!-- VIEW 3: GEAR & GRAB & GO (Ausrüstung & Grab & Go) -->
+            <!-- VIEW 3: AUSRÜSTUNG & GRAB & GO -->
             <div class="macos-tab-view view-gear">
-              <!-- Left Pane: Weather & Clothing Setup -->
-              <div class="macos-left-pane">
-                <div class="macos-list-header">Wetter &amp; Bekleidung (März Eifel · ca. 6 °C)</div>
-                <div class="macos-card-grid">
-                  <div class="macos-card-box">
-                    <div class="macos-card-box-header">
-                      <span class="macos-card-box-title">Oberkörper</span>
-                      <span class="macos-card-box-badge">Windschutz</span>
-                    </div>
-                    <div class="macos-card-box-text">Langarm-Funktionsshirt + leichte Trailweste (schützt vor eisigem Wind auf den Höhenzügen).</div>
-                  </div>
-                  <div class="macos-card-box">
-                    <div class="macos-card-box-header">
-                      <span class="macos-card-box-title">Peripherie</span>
-                      <span class="macos-card-box-badge">Kälteschutz</span>
-                    </div>
-                    <div class="macos-card-box-text">Dünne Handschuhe und Schlauchtuch für die ersten schattigen Rurtal-Kilometer.</div>
-                  </div>
-                  <div class="macos-card-box">
-                    <div class="macos-card-box-header">
-                      <span class="macos-card-box-title">Schuhwerk</span>
-                      <span class="macos-card-box-badge">5 mm Stollen</span>
-                    </div>
-                    <div class="macos-card-box-text">Bissiges Profil für feuchte Schiefersteige, nasse Wurzeln und Eifel-Schlamm.</div>
-                  </div>
+              <div class="setup-grid" style="margin-bottom: 0;">
+                <div class="setup-card">
+                  <div class="setup-header">WETTER-SETUP · MÄRZ IN DER EIFEL (CA. 6 °C)</div>
+                  <ul class="bullet-list">
+                    <li class="bullet-item">
+                      <span class="dot">•</span>
+                      <div><strong>Kleidung:</strong> Langarm-Funktionsshirt + leichte Trailweste (kühle Bachtäler, Windschutz auf Hochflächen).</div>
+                    </li>
+                    <li class="bullet-item">
+                      <span class="dot">•</span>
+                      <div><strong>Peripherie:</strong> Dünne Handschuhe und Schlauchtuch für die ersten schattigen Rurtal-Kilometer.</div>
+                    </li>
+                  </ul>
                 </div>
-              </div>
 
-              <!-- Right Pane: Grab & Go Fuel Strategy -->
-              <div class="macos-right-pane" style="padding: 16px 18px; background: rgba(22, 26, 36, 0.95); display: flex; flex-direction: column; gap: 12px;">
-                <div class="macos-poster-hero-name" style="font-size:15px;">Grab &amp; Go Treibstoff-Protokoll</div>
-                <div class="macos-meta-card" style="background: rgba(255,159,10,0.08); border-color: rgba(255,159,10,0.25);">
-                  <div class="macos-meta-lbl" style="color:var(--apple-orange);">SSOT EIGENVERPFLEGUNG</div>
-                  <div class="macos-meta-val">Genau 2× 500 ml Softflasks mit Maltodextrin-Lösung in den Brusttaschen. Kontinuierliche Energie über 30,7 km ohne Magenbelastung.</div>
-                </div>
-                <div class="macos-meta-card">
-                  <div class="macos-meta-lbl">STRECKEN-VERPFLEGUNGSPUNKTE (4 VPs)</div>
-                  <div class="macos-meta-val">An den 4 VPs (KM 6,5 / 14 / 21,5 / 27) im Gehen warmen Tee oder Cola greifen. Strikte Regel: Keine Stehpausen.</div>
-                </div>
-                <div class="macos-meta-card">
-                  <div class="macos-meta-lbl">REGENERATION NACH DEM RENNEN</div>
-                  <div class="macos-meta-val">Nach dem Sonntags-Wettkampf sind Montag und Dienstag zwingend 2 volle Tage vollständige Recovery (Ruhetag / CHILL / passiv).</div>
+                <div class="setup-card">
+                  <div class="setup-header">VERPFLEGUNG · GRAB &amp; GO (30,7 KM)</div>
+                  <ul class="bullet-list">
+                    <li class="bullet-item">
+                      <span class="dot">•</span>
+                      <div><strong>Treibstoff:</strong> 2× 500 ml Softflasks mit Malto-Lösung körpernah in der Weste (ausreichend für 30+ km).</div>
+                    </li>
+                    <li class="bullet-item">
+                      <span class="dot">•</span>
+                      <div><strong>Stationen:</strong> An allen 4 Verpflegungspunkten (KM 6,5 / 14 / 21,5 / 27) im Gehen warmen Tee/Cola greifen. Keine Stehpausen.</div>
+                    </li>
+                  </ul>
                 </div>
               </div>
             </div>
@@ -2084,186 +2011,110 @@
 
             <!-- VIEW 1: MAP & PROFILE (Streckenverlauf & Höhenprofil) -->
             <div class="macos-tab-view view-map active">
-              <!-- Left Pane: 4 Pinned Metric Cards + Schlüsselpunkte -->
-              <div class="macos-left-pane">
-                <div class="macos-metrics-strip">
-                  <div class="macos-metric-pill">
-                    <div class="num">22.8</div>
-                    <div class="lbl">Kilometer</div>
-                  </div>
-                  <div class="macos-metric-pill">
-                    <div class="num">+851</div>
-                    <div class="lbl">Höhenmeter</div>
-                  </div>
-                  <div class="macos-metric-pill">
-                    <div class="num">10:30</div>
-                    <div class="lbl">Start Nideggen</div>
-                  </div>
-                  <div class="macos-metric-pill">
-                    <div class="num">2:45</div>
-                    <div class="lbl">Ziel [Hyp.]</div>
-                  </div>
+              <!-- Borderless 5 Key Metrics -->
+              <div class="metrics-bar-5">
+                <div class="metric-cell">
+                  <div class="metric-num">22.8</div>
+                  <div class="metric-sub">Kilometer</div>
                 </div>
-
-                <div class="macos-list-header">Schlüsselpunkte &amp; Felsen</div>
-                <div class="macos-stage-list">
-                  <div class="macos-stage-row">
-                    <div class="macos-stage-info">
-                      <div class="macos-stage-km">KM 0,0 · Burg Nideggen</div>
-                      <div class="macos-stage-desc">Start &amp; steiler Downhill nach Brück</div>
-                    </div>
-                    <div class="macos-stage-badge">10:30</div>
-                  </div>
-                  <div class="macos-stage-row">
-                    <div class="macos-stage-info">
-                      <div class="macos-stage-km">KM 8,5 · Obermaubach</div>
-                      <div class="macos-stage-desc">Staubecken-Ufer · Schnelles Flachrollen</div>
-                    </div>
-                    <div class="macos-stage-badge">-220 Hm</div>
-                  </div>
-                  <div class="macos-stage-row">
-                    <div class="macos-stage-info">
-                      <div class="macos-stage-km">KM 16,0 · Eugenienstein &amp; Kickley</div>
-                      <div class="macos-stage-desc">Buntsandstein-Kanten (&gt; 20 % Power-Hiking)</div>
-                    </div>
-                    <div class="macos-stage-badge">+310 Hm</div>
-                  </div>
-                  <div class="macos-stage-row">
-                    <div class="macos-stage-info">
-                      <div class="macos-stage-km">KM 22,8 · Burg Nideggen Finish</div>
-                      <div class="macos-stage-desc">Schlussanstieg in den historischen Burghof</div>
-                    </div>
-                    <div class="macos-stage-badge" style="color:#FFF; background:rgba(255,255,255,0.15);">Ziel</div>
-                  </div>
+                <div class="metric-cell">
+                  <div class="metric-num">+851</div>
+                  <div class="metric-sub">Höhenmeter</div>
+                </div>
+                <div class="metric-cell">
+                  <div class="metric-num">10:30</div>
+                  <div class="metric-sub">Start Nideggen</div>
+                </div>
+                <div class="metric-cell">
+                  <div class="metric-num">2:45</div>
+                  <div class="metric-sub">Zielzeit [Hyp.]</div>
+                </div>
+                <div class="metric-cell">
+                  <div class="metric-num">12°C</div>
+                  <div class="metric-sub">Frühling</div>
                 </div>
               </div>
 
-              <!-- Right Pane: Hero Visual Poster -->
-              <div class="macos-right-pane">
-                <div class="macos-poster-visual">
-                  <a href="https://tracedetrail.fr/fr/trace/275720" target="_blank" class="map-komoot-overlay">
-                    Trace de Trail ↗
-                  </a>
-                  <img src="assets/ret22_route_map.jpg" alt="Rureifel Trail Streckenkarte" class="macos-poster-img">
-                </div>
-                <div class="macos-poster-body">
-                  <div class="macos-poster-hero-name">Rureifel Trail RET22 · 22,8k (851 Hm)</div>
-                  <div class="macos-poster-meta-grid">
-                    <div class="macos-meta-card">
-                      <div class="macos-meta-lbl">STRECKE &amp; TERRAIN</div>
-                      <div class="macos-meta-val">Buntsandstein-Felsen, Schiefersteige &amp; Seeufer</div>
-                    </div>
-                    <div class="macos-meta-card">
-                      <div class="macos-meta-lbl">ZIELKORRIDOR</div>
-                      <div class="macos-meta-val">2:40 – 2:55 h [Hypothese] · Sauberes Pacing</div>
-                    </div>
-                  </div>
-                </div>
+              <!-- Map with Trace de Trail Overlay (Clean direct framing) -->
+              <div class="map-frame" style="margin-bottom: 0;">
+                <a href="https://tracedetrail.fr/fr/trace/275720" target="_blank" class="map-komoot-overlay">
+                  Trace de Trail <span class="arrow">↗</span>
+                </a>
+                <img src="assets/ret22_route_map.jpg" alt="Rureifel Trail Streckenkarte &amp; Höhenprofil" class="map-img">
               </div>
             </div>
 
-            <!-- VIEW 2: ROADBOOK & TACTICS (Marschtabelle & Renntaktik) -->
+            <!-- VIEW 2: MARSCHTABELLE & TAKTIK -->
             <div class="macos-tab-view view-roadbook">
-              <!-- Left Pane: Pacing & Heart Rate Tactical Cards -->
-              <div class="macos-left-pane">
-                <div class="macos-list-header">Puls- &amp; Renntaktik-Direktiven</div>
-                <div class="macos-card-grid">
-                  <div class="macos-card-box">
-                    <div class="macos-card-box-header">
-                      <span class="macos-card-box-title">Downhill nach Brück</span>
-                      <span class="macos-card-box-badge">Federnder Schritt</span>
-                    </div>
-                    <div class="macos-card-box-text">Ersten Downhill nicht überpacen. Oberschenkelmuskulatur für die späteren Steilanstiege im Hürtgenwald schonen.</div>
-                  </div>
-                  <div class="macos-card-box">
-                    <div class="macos-card-box-header">
-                      <span class="macos-card-box-title">Staubecken Obermaubach</span>
-                      <span class="macos-card-box-badge">126–130 bpm</span>
-                    </div>
-                    <div class="macos-card-box-text">KM 6–14 flaches Rollen am Seeufer. Flüssigen Schritt aufbauen, Zeit gutmachen, aber Puls strikt im GA2-Korridor halten.</div>
-                  </div>
-                  <div class="macos-card-box">
-                    <div class="macos-card-box-header">
-                      <span class="macos-card-box-title">Eugenienstein &amp; Kickley</span>
-                      <span class="macos-card-box-badge">Power-Hiking &gt; 20%</span>
-                    </div>
-                    <div class="macos-card-box-text">Extrem steile Uphills kompromisslos gehen. Hände auf die Oberschenkel, gleichmäßige Atmung, keine Laktat-Blockade riskieren.</div>
+              <div class="section-label" style="margin-bottom: 14px;">
+                <span>RACEPLAN · ROADBOOK</span>
+                <span class="section-badge">Timeline Roadbook</span>
+              </div>
+              <div class="timeline-marsch" style="margin-bottom: 0;">
+                <div class="timeline-row">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-box-3col">
+                    <div class="t-km">KM 0 – 6,0</div>
+                    <div class="t-tactic">Start Burg Nideggen, Downhill nach Brück. Federnder Schritt, keine Oberschenkel überlasten.</div>
+                    <div class="t-vp">VP 1 (KM 6,0): Warmer Tee</div>
                   </div>
                 </div>
-              </div>
-
-              <!-- Right Pane: Full Marschtabelle Table -->
-              <div class="macos-right-pane" style="padding: 14px 16px; background: rgba(22, 26, 36, 0.95);">
-                <div class="macos-poster-hero-name" style="font-size:14px; margin-bottom: 6px;">Marschtabelle · 4 Abschnitte</div>
-                <table class="macos-table-styled">
-                  <tr>
-                    <td style="font-weight:900; color:#FFF; width:110px;">KM 0 – 6,0</td>
-                    <td>Start Burg Nideggen, Downhill &amp; Anstieg Bergstein.</td>
-                    <td style="text-align:right; color:var(--apple-cyan); font-weight:800; width:110px;">VP 1: Tee</td>
-                  </tr>
-                  <tr>
-                    <td style="font-weight:900; color:#FFF;">KM 6,0 – 14,0</td>
-                    <td>Bergstein, Trail-Abstieg &amp; Rollen Obermaubach Seeufer.</td>
-                    <td style="text-align:right; color:var(--apple-cyan); font-weight:800;">VP 2: Malto</td>
-                  </tr>
-                  <tr>
-                    <td style="font-weight:900; color:#FFF;">KM 14,0 – 18,5</td>
-                    <td>Eugenienstein &amp; Kickley (+310 Hm). Steilrampen Power-Hiking.</td>
-                    <td style="text-align:right; color:var(--apple-cyan); font-weight:800;">VP 3: Cola</td>
-                  </tr>
-                  <tr>
-                    <td style="font-weight:900; color:#FFF;">KM 18,5 – 22,8</td>
-                    <td>Finaler Buntsandstein-Uphill zurück zur Burg Nideggen.</td>
-                    <td style="text-align:right; color:#FFF; font-weight:800;">Ziel Burg</td>
-                  </tr>
-                </table>
+                <div class="timeline-row">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-box-3col">
+                    <div class="t-km">KM 6,0 – 14,0</div>
+                    <div class="t-tactic">Staubecken Obermaubach Seeufer. Schnelles Flachrollen, GA2-Puls diszipliniert halten (126–130 bpm).</div>
+                    <div class="t-vp">VP 2 (KM 14,0): Malto nachfüllen</div>
+                  </div>
+                </div>
+                <div class="timeline-row">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-box-3col">
+                    <div class="t-km">KM 14,0 – 18,5</div>
+                    <div class="t-tactic">Eugenienstein &amp; Kickley (+310 Hm). Extreme Steilrampen kompromisslos im Power-Hiking gehen.</div>
+                    <div class="t-vp">VP 3 (KM 18,5): Cola</div>
+                  </div>
+                </div>
+                <div class="timeline-row">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-box-3col">
+                    <div class="t-km">KM 18,5 – 22,8</div>
+                    <div class="t-tactic">Schlussanstieg zur Burg Nideggen. Alle Reserven mobilisieren. Zielkorridor 2:40 – 2:55 h finishen.</div>
+                    <div class="t-vp" style="color:#FFFFFF;">Ziel Burg Nideggen</div>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <!-- VIEW 3: GEAR & GRAB & GO (Ausrüstung & Grab & Go) -->
+            <!-- VIEW 3: AUSRÜSTUNG & GRAB & GO -->
             <div class="macos-tab-view view-gear">
-              <!-- Left Pane: Weather & Clothing Setup -->
-              <div class="macos-left-pane">
-                <div class="macos-list-header">Wetter &amp; Bekleidung (Frühling Rurtal · ca. 12 °C)</div>
-                <div class="macos-card-grid">
-                  <div class="macos-card-box">
-                    <div class="macos-card-box-header">
-                      <span class="macos-card-box-title">Oberkörper</span>
-                      <span class="macos-card-box-badge">Kurzarm + Armlinge</span>
-                    </div>
-                    <div class="macos-card-box-text">Flexibles Setup für sonnige Seeabschnitte und kühl-schattige Nordhänge im Hürtgenwald.</div>
-                  </div>
-                  <div class="macos-card-box">
-                    <div class="macos-card-box-header">
-                      <span class="macos-card-box-title">Peripherie</span>
-                      <span class="macos-card-box-badge">Trailhandschuhe</span>
-                    </div>
-                    <div class="macos-card-box-text">Dünne Handschuhe schützen bei Felskontakt an scharfen Buntsandsteinkanten und Wurzelpassagen.</div>
-                  </div>
-                  <div class="macos-card-box">
-                    <div class="macos-card-box-header">
-                      <span class="macos-card-box-title">Schuhwerk</span>
-                      <span class="macos-card-box-badge">Fels- &amp; Nassgrip</span>
-                    </div>
-                    <div class="macos-card-box-text">Grip auf nassem Sandstein und weichen Waldpfaden unerlässlich für sichere Downhills.</div>
-                  </div>
+              <div class="setup-grid" style="margin-bottom: 0;">
+                <div class="setup-card">
+                  <div class="setup-header">WETTER-SETUP · FRÜHLING IM RURTAL (CA. 12 °C)</div>
+                  <ul class="bullet-list">
+                    <li class="bullet-item">
+                      <span class="dot">•</span>
+                      <div><strong>Kleidung:</strong> Kurzarm-Funktionsshirt + Armlinge oder leichtes Longsleeve (flexibel bei Seebrise und Sonnenhängen).</div>
+                    </li>
+                    <li class="bullet-item">
+                      <span class="dot">•</span>
+                      <div><strong>Peripherie:</strong> Dünne Trailhandschuhe für Felskontakt an Buntsandsteinkanten und Kälteschutz am Morgen.</div>
+                    </li>
+                  </ul>
                 </div>
-              </div>
 
-              <!-- Right Pane: Grab & Go Fuel Strategy -->
-              <div class="macos-right-pane" style="padding: 16px 18px; background: rgba(22, 26, 36, 0.95); display: flex; flex-direction: column; gap: 12px;">
-                <div class="macos-poster-hero-name" style="font-size:15px;">Grab &amp; Go Treibstoff-Protokoll</div>
-                <div class="macos-meta-card" style="background: rgba(255,159,10,0.08); border-color: rgba(255,159,10,0.25);">
-                  <div class="macos-meta-lbl" style="color:var(--apple-orange);">SSOT EIGENVERPFLEGUNG</div>
-                  <div class="macos-meta-val">1–2× 500 ml Softflasks mit Maltodextrin-Lösung körpernah getragen. Reicht autark für 22,8 km und 851 Hm.</div>
-                </div>
-                <div class="macos-meta-card">
-                  <div class="macos-meta-lbl">STRECKEN-VERPFLEGUNGSPUNKTE (3 VPs)</div>
-                  <div class="macos-meta-val">An den VPs (KM 6 / 14 / 18,5) im Gehen warmen Tee oder Cola greifen. Strikte Regel: Keine Stehpausen.</div>
-                </div>
-                <div class="macos-meta-card">
-                  <div class="macos-meta-lbl">REGENERATION NACH DEM RENNEN</div>
-                  <div class="macos-meta-val">Nach dem Wettkampf mindestens 2 Tage vollständige Recovery (Ruhetage / passiv), bevor wieder trainiert wird.</div>
+                <div class="setup-card">
+                  <div class="setup-header">VERPFLEGUNG · GRAB &amp; GO (22,8 KM)</div>
+                  <ul class="bullet-list">
+                    <li class="bullet-item">
+                      <span class="dot">•</span>
+                      <div><strong>Treibstoff:</strong> 1–2× 500 ml Softflasks mit Malto-Lösung körpernah in der Weste (ausreichend für 22,8 km).</div>
+                    </li>
+                    <li class="bullet-item">
+                      <span class="dot">•</span>
+                      <div><strong>Stationen:</strong> An allen 3 VPs (KM 6 / 14 / 18,5) im Gehen warmen Tee oder Cola greifen. Keine Stehpausen.</div>
+                    </li>
+                  </ul>
                 </div>
               </div>
             </div>
@@ -2539,82 +2390,112 @@
               </div>
             </div>
 
-            <!-- macOS Split Body -->
-            <div class="macos-window-body">
-              <!-- Left Pane: 4 Pinned Metric Cards + Recents List -->
-              <div class="macos-left-pane">
-                <div class="macos-metrics-strip">
-                  <div class="macos-metric-pill">
-                    <div class="num">16.9</div>
-                    <div class="lbl">Kilometer</div>
-                  </div>
-                  <div class="macos-metric-pill">
-                    <div class="num">+850</div>
-                    <div class="lbl">Höhenmeter</div>
-                  </div>
-                  <div class="macos-metric-pill">
-                    <div class="num">15:30</div>
-                    <div class="lbl">Start Imst</div>
-                  </div>
-                  <div class="macos-metric-pill">
-                    <div class="num">2:15</div>
-                    <div class="lbl">Zielzeit [Hyp.]</div>
-                  </div>
+            <!-- VIEW 1: MAP & PROFILE (Streckenverlauf & Höhenprofil) -->
+            <div class="macos-tab-view view-map active">
+              <!-- Borderless 5 Key Metrics -->
+              <div class="metrics-bar-5">
+                <div class="metric-cell">
+                  <div class="metric-num">16.9</div>
+                  <div class="metric-sub">Kilometer</div>
                 </div>
-
-                <div class="macos-list-header">Abschnitte &amp; Roadbook</div>
-                <div class="macos-stage-list">
-                  <div class="macos-stage-row">
-                    <div class="macos-stage-info">
-                      <div class="macos-stage-km">KM 0 – 5,0</div>
-                      <div class="macos-stage-desc">Start Imst, flaches Einrollen Talboden (&lt; 120 bpm)</div>
-                    </div>
-                    <div class="macos-stage-badge">VP 1: Wasser</div>
-                  </div>
-                  <div class="macos-stage-row">
-                    <div class="macos-stage-info">
-                      <div class="macos-stage-km">KM 5,0 – 10,0</div>
-                      <div class="macos-stage-desc">Steiler Hauptanstieg Tschirgantwald (+650 Hm)</div>
-                    </div>
-                    <div class="macos-stage-badge">VP 2: Alm</div>
-                  </div>
-                  <div class="macos-stage-row">
-                    <div class="macos-stage-info">
-                      <div class="macos-stage-km">KM 10,0 – 14,0</div>
-                      <div class="macos-stage-desc">Alpiner Singletrail-Downhill (-680 Hm Bremskräfte)</div>
-                    </div>
-                    <div class="macos-stage-badge">VP 3: Cola</div>
-                  </div>
-                  <div class="macos-stage-row">
-                    <div class="macos-stage-info">
-                      <div class="macos-stage-km">KM 14,0 – 16,9</div>
-                      <div class="macos-stage-desc">Rollen Talboden zurück nach Imst (Schlusssprint)</div>
-                    </div>
-                    <div class="macos-stage-badge" style="color:#FFF; background:rgba(255,255,255,0.15);">Ziel</div>
-                  </div>
+                <div class="metric-cell">
+                  <div class="metric-num">+850</div>
+                  <div class="metric-sub">Höhenmeter</div>
+                </div>
+                <div class="metric-cell">
+                  <div class="metric-num">15:30</div>
+                  <div class="metric-sub">Start Imst</div>
+                </div>
+                <div class="metric-cell">
+                  <div class="metric-num">2:15</div>
+                  <div class="metric-sub">Zielzeit [Hyp.]</div>
+                </div>
+                <div class="metric-cell">
+                  <div class="metric-num">18°C</div>
+                  <div class="metric-sub">Sonne</div>
                 </div>
               </div>
 
-              <!-- Right Pane: Hero Visual Poster -->
-              <div class="macos-right-pane">
-                <div class="macos-poster-visual">
-                  <a href="https://tracedetrail.fr/en/trace/224096" target="_blank" class="map-komoot-overlay">
-                    Trace de Trail ↗
-                  </a>
-                  <img src="assets/ts16_route_map.jpg" alt="Tschirgant Sky Run Streckenkarte" class="macos-poster-img">
-                </div>
-                <div class="macos-poster-body">
-                  <div class="macos-poster-hero-name">Tschirgant Sky Run TS16 · 16,9k (850 Hm)</div>
-                  <div class="macos-poster-meta-grid">
-                    <div class="macos-meta-card">
-                      <div class="macos-meta-lbl">WETTER-SETUP</div>
-                      <div class="macos-meta-val">18 °C Tal / 12 °C Berg · Tirol · Singlet &amp; Cap</div>
-                    </div>
-                    <div class="macos-meta-card">
-                      <div class="macos-meta-lbl">VERPFLEGUNG</div>
-                      <div class="macos-meta-val">1× 500 ml Malto-Flask · Grab &amp; Go im Gehen</div>
-                    </div>
+              <!-- Map with Trace de Trail Overlay (Clean direct framing) -->
+              <div class="map-frame" style="margin-bottom: 0;">
+                <a href="https://tracedetrail.fr/en/trace/224096" target="_blank" class="map-komoot-overlay">
+                  Trace de Trail <span class="arrow">↗</span>
+                </a>
+                <img src="assets/ts16_route_map.jpg" alt="Tschirgant Sky Run Streckenkarte &amp; Höhenprofil" class="map-img">
+              </div>
+            </div>
+
+            <!-- VIEW 2: MARSCHTABELLE & TAKTIK -->
+            <div class="macos-tab-view view-roadbook">
+              <div class="section-label" style="margin-bottom: 14px;">
+                <span>RACEPLAN · ROADBOOK</span>
+                <span class="section-badge">Timeline Roadbook</span>
+              </div>
+              <div class="timeline-marsch" style="margin-bottom: 0;">
+                <div class="timeline-row">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-box-3col">
+                    <div class="t-km">KM 0 – 5,0</div>
+                    <div class="t-tactic">Start Imst, flaches Einrollen am Talboden. Puls diszipliniert unter 120 bpm halten, Kräfte sparen.</div>
+                    <div class="t-vp">VP 1 (KM 5,0): Wasser</div>
                   </div>
+                </div>
+                <div class="timeline-row">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-box-3col">
+                    <div class="t-km">KM 5,0 – 10,0</div>
+                    <div class="t-tactic">Steiler Hauptanstieg Tschirgantwald (+650 Hm). Kompromissloses Power-Hiking mit Druck auf die Oberschenkel.</div>
+                    <div class="t-vp">VP 2 (KM 10,0): Karröster Alm</div>
+                  </div>
+                </div>
+                <div class="timeline-row">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-box-3col">
+                    <div class="t-km">KM 10,0 – 14,0</div>
+                    <div class="t-tactic">Alpiner Singletrail-Downhill (-680 Hm Bremskräfte). Lockere Frequenz, vorausschauende Trittwahl.</div>
+                    <div class="t-vp">VP 3 (KM 14,0): Cola</div>
+                  </div>
+                </div>
+                <div class="timeline-row">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-box-3col">
+                    <div class="t-km">KM 14,0 – 16,9</div>
+                    <div class="t-tactic">Flacher Talboden zurück nach Imst. Schneller Zielkorridor 2:10 – 2:20 h, Frequenz hochhalten.</div>
+                    <div class="t-vp" style="color:#FFFFFF;">Ziel Imst Stadtplatz</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- VIEW 3: AUSRÜSTUNG & GRAB & GO -->
+            <div class="macos-tab-view view-gear">
+              <div class="setup-grid" style="margin-bottom: 0;">
+                <div class="setup-card">
+                  <div class="setup-header">WETTER-SETUP · ALPINER FRÜHSOMMER (CA. 18 °C TAL / 12 °C BERG)</div>
+                  <ul class="bullet-list">
+                    <li class="bullet-item">
+                      <span class="dot">•</span>
+                      <div><strong>Kleidung:</strong> Leichtes Singlet / Shirt, UV-Cap, ultraleichte Windweste im Rucksack für exponierte Bergabschnitte.</div>
+                    </li>
+                    <li class="bullet-item">
+                      <span class="dot">•</span>
+                      <div><strong>Peripherie:</strong> Trail-Cap / Stirnband gegen Sonneneinstrahlung und Schweiß in den Augen.</div>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="setup-card">
+                  <div class="setup-header">VERPFLEGUNG · GRAB &amp; GO (16,9 KM)</div>
+                  <ul class="bullet-list">
+                    <li class="bullet-item">
+                      <span class="dot">•</span>
+                      <div><strong>Treibstoff:</strong> 2× 500 ml Softflasks (1× Malto-Lösung körpernah, 1× reines Wasser zur Mundspülung).</div>
+                    </li>
+                    <li class="bullet-item">
+                      <span class="dot">•</span>
+                      <div><strong>Stationen:</strong> An allen 3 VPs (KM 5 / 10 / 14) zügig im Gehen zugreifen (Wasser/Tee/Cola). Keine Stehzeiten.</div>
+                    </li>
+                  </ul>
                 </div>
               </div>
             </div>
@@ -2640,7 +2521,7 @@
             </li>
             <li class="bullet-item">
               <span class="dot">•</span>
-              <div><strong>Schuhwerk:</strong> Aggressives Trailprofil mit bissigem Nass-/Felsgrip für steile Waldböden und alpines Geröll.</div>
+              <div><strong>Peripherie:</strong> Trail-Cap / Stirnband gegen Sonneneinstrahlung und Schweiß in den Augen.</div>
             </li>
           </ul>
         </div>
@@ -2890,82 +2771,112 @@
               </div>
             </div>
 
-            <!-- macOS Split Body -->
-            <div class="macos-window-body">
-              <!-- Left Pane: 4 Pinned Metric Cards + Recents List -->
-              <div class="macos-left-pane">
-                <div class="macos-metrics-strip">
-                  <div class="macos-metric-pill">
-                    <div class="num">26.0</div>
-                    <div class="lbl">Kilometer</div>
-                  </div>
-                  <div class="macos-metric-pill">
-                    <div class="num">+1020</div>
-                    <div class="lbl">Höhenmeter</div>
-                  </div>
-                  <div class="macos-metric-pill">
-                    <div class="num">10:30</div>
-                    <div class="lbl">Start Thomasbg.</div>
-                  </div>
-                  <div class="macos-metric-pill">
-                    <div class="num">3:15</div>
-                    <div class="lbl">Zielzeit [Hyp.]</div>
-                  </div>
+            <!-- VIEW 1: MAP & PROFILE (Streckenverlauf & Höhenprofil) -->
+            <div class="macos-tab-view view-map active">
+              <!-- Borderless 5 Key Metrics -->
+              <div class="metrics-bar-5">
+                <div class="metric-cell">
+                  <div class="metric-num">26.0</div>
+                  <div class="metric-sub">Kilometer</div>
                 </div>
-
-                <div class="macos-list-header">Abschnitte &amp; Roadbook</div>
-                <div class="macos-stage-list">
-                  <div class="macos-stage-row">
-                    <div class="macos-stage-info">
-                      <div class="macos-stage-km">KM 0 – 6,5</div>
-                      <div class="macos-stage-desc">Start, Petersberg &amp; Nonnenstromberg (&lt; 122 bpm)</div>
-                    </div>
-                    <div class="macos-stage-badge">VP 1: Tee</div>
-                  </div>
-                  <div class="macos-stage-row">
-                    <div class="macos-stage-info">
-                      <div class="macos-stage-km">KM 6,5 – 13,0</div>
-                      <div class="macos-stage-desc">Kleiner &amp; Großer Ölberg (460 m Peak Power-Hiking)</div>
-                    </div>
-                    <div class="macos-stage-badge">VP 2: Malto</div>
-                  </div>
-                  <div class="macos-stage-row">
-                    <div class="macos-stage-info">
-                      <div class="macos-stage-km">KM 13,0 – 19,5</div>
-                      <div class="macos-stage-desc">Rhöndorf, Poßberg &amp; Lohrberg (Rollen Ø 126 bpm)</div>
-                    </div>
-                    <div class="macos-stage-badge">VP 3: Cola</div>
-                  </div>
-                  <div class="macos-stage-row">
-                    <div class="macos-stage-info">
-                      <div class="macos-stage-km">KM 19,5 – 26,0</div>
-                      <div class="macos-stage-desc">Wolkenburg &amp; Geisberg (Finish Thomasberg)</div>
-                    </div>
-                    <div class="macos-stage-badge" style="color:#FFF; background:rgba(255,255,255,0.15);">Ziel</div>
-                  </div>
+                <div class="metric-cell">
+                  <div class="metric-num">+1020</div>
+                  <div class="metric-sub">Höhenmeter</div>
+                </div>
+                <div class="metric-cell">
+                  <div class="metric-num">10:30</div>
+                  <div class="metric-sub">Start Thomasbg.</div>
+                </div>
+                <div class="metric-cell">
+                  <div class="metric-num">3:15</div>
+                  <div class="metric-sub">Zielzeit [Hyp.]</div>
+                </div>
+                <div class="metric-cell">
+                  <div class="metric-num">10°C</div>
+                  <div class="metric-sub">Herbst</div>
                 </div>
               </div>
 
-              <!-- Right Pane: Hero Visual Poster -->
-              <div class="macos-right-pane">
-                <div class="macos-poster-visual">
-                  <a href="https://drachenlauf.net/" target="_blank" class="map-komoot-overlay">
-                    Ausschreibung ↗
-                  </a>
-                  <img src="assets/drachenlauf_route_map.jpg" alt="Drachenlauf Streckenkarte" class="macos-poster-img">
-                </div>
-                <div class="macos-poster-body">
-                  <div class="macos-poster-hero-name">Drachenlauf Königswinter · 26,0k (1.020 Hm)</div>
-                  <div class="macos-poster-meta-grid">
-                    <div class="macos-meta-card">
-                      <div class="macos-meta-lbl">WETTER-SETUP</div>
-                      <div class="macos-meta-val">10 °C · Herbst · Longsleeve &amp; Windweste</div>
-                    </div>
-                    <div class="macos-meta-card">
-                      <div class="macos-meta-lbl">VERPFLEGUNG</div>
-                      <div class="macos-meta-val">2× 500 ml Malto-Flask · Grab &amp; Go im Gehen</div>
-                    </div>
+              <!-- Map with Komoot Overlay (Clean direct framing) -->
+              <div class="map-frame" style="margin-bottom: 0;">
+                <a href="https://drachenlauf.net/" target="_blank" class="map-komoot-overlay">
+                  Ausschreibung <span class="arrow">↗</span>
+                </a>
+                <img src="assets/drachenlauf_route_map.jpg" alt="Drachenlauf Streckenkarte &amp; Höhenprofil" class="map-img">
+              </div>
+            </div>
+
+            <!-- VIEW 2: MARSCHTABELLE & TAKTIK -->
+            <div class="macos-tab-view view-roadbook">
+              <div class="section-label" style="margin-bottom: 14px;">
+                <span>RACEPLAN · ROADBOOK</span>
+                <span class="section-badge">Timeline Roadbook</span>
+              </div>
+              <div class="timeline-marsch" style="margin-bottom: 0;">
+                <div class="timeline-row">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-box-3col">
+                    <div class="t-km">KM 0 – 6,5</div>
+                    <div class="t-tactic">Start Thomasberg, Petersberg &amp; Nonnenstromberg (&lt; 122 bpm). Stufen im Power-Hiking.</div>
+                    <div class="t-vp">VP 1 (KM 6,5): Warmer Tee</div>
                   </div>
+                </div>
+                <div class="timeline-row">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-box-3col">
+                    <div class="t-km">KM 6,5 – 13,0</div>
+                    <div class="t-tactic">Kleiner &amp; Großer Ölberg (460 m Peak). Kompromissloses Power-Hiking, Azidose vermeiden.</div>
+                    <div class="t-vp">VP 2 (KM 13,0): Malto nachfüllen</div>
+                  </div>
+                </div>
+                <div class="timeline-row">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-box-3col">
+                    <div class="t-km">KM 13,0 – 19,5</div>
+                    <div class="t-tactic">Rhöndorf, Poßberg &amp; Lohrberg. Zickzack-Trails, Rollphasen bei Ø 125–128 bpm diszipliniert nutzen.</div>
+                    <div class="t-vp">VP 3 (KM 19,5): Cola &amp; Banane</div>
+                  </div>
+                </div>
+                <div class="timeline-row">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-box-3col">
+                    <div class="t-km">KM 19,5 – 26,0</div>
+                    <div class="t-tactic">Wolkenburg &amp; Gegenanstieg Geisberg. Alle Reserven für den Finish nach Thomasberg freigeben.</div>
+                    <div class="t-vp" style="color:#FFFFFF;">Ziel Thomasberg</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- VIEW 3: AUSRÜSTUNG & GRAB & GO -->
+            <div class="macos-tab-view view-gear">
+              <div class="setup-grid" style="margin-bottom: 0;">
+                <div class="setup-card">
+                  <div class="setup-header">WETTER-SETUP · HERBST IM SIEBENGEBIRGE (CA. 10 °C)</div>
+                  <ul class="bullet-list">
+                    <li class="bullet-item">
+                      <span class="dot">•</span>
+                      <div><strong>Kleidung:</strong> Langarm-Funktionsshirt oder Kurzarm + Armlinge, Windweste für exponierte Höhenzüge (Ölberg/Petersberg).</div>
+                    </li>
+                    <li class="bullet-item">
+                      <span class="dot">•</span>
+                      <div><strong>Peripherie:</strong> Dünne Handschuhe und Stirnband für die kühle Startphase und feuchte Waldschneisen.</div>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="setup-card">
+                  <div class="setup-header">VERPFLEGUNG · GRAB &amp; GO (26,0 KM)</div>
+                  <ul class="bullet-list">
+                    <li class="bullet-item">
+                      <span class="dot">•</span>
+                      <div><strong>Treibstoff:</strong> 2× 500 ml Softflasks mit Malto-Lösung körpernah in der Weste (ausreichend für 26 km).</div>
+                    </li>
+                    <li class="bullet-item">
+                      <span class="dot">•</span>
+                      <div><strong>Stationen:</strong> An allen Strecken-VPs (KM 6,5 / 13 / 19,5) im Gehen warmen Tee/Cola greifen. Keine Stehpausen.</div>
+                    </li>
+                  </ul>
                 </div>
               </div>
             </div>
@@ -2991,7 +2902,7 @@
             </li>
             <li class="bullet-item">
               <span class="dot">•</span>
-              <div><strong>Schuhwerk:</strong> Ausgeprägtes Stollenprofil für feuchte Basalt- und Schiefersteige sowie nasse Laub-Downhills.</div>
+              <div><strong>Peripherie:</strong> Dünne Handschuhe und Stirnband für die kühle Startphase und feuchte Waldschneisen.</div>
             </li>
           </ul>
         </div>
