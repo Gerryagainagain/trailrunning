@@ -87,6 +87,23 @@ const kwMap = {
 };
 
 const defaultInitialRuns = [
+  // KW 48 (Key Longrun Erkrath)
+  {
+    id: 1795951214000,
+    kw: 48,
+    date: '29.11.2026',
+    dayDate: '29.11',
+    dist: 15.3,
+    distMeters: 15270,
+    hm: 372,
+    duration: '02:18:04',
+    hr: 128,
+    pace: '9:02',
+    type: 'laufen',
+    isErsatz: false,
+    tag: 'Key Longrun',
+    notes: 'Geloggt: 15.27 km in 2:18:04 h · Pace 9:02 min/km · Ø 128 bpm (Max 152) · 372 Hm · 24 min Gehen (Power-Hiking) · TE 3.8 Aerob / 0.2 Anaerob'
+  },
   // KW 48 (Leichtes Wandern)
   {
     id: 1795879400000,

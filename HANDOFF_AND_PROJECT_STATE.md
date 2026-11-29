@@ -1,7 +1,7 @@
 # 🏃‍♂️ RUNNING GUIDE – HANDOFF & PROJECT STATE DOCUMENT
 
-**Document Version:** 12.18 (UTMB & my.raceresult Buttons dezent und monochrom formatiert · v12.18)  
-**Last Updated:** November 28, 2026  
+**Document Version:** 12.19 (Realdaten Key Longrun Erkrath 29.11. 15,27k / 372 Hm eingepflegt & 7G-HM Prognose-Check · v12.19)  
+**Last Updated:** November 29, 2026  
 **Repository:** `https://github.com/Gerryagainagain/trailrunning.git`  
 **Live Application URLs:**
 - **Eigene Domain (Produktiv):** [https://gerhardschmal.de/trail/](https://gerhardschmal.de/trail/) (DomainFactory cPanel: `/public_html/gerhardschmal_de/page/trail/`)
@@ -19,7 +19,24 @@
 
 ---
 
-## 📌 1. Project Overview & Release Freeze State (v12.18)
+## 📌 1. Project Overview & Release Freeze State (v12.19)
+
+- **Reallauf Sonntag 29.11.2026 (Key Longrun Erkrath) fest verankert (v12.19):**
+  - **Realdaten (Garmin Connect):**
+    - Distanz: **15,27 km**
+    - Zeit / Pace: **2:18:04 h** (Ø Pace: **9:02 min/km**, max: **4:54 min/km**)
+    - Höhenmeter: **372 Hm** (Steigungsdichte: **24,4 Hm/km**)
+    - Puls: **Ø 128 bpm** (Max: **152 bpm**)
+    - Aufteilung: **1:52:06 h Laufen** / **24:16 min Gehen (Power-Hiking)**
+    - Leistung: **237 W Schnitt** (Max: 433 W)
+    - Training Effect: **3,8 Aerob** (Aufbau Tempohärte) / **0,2 Anaerob** (keine Azidose)
+    - Leistungszustand: **+3 bis +5** nach Einlaufphase (ZNS erholt, hohe neuromuskuläre Frische)
+  - **Sportwissenschaftliche Analyse & 7G-HM Abgleich:**
+    - *Profil-Vergleich:* Erkrath forderte mit 24,4 Hm/km giftigere Rampen als der Siebengebirgs-HM (16,8 Hm/km auf rollenden Forstwegen). Gerhard bewältigte heute bereits **mehr absolute Höhenmeter (372 Hm)** als das gesamte Rennen (360 Hm) aufweist.
+    - *Taktik:* 24 min konsequentes Power-Hiking an Steilstücken verhinderte Laktatakkumulation.
+    - *Zielzeit-Korridor 7G-HM:* Der Korridor von **2:28 – 2:33 h** ist physiologisch voll bestätigt.
+  - **Globale Verankerung:**
+    - Fest in `defaultInitialRuns` ([app.js](file:///Users/Gerhard/Desktop/running_guide/app.js)), `seedDefaultRuns` & `weeksData[48]` ([index.html](file:///Users/Gerhard/Desktop/running_guide/index.html)) und [preview_jahres_dashboard.html](file:///Users/Gerhard/Desktop/running_guide/preview_jahres_dashboard.html).
 
 - **Monochrome Links im Saison-Briefing (v12.18):**
   - Signalfarben (Cyan/Orange) entfernt.
