@@ -1285,21 +1285,215 @@
       top: 0;
       right: 0;
       bottom: 0;
-      width: clamp(460px, 35vw, 540px);
-      background: #1E202C;
-      border-left: 1.5px solid rgba(255, 255, 255, 0.18);
+      width: min(980px, 92vw);
+      background: #111218;
+      border-left: 1.5px solid rgba(255, 255, 255, 0.14);
       backdrop-filter: blur(32px);
       -webkit-backdrop-filter: blur(32px);
-      box-shadow: -16px 0 48px rgba(0, 0, 0, 0.85);
+      box-shadow: -20px 0 60px rgba(0, 0, 0, 0.9);
       z-index: 999;
       transform: translateX(100%);
       transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
       display: flex;
       flex-direction: column;
       overflow-y: auto;
-      padding: 2rem 1.75rem;
+      padding: 2.2rem 2.4rem;
       gap: 1.4rem;
       box-sizing: border-box;
+    }
+
+    /* Cockpit Components inside Race Drawer */
+    .metrics-bar-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+    }
+    .metric-cell {
+      text-align: left;
+    }
+    .metric-num {
+      font-size: 42px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -2px;
+      font-variant-numeric: tabular-nums;
+      color: #FFFFFF;
+    }
+    .metric-sub {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.45);
+      margin-top: 6px;
+    }
+
+    .map-frame {
+      position: relative;
+      background: #000000;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+    .map-img {
+      width: 100%;
+      height: auto;
+      max-height: 420px;
+      object-fit: cover;
+      object-position: center bottom;
+      display: block;
+    }
+    .map-komoot-overlay {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(10, 10, 14, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #FFFFFF;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+      transition: all 0.15s ease;
+      z-index: 10;
+    }
+    .map-komoot-overlay:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.35);
+      transform: translateY(-1px);
+    }
+
+    /* Timeline Roadbook */
+    .timeline-marsch {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      margin-bottom: 22px;
+      padding-left: 26px;
+    }
+    .timeline-marsch::before {
+      content: "";
+      position: absolute;
+      top: 18px;
+      bottom: 24px;
+      left: 7px;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .timeline-row {
+      position: relative;
+      margin-bottom: 12px;
+    }
+    .timeline-row:last-child {
+      margin-bottom: 0;
+    }
+    .timeline-dot {
+      position: absolute;
+      top: 20px;
+      left: -26px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #111218;
+      border: 3px solid rgba(255, 255, 255, 0.55);
+      z-index: 2;
+    }
+    .timeline-row:last-child .timeline-dot {
+      border-color: #FFFFFF;
+      background: #FFFFFF;
+    }
+    .timeline-box-3col {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: grid;
+      grid-template-columns: 150px 1fr 200px;
+      align-items: center;
+      gap: 18px;
+      transition: background 0.15s ease;
+    }
+    .timeline-box-3col:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .t-km {
+      font-size: 17px;
+      font-weight: 900;
+      color: #FFFFFF;
+      letter-spacing: -0.4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .t-tactic {
+      font-size: 12px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .t-vp {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.55);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Setup Grid (Wetter & Verpflegung) */
+    .setup-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .setup-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+    .setup-header {
+      font-size: 10.5px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: rgba(255, 255, 255, 0.5);
+      margin-bottom: 12px;
+    }
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 0;
+      margin: 0;
+    }
+    .bullet-item {
+      font-size: 12px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.75);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .bullet-item .dot {
+      color: rgba(255, 255, 255, 0.35);
+      font-size: 14px;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+    .bullet-item strong {
+      color: #FFFFFF;
+      font-weight: 800;
     }
 
     .race-drawer.open {
@@ -2943,79 +3137,117 @@
         subtitle: 'Sonntag, 06. Dezember 2026 · Aegidienberg',
         targetPill: 'Zielkorridor 2:28–2:33 h · 360 Hm',
         organizerUrl: 'https://siebengebirgsmarathon.net/',
-        organizerLabel: 'Offizielle Ausschreibung · siebengebirgsmarathon.net ↗',
+        organizerLabel: 'Offizielle Ausschreibung ↗',
         routeUrl: 'https://www.komoot.com/de-de/tour/3389646526',
         routeLabel: 'Komoot Strecken-Route ↗',
-        sections: [
+        useCockpit: true,
+        metrics: [
+          { val: '21.4', lbl: 'Kilometer' },
+          { val: '+360', lbl: 'Höhenmeter' },
+          { val: '09:50', lbl: 'Start Gruppe 2' },
+          { val: '2:28', lbl: 'Zielzeit (h)' },
+          { val: '3°C', lbl: 'Sonne' }
+        ],
+        mapImg: 'assets/7ghm_route_map.jpg',
+        komootUrl: 'https://www.komoot.com/de-de/tour/3389646526',
+        roadbook: [
           {
-            title: 'Eckdaten & Logistik',
-            type: 'grid',
-            items: [
-              { label: 'Startzeit', val: '10:00 Uhr' },
-              { label: 'Startort', val: 'Bürgerhaus Aegidienberg' },
-              { label: 'Höhenmeter', val: '+360 Hm Trail/Wald' },
-              { label: 'Boden', val: 'Waldwege & Schotter' }
-            ]
+            km: 'KM 0 – 4,5',
+            tactic: 'Rhythmus finden. Kältephase mit Handschuhen/Buff. Diszipliniert unter 122 bpm bleiben.',
+            vp: 'KM 4,5: Tee im Gehen'
           },
           {
-            title: 'Pacing- & HF-Strategie (Zielkorridor 2:28–2:33 h freigegeben)',
-            type: 'text',
-            text: 'Zielkorridor 2:28–2:33 Std. vom Athleten freigegeben (Schnitt ~6:55–7:10 min/km). Spezifische Pace- und Puls-Splits für Anstiege und Downhills werden vor der Rennwoche abgestimmt.'
+            km: 'KM 4,5 – 12,0',
+            tactic: 'Broderkonsberg & Asberg. Steile Rampen zügig im Power-Hiking gehen (Azidose vermeiden!). Eigene Malto-Flask trinken.',
+            vp: 'KM 9 & 12: Cola & Banane'
           },
           {
-            title: 'Verpflegung',
-            type: 'text',
-            text: '1x 500ml Softflask mit leichter Malto-Lösung. Strecken-Verpflegungsstellen (Wasser/Tee) im Wald nutzen.'
+            km: 'KM 12,0 – 16,0',
+            tactic: 'Breite Waldautobahnen. Rhythmisches Rollenlassen bei Ø 126–130 bpm. Kompakter Schritt.',
+            vp: 'KM 16,0: Letzter Tee'
           },
           {
-            title: 'Ausrüstung',
-            type: 'text',
-            text: 'Profilierte Trailschuhe für feuchten Winter-Waldboden. Wind- und Wetterschutz nach Tageswitterung.'
+            km: 'KM 16,0 – 21,4',
+            tactic: 'Rollender Auslauf nach Aegidienberg. Alle Reserven mobilisieren. Zielkorridor 2:28 – 2:33 h finishen.',
+            vp: 'Ziel Bürgerhaus',
+            isFinish: true
           }
-        ]
+        ],
+        weatherSetup: {
+          title: 'WETTER-SETUP · 3 °C & SONNE',
+          bullets: [
+            { label: 'Kleidung', text: 'Dünnes Longsleeve + Windweste (keine dicke Winterjacke, Hitzestau vermeiden).' },
+            { label: 'Peripherie', text: 'Dünnhandschuhe und Buff für die ersten 20 min, danach bei Betriebstemperatur in die Westentasche stecken.' }
+          ]
+        },
+        nutritionSetup: {
+          title: 'VERPFLEGUNG · GRAB & GO',
+          bullets: [
+            { label: 'Treibstoff', text: 'Genau 1× 500 ml Softflask Malto körpernah in der Weste (kühlt nicht aus).' },
+            { label: 'Stationen', text: 'An allen 4 Ladestationen nur im Gehen warmen Tee/Cola greifen (max. 10–15 s). Keine Stehpausen.' }
+          ]
+        }
       },
       belgenbach: {
-        title: 'Belgenbachtrail',
-        subtitle: 'Sonntag, 07. März 2027 · Monschau / Eifel',
+        title: 'Belgenbachtrail 2027',
+        subtitle: 'Sonntag, 07. März 2027 · Monschau-Konzen · Nordeifel',
         targetPill: '[HYPOTHESE – Abstimmung offen] · 941 Hm',
         organizerUrl: 'https://my.raceresult.com/417090/registration',
         organizerLabel: 'Offizielle Anmeldung ↗',
-        routeUrl: 'https://www.peak-flow.app/?rennen=79ad147d-c935-4c51-a356-6efd4af7edff',
-        routeLabel: 'Peak Flow Rennstrategie ↗',
-        sections: [
+        routeUrl: 'https://belgenbachtrail.de/',
+        routeLabel: 'Strecken-Info ↗',
+        useCockpit: true,
+        metrics: [
+          { val: '30.7', lbl: 'Kilometer' },
+          { val: '+941', lbl: 'Höhenmeter' },
+          { val: '10:00', lbl: 'Start Konzen' },
+          { val: '3:45', lbl: 'Zielzeit (h) [Hyp.]' },
+          { val: '6°C', lbl: 'Bewölkt' }
+        ],
+        mapImg: 'assets/belgenbach_cover.jpg',
+        komootUrl: 'https://www.komoot.com/de-de/tour/belgenbachtrail',
+        roadbook: [
           {
-            title: 'Eckdaten & Logistik',
-            type: 'grid',
-            items: [
-              { label: 'Startzeit', val: '09:30 Uhr' },
-              { label: 'Startort', val: 'Monschau-Konzen' },
-              { label: 'Distanz / Hm', val: '30,7 km · 941 Hm' },
-              { label: 'Profil', val: 'Anspruchsvoller Eifeltrail' },
-              { label: 'Teilnehmerlimit', val: 'Max. 300 Starter je Distanz' },
-              { label: 'Anmeldestand (19.11.)', val: '30,7k: 125/300 (42 %) · 18,7k: 184/300 (61 %)' }
-            ]
+            km: 'KM 0 – 6,5',
+            tactic: 'Start Konzen, Einrollen ins Belgenbachtal. Schieferpfade, Puls diszipliniert < 120 bpm halten.',
+            vp: 'VP 1 (KM 6,5): Warmer Tee'
           },
           {
-            title: 'Anmeldedynamik & Kontingent',
-            type: 'text',
-            text: '<b>Strenges Limit von max. 300 Teilnehmenden je Distanz.</b> Aktueller Stand (19.11.): Beim 30,7 km Strong-Trail de Luxe sind <b>125 von 300 Plätzen (41,7 %)</b> vergeben (+2 in 4 Tagen, sehr stabiler Verlauf). Beim 18,7 km Strong-Trail plus sind <b>184 von 300 Plätzen (61,3 %)</b> vergeben (+11 in 4 Tagen). Für die 30,7 km besteht kein akuter Buchungsdruck (Buchungsfenster spätestens bei ~200 Anmeldungen oder nach dem 7G-HM Anfang Dezember).'
+            km: 'KM 6,5 – 14,0',
+            tactic: 'Rurtal-Passage & technische Wurzelpfade. Rhythmus finden, keine Bremskräfte vergeuden, saubere Trittsicherheit.',
+            vp: 'VP 2 (KM 14,0): Malto nachfüllen'
           },
           {
-            title: 'Wetter & Bedingungen',
-            type: 'text',
-            text: '<b>Erwartetes Temperatur- und Wettermittel:</b> 2–9 °C (Spannweite -2 bis 15 °C) · Oft wechselhaft/nasskalt · Waldboden & Bachtäler durchgehend tief und morastig.'
+            km: 'KM 14,0 – 21,5',
+            tactic: 'Steile Anstiege aus dem Tal. Zügiges Power-Hiking an allen Rampen (> 12 % Steigung), ZNS & Laktat im grünen Bereich.',
+            vp: 'VP 3 (KM 21,5): Cola & Banane'
           },
           {
-            title: 'Pacing- & Rennstrategie',
-            type: 'text',
-            text: 'Reiner Kraftausdauer-Lauf. Anstiege im schnellen Gehschritt / Power-Hiking (GA1 VT1). Pacing- und HF-Strategie werden noch abgestimmt.<br><a href="https://www.peak-flow.app/?rennen=79ad147d-c935-4c51-a356-6efd4af7edff" target="_blank" rel="noopener noreferrer" style="color:var(--apple-cyan); font-weight:700; text-decoration:underline; display:inline-block; margin-top:6px;">Peak Flow Rennrechner ↗</a>'
+            km: 'KM 21,5 – 27,0',
+            tactic: 'Höhenplateau & Matschpassagen. Rollenlassen bei Ø 125–128 bpm, kompakte Schrittfrequenz beibehalten.',
+            vp: 'VP 4 (KM 27,0): Letzter Tee'
           },
           {
-            title: 'Verpflegung & Pflichtausrüstung',
-            type: 'text',
-            text: 'Trailweste mit 2x 500ml Softflasks (Malto-Lösung), Marzipan & Feigen, Strecken-VPs anlaufen. Rettungsdecke und Notfall-Windjacke.'
+            km: 'KM 27,0 – 30,7',
+            tactic: 'Schlussanstieg nach Monschau-Konzen. Alle verbleibenden Körner mobilisieren. Finisher-Durchzug ins Ziel.',
+            vp: 'Ziel Konzen (Sportheim)',
+            isFinish: true
           }
-        ]
+        ],
+        weatherSetup: {
+          title: 'WETTER-SETUP · MÄRZ IN DER EIFEL (CA. 6 °C)',
+          bullets: [
+            { label: 'Kleidung', text: 'Langarm-Funktionsshirt + leichte Trailweste (kühle Bachtäler, Windschutz auf Hochflächen).' },
+            { label: 'Peripherie', text: 'Dünne Handschuhe und Schlauchtuch für die ersten schattigen Rurtal-Kilometer.' }
+          ]
+        },
+        nutritionSetup: {
+          title: 'VERPFLEGUNG · GRAB & GO (30,7 KM)',
+          bullets: [
+            { label: 'Treibstoff', text: '2× 500 ml Softflasks mit Malto-Lösung körpernah in der Weste (ausreichend für 30+ km).' },
+            { label: 'Stationen', text: 'An allen 4 Verpflegungspunkten (KM 6,5 / 14 / 21,5 / 27) im Gehen warmen Tee/Cola greifen. Keine Stehpausen.' }
+          ]
+        }
       },
       ret22: {
         title: 'Rureifel Trail RET22',
@@ -3133,7 +3365,96 @@
       }
 
       let contentHtml = '';
-      if (b.sections) {
+      if (b.useCockpit) {
+        if (subEl) subEl.style.display = 'none';
+        if (pillEl) pillEl.style.display = 'none';
+        if (routeLinkEl) routeLinkEl.style.display = 'none';
+
+        let metricsHtml = '';
+        if (b.metrics) {
+          metricsHtml = `
+            <div class="metrics-bar-5">
+              ${b.metrics.map(m => `
+                <div class="metric-cell">
+                  <div class="metric-num">${m.val}</div>
+                  <div class="metric-sub">${m.lbl}</div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }
+
+        let mapHtml = '';
+        if (b.mapImg) {
+          mapHtml = `
+            <div class="map-frame">
+              ${b.komootUrl ? `
+                <a href="${b.komootUrl}" target="_blank" rel="noopener noreferrer" class="map-komoot-overlay">
+                  Komoot Tour <span class="arrow">↗</span>
+                </a>
+              ` : ''}
+              <img src="${b.mapImg}" alt="${b.title} Streckenkarte" class="map-img">
+            </div>
+          `;
+        }
+
+        let roadbookHtml = '';
+        if (b.roadbook) {
+          roadbookHtml = `
+            <div class="section-label" style="font-size:11px; font-weight:900; letter-spacing:1.2px; text-transform:uppercase; color:rgba(255,255,255,0.5); margin:20px 0 12px;">
+              RACEPLAN · ROADBOOK
+            </div>
+            <div class="timeline-marsch">
+              ${b.roadbook.map(row => `
+                <div class="timeline-row">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-box-3col">
+                    <div class="t-km">${row.km}</div>
+                    <div class="t-tactic">${row.tactic}</div>
+                    <div class="t-vp" style="${row.isFinish ? 'color:#FFF;' : ''}">${row.vp}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }
+
+        let setupHtml = '';
+        if (b.weatherSetup || b.nutritionSetup) {
+          setupHtml = `
+            <div class="setup-grid">
+              ${b.weatherSetup ? `
+                <div class="setup-card">
+                  <div class="setup-header">${b.weatherSetup.title}</div>
+                  <ul class="bullet-list">
+                    ${b.weatherSetup.bullets.map(it => `
+                      <li class="bullet-item">
+                        <span class="dot">•</span>
+                        <div><strong>${it.label}:</strong> ${it.text}</div>
+                      </li>
+                    `).join('')}
+                  </ul>
+                </div>
+              ` : ''}
+              ${b.nutritionSetup ? `
+                <div class="setup-card">
+                  <div class="setup-header">${b.nutritionSetup.title}</div>
+                  <ul class="bullet-list">
+                    ${b.nutritionSetup.bullets.map(it => `
+                      <li class="bullet-item">
+                        <span class="dot">•</span>
+                        <div><strong>${it.label}:</strong> ${it.text}</div>
+                      </li>
+                    `).join('')}
+                  </ul>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }
+
+        contentHtml = metricsHtml + mapHtml + roadbookHtml + setupHtml;
+      } else if (b.sections) {
         b.sections.forEach(sec => {
           contentHtml += `<div class="race-section">`;
           contentHtml += `<div class="race-section-title">${sec.title}</div>`;
