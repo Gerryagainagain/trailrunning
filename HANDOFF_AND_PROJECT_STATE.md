@@ -1,6 +1,6 @@
 # 🏃‍♂️ RUNNING GUIDE – HANDOFF & PROJECT STATE DOCUMENT
 
-**Document Version:** 12.21 (Schuh-Empfehlung im 7G-HM Briefing entfernt · v12.21)  
+**Document Version:** 12.34 (Apple HIG 3-Reiter Briefing-Modal global ausgerollt · v12.34)  
 **Last Updated:** November 29, 2026  
 **Repository:** `https://github.com/Gerryagainagain/trailrunning.git`  
 **Live Application URLs:**
@@ -19,7 +19,17 @@
 
 ---
 
-## 📌 1. Project Overview & Release Freeze State (v12.21)
+## 📌 1. Project Overview & Release Freeze State (v12.34)
+
+- **Apple HIG 3-Reiter Briefing-Modal global ausgerollt (v12.34):**
+  - **Native Modal-Architektur:** Einzige, native Hülle (`.race-drawer`) ohne künstliche macOS-Window-Ampeln oder doppelte Rahmen.
+  - **3 Segmentierte Reiter:**
+    1. **Strecke:** Beinhaltet die 5 Key Metrics (`metrics-bar-5`) und die auf volle Breite skalierte Streckenkarte (`width: 100%; height: 100%; object-fit: cover;`) mit Komoot-Overlay oben rechts.
+    2. **Raceplan:** Vollflächiges Timeline-Roadbook mit großer, klar lesbarer Typografie (KM 17.5 px, Taktik 15.5 px, VP 14.5 px). Redundanter Header entfernt.
+    3. **Verpflegung:** Großzügige Setup-Cards für körpernahe Malto-Lösung und Wetter (Schriftgröße 15.5 px, Zeilenabstand 1.6). Keine Gels, keine Schuhe, keine Recovery.
+  - **Viewport-Stabilität:** Feste Viewport-Höhe von 580 px (Desktop) verhindert jedes Springen der Modalhöhe beim Umschalten.
+  - **Globaler Rollout:** Aktiv für alle Läufe (`7ghm`, `belgenbach`, `ret22`, `ts16`, `drachenlauf`).
+  - **Checklisten-Audit:** Alle 10 Systemregeln aus `GEMINI.md` und `verhalten.md` zu 100 % erfüllt.
 
 - **7G-HM Briefing bereinigt (v12.21):**
   - Schuhe komplett aus dem Ausrüstungs-Briefing entfernt (keine überflüssigen Angaben).
