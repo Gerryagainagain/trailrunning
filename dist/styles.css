@@ -2389,7 +2389,8 @@ body, body.clean-theme {
   flex: 1;
   min-height: 0;
   max-height: calc(100% - 76px);
-  display: inline-flex;
+  display: flex;
+  width: 100%;
   align-items: center;
   justify-content: center;
   position: relative;
@@ -2402,12 +2403,13 @@ body, body.clean-theme {
 }
 
 .briefing-tab-view.view-map .map-img {
-  max-height: 100%;
-  max-width: 100%;
-  width: auto;
-  height: 100%;
-  object-fit: contain;
-  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 25% !important;
+  display: block !important;
   border-radius: 14px;
   border: 1px solid rgba(255, 255, 255, 0.15);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
