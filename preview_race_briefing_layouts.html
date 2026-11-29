@@ -512,7 +512,7 @@
       position: relative;
     }
 
-    /* macOS Window Shell */
+    /* macOS Window Shell - Strikte einheitliche Höhe gegen Layout-Shifts */
     .macos-window {
       background: rgba(22, 25, 35, 0.94);
       backdrop-filter: blur(30px);
@@ -524,17 +524,24 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      height: 590px;
+    }
+    @media (max-height: 850px) {
+      .macos-window {
+        height: 540px;
+      }
     }
 
     /* macOS Titlebar */
     .macos-titlebar {
-      height: 46px;
+      height: 44px;
       background: rgba(255, 255, 255, 0.035);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 0 18px;
+      flex-shrink: 0;
     }
     .macos-traffic-lights {
       display: flex;
@@ -585,18 +592,50 @@
     /* macOS Tab Views (switched by bottom Apple tabs) */
     .macos-tab-view {
       display: none;
-      animation: macosViewIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-      padding: 24px 26px 22px;
+      animation: macosViewIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      padding: 18px 22px;
+      height: calc(100% - 44px);
+      box-sizing: border-box;
+      overflow-y: auto;
     }
     .macos-tab-view.active {
-      display: block;
+      display: flex;
+      flex-direction: column;
     }
-    .macos-tab-view .map-frame {
+    .macos-tab-view.view-map.active {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .macos-tab-view.view-map .metrics-bar-5 {
+      margin-bottom: 12px;
+      flex-shrink: 0;
+    }
+    .macos-tab-view.view-map .metric-cell {
+      padding: 10px 8px;
+    }
+    .macos-tab-view.view-map .map-frame {
+      flex: 1;
+      min-height: 0;
       margin-bottom: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000000;
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
     }
-    .macos-tab-view .map-img {
+    .macos-tab-view.view-map .map-img {
+      width: 100%;
+      height: 100%;
       max-height: none;
       object-fit: contain;
+      display: block;
+    }
+    .macos-tab-view.view-roadbook.active,
+    .macos-tab-view.view-gear.active {
+      justify-content: flex-start;
     }
     .macos-tab-view .timeline-marsch {
       margin-bottom: 0;
@@ -605,7 +644,7 @@
       margin-bottom: 0;
     }
     @keyframes macosViewIn {
-      from { opacity: 0; transform: translateY(4px); }
+      from { opacity: 0; transform: translateY(3px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
