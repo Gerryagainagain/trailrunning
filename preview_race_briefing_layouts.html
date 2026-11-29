@@ -488,6 +488,310 @@
       color: #FFFFFF;
       font-weight: 800;
     }
+
+    /* ========================================================
+       5. APPLE MACBOOK AIR SHOWCASE WINDOW LAYOUT
+       ======================================================== */
+    .style-macbook-air {
+      margin-top: 10px;
+    }
+
+    .cockpit-box.macbook-air-mode .metrics-bar-5,
+    .cockpit-box.macbook-air-mode .map-frame,
+    .cockpit-box.macbook-air-mode .setup-grid {
+      display: none !important;
+    }
+
+    .apple-window-wrap {
+      background: radial-gradient(120% 120% at 50% 0%, rgba(64, 156, 255, 0.22) 0%, rgba(10, 16, 26, 0.95) 100%), #0A0D14;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 28px;
+      padding: 32px 32px 40px;
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.9);
+      position: relative;
+    }
+
+    /* macOS Window Shell */
+    .macos-window {
+      background: rgba(22, 25, 35, 0.94);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-top: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 20px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.05);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* macOS Titlebar */
+    .macos-titlebar {
+      height: 46px;
+      background: rgba(255, 255, 255, 0.035);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+    }
+    .macos-traffic-lights {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 70px;
+    }
+    .macos-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .macos-dot.red { background: #FF5F56; border: 1px solid #E0443E; }
+    .macos-dot.yellow { background: #FFBD2E; border: 1px solid #DEA123; }
+    .macos-dot.green { background: #27C93F; border: 1px solid #1AAB29; }
+    
+    .macos-window-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.85);
+      letter-spacing: -0.2px;
+    }
+    .macos-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 140px;
+      justify-content: flex-end;
+    }
+    .macos-pill-action {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--apple-orange);
+      background: rgba(255, 159, 10, 0.15);
+      border: 1px solid rgba(255, 159, 10, 0.35);
+      border-radius: 999px;
+      padding: 3px 10px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .macos-pill-action:hover {
+      background: var(--apple-orange);
+      color: #000;
+    }
+
+    /* Window Body: Split Pane */
+    .macos-window-body {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 18px;
+      padding: 20px 22px 24px;
+    }
+    @media (max-width: 900px) {
+      .macos-window-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Left Pane: Quick Metrics row + Recents list */
+    .macos-left-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .macos-metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .macos-metric-pill {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 12px 6px;
+      text-align: center;
+    }
+    .macos-metric-pill .num {
+      font-size: 20px;
+      font-weight: 900;
+      color: #FFFFFF;
+      line-height: 1;
+      letter-spacing: -0.5px;
+    }
+    .macos-metric-pill .lbl {
+      font-size: 8.5px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.5);
+      text-transform: uppercase;
+      margin-top: 5px;
+      letter-spacing: 0.3px;
+    }
+
+    /* Recents / Stage List */
+    .macos-list-header {
+      font-size: 11px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.45);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 2px;
+    }
+    .macos-stage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .macos-stage-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 10px 14px;
+      transition: all 0.15s ease;
+    }
+    .macos-stage-row:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+    .macos-stage-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .macos-stage-km {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #FFFFFF;
+    }
+    .macos-stage-desc {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.65);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .macos-stage-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--apple-cyan);
+      background: rgba(100, 210, 255, 0.10);
+      border: 1px solid rgba(100, 210, 255, 0.25);
+      border-radius: 999px;
+      padding: 3px 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Right Pane: Hero Visual Poster (like Luis Coderque card in Apple screenshot) */
+    .macos-right-pane {
+      background: linear-gradient(145deg, rgba(32, 40, 58, 0.85), rgba(16, 20, 30, 0.95));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+    }
+    .macos-poster-visual {
+      position: relative;
+      background: #000;
+      width: 100%;
+      overflow: hidden;
+    }
+    .macos-poster-img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .macos-poster-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .macos-poster-hero-name {
+      font-size: 17px;
+      font-weight: 900;
+      color: #FFFFFF;
+      letter-spacing: -0.3px;
+    }
+    .macos-poster-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .macos-meta-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .macos-meta-lbl {
+      font-size: 9px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.45);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .macos-meta-val {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    /* Below the Window: Apple Showcase Tab Bar & Text */
+    .apple-showcase-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      margin-top: 36px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      flex-wrap: wrap;
+    }
+    .apple-showcase-tab {
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 8px 0;
+      cursor: pointer;
+      position: relative;
+      transition: color 0.15s ease;
+    }
+    .apple-showcase-tab:hover {
+      color: rgba(255, 255, 255, 0.85);
+    }
+    .apple-showcase-tab.active {
+      color: #FFFFFF;
+    }
+    .apple-showcase-tab.active::after {
+      content: "";
+      position: absolute;
+      bottom: -13px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #FFFFFF;
+    }
+    .apple-showcase-caption {
+      text-align: center;
+      max-width: 680px;
+      margin: 22px auto 0;
+      font-size: 15px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.65);
+    }
   </style>
 </head>
 <body>
@@ -507,6 +811,7 @@
       <button class="style-btn" onclick="switchStyle('table')">2. Minimal Lines Table</button>
       <button class="style-btn" onclick="switchStyle('strips')">3. Floating Strips</button>
       <button class="style-btn" onclick="switchStyle('terrain')">4. Gelände &amp; Höhenprofil</button>
+      <button class="style-btn" onclick="switchStyle('macbook-air')">5. Apple macOS Window (MacBook Air)</button>
     </div>
   </div>
 
@@ -709,6 +1014,122 @@
             </tr>
           </tbody>
         </table>
+      </div>
+
+      <!-- 7G: Style 5 MacBook Air Showcase Window Layout -->
+      <div class="style-slot style-macbook-air">
+        <div class="section-label">
+          <span>RACEPLAN · ROADBOOK</span>
+          <span class="section-badge">macOS Showcase Window (MacBook Air)</span>
+        </div>
+
+        <div class="apple-window-wrap">
+          <!-- Floating macOS Window -->
+          <div class="macos-window">
+            <!-- macOS Titlebar -->
+            <div class="macos-titlebar">
+              <div class="macos-traffic-lights">
+                <span class="macos-dot red"></span>
+                <span class="macos-dot yellow"></span>
+                <span class="macos-dot green"></span>
+              </div>
+              <div class="macos-window-title">Siebengebirgs-Halbmarathon 2026 — Master Cockpit</div>
+              <div class="macos-actions">
+                <a href="https://siebengebirgsmarathon.net/" target="_blank" class="macos-pill-action">Ausschreibung ↗</a>
+              </div>
+            </div>
+
+            <!-- macOS Split Body -->
+            <div class="macos-window-body">
+              <!-- Left Pane: 4 Pinned Metric Cards + Recents List -->
+              <div class="macos-left-pane">
+                <div class="macos-metrics-strip">
+                  <div class="macos-metric-pill">
+                    <div class="num">21.4</div>
+                    <div class="lbl">Kilometer</div>
+                  </div>
+                  <div class="macos-metric-pill">
+                    <div class="num">+360</div>
+                    <div class="lbl">Höhenmeter</div>
+                  </div>
+                  <div class="macos-metric-pill">
+                    <div class="num">09:50</div>
+                    <div class="lbl">Start Gr. 2</div>
+                  </div>
+                  <div class="macos-metric-pill">
+                    <div class="num">2:28</div>
+                    <div class="lbl">Zielzeit [Hyp.]</div>
+                  </div>
+                </div>
+
+                <div class="macos-list-header">Abschnitte &amp; Roadbook</div>
+                <div class="macos-stage-list">
+                  <div class="macos-stage-row">
+                    <div class="macos-stage-info">
+                      <div class="macos-stage-km">KM 0 – 4,5</div>
+                      <div class="macos-stage-desc">Einrollen, Diszipliniert unter 122 bpm bleiben</div>
+                    </div>
+                    <div class="macos-stage-badge">VP 1: Tee</div>
+                  </div>
+                  <div class="macos-stage-row">
+                    <div class="macos-stage-info">
+                      <div class="macos-stage-km">KM 4,5 – 12,0</div>
+                      <div class="macos-stage-desc">Broderkonsberg &amp; Asberg (Power-Hiking)</div>
+                    </div>
+                    <div class="macos-stage-badge">VP 2: Malto</div>
+                  </div>
+                  <div class="macos-stage-row">
+                    <div class="macos-stage-info">
+                      <div class="macos-stage-km">KM 12,0 – 16,0</div>
+                      <div class="macos-stage-desc">Waldautobahnen, Rollen bei Ø 126–130 bpm</div>
+                    </div>
+                    <div class="macos-stage-badge">VP 3: Tee</div>
+                  </div>
+                  <div class="macos-stage-row">
+                    <div class="macos-stage-info">
+                      <div class="macos-stage-km">KM 16,0 – 21,4</div>
+                      <div class="macos-stage-desc">Auslauf Aegidienberg, Finish durchziehen</div>
+                    </div>
+                    <div class="macos-stage-badge" style="color:#FFF; background:rgba(255,255,255,0.15);">Ziel</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Pane: Hero Visual Poster (like Luis Coderque card in Apple's screenshot) -->
+              <div class="macos-right-pane">
+                <div class="macos-poster-visual">
+                  <a href="https://www.komoot.com/de-de/tour/3389646526" target="_blank" class="map-komoot-overlay">
+                    Komoot Track ↗
+                  </a>
+                  <img src="assets/7ghm_route_map.jpg" alt="7G-HM Streckenkarte" class="macos-poster-img">
+                </div>
+                <div class="macos-poster-body">
+                  <div class="macos-poster-hero-name">Siebengebirgs-Halbmarathon · 21,4k</div>
+                  <div class="macos-poster-meta-grid">
+                    <div class="macos-meta-card">
+                      <div class="macos-meta-lbl">WETTER-SETUP</div>
+                      <div class="macos-meta-val">3 °C · Sonne · Dünnes Longsleeve &amp; Windweste</div>
+                    </div>
+                    <div class="macos-meta-card">
+                      <div class="macos-meta-lbl">VERPFLEGUNG</div>
+                      <div class="macos-meta-val">1× 500 ml Malto-Flask · Grab &amp; Go im Gehen</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Apple Showcase Segmented Navigation underneath (Apple.com Style) -->
+          <div class="apple-showcase-nav">
+            <button class="apple-showcase-tab active" onclick="switchAppleTab(this, 'Streckenkarte und Höhenprofil stehen im direkten visuellen Fokus. Du siehst exakt, welche Rampe vor dir liegt und wo die Verpflegungsstationen warten.')">1. Streckenverlauf &amp; Höhenprofil</button>
+            <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'Die Marschtabelle schlüsselt jeden Streckenabschnitt mit Höchstpuls, Geländetaktik und geplanter Verpflegung in Sekunden auf.')">2. Marschtabelle &amp; Taktik</button>
+            <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'Grab &amp; Go Verpflegung mit körpernah getragener Maltodextrin-Lösung. Keine Stehpausen an den Stationen.')">3. Ausrüstung &amp; Grab &amp; Go</button>
+          </div>
+          <p class="apple-showcase-caption">
+            Streckenkarte und Höhenprofil stehen im direkten visuellen Fokus. Du siehst exakt, welche Rampe vor dir liegt und wo die Verpflegungsstationen warten.
+          </p>
+        </div>
       </div>
 
       <!-- Bottom Setup Cards (7G-HM) -->
@@ -973,6 +1394,129 @@
         </table>
       </div>
 
+      <!-- Belgenbach: Style 5 MacBook Air Showcase Window Layout -->
+      <div class="style-slot style-macbook-air">
+        <div class="section-label">
+          <span>RACEPLAN · ROADBOOK</span>
+          <span class="section-badge">macOS Showcase Window (MacBook Air)</span>
+        </div>
+
+        <div class="apple-window-wrap">
+          <!-- Floating macOS Window -->
+          <div class="macos-window">
+            <!-- macOS Titlebar -->
+            <div class="macos-titlebar">
+              <div class="macos-traffic-lights">
+                <span class="macos-dot red"></span>
+                <span class="macos-dot yellow"></span>
+                <span class="macos-dot green"></span>
+              </div>
+              <div class="macos-window-title">Belgenbachtrail 2027 — Master Cockpit</div>
+              <div class="macos-actions">
+                <a href="https://belgenbachtrail.de/" target="_blank" class="macos-pill-action">Ausschreibung ↗</a>
+              </div>
+            </div>
+
+            <!-- macOS Split Body -->
+            <div class="macos-window-body">
+              <!-- Left Pane: 4 Pinned Metric Cards + Recents List -->
+              <div class="macos-left-pane">
+                <div class="macos-metrics-strip">
+                  <div class="macos-metric-pill">
+                    <div class="num">30.7</div>
+                    <div class="lbl">Kilometer</div>
+                  </div>
+                  <div class="macos-metric-pill">
+                    <div class="num">+941</div>
+                    <div class="lbl">Höhenmeter</div>
+                  </div>
+                  <div class="macos-metric-pill">
+                    <div class="num">10:00</div>
+                    <div class="lbl">Start Konzen</div>
+                  </div>
+                  <div class="macos-metric-pill">
+                    <div class="num">3:45</div>
+                    <div class="lbl">Zielzeit [Hyp.]</div>
+                  </div>
+                </div>
+
+                <div class="macos-list-header">Abschnitte &amp; Roadbook</div>
+                <div class="macos-stage-list">
+                  <div class="macos-stage-row">
+                    <div class="macos-stage-info">
+                      <div class="macos-stage-km">KM 0 – 6,5</div>
+                      <div class="macos-stage-desc">Start Konzen, Einrollen ins Belgenbachtal (&lt; 120 bpm)</div>
+                    </div>
+                    <div class="macos-stage-badge">VP 1: Tee</div>
+                  </div>
+                  <div class="macos-stage-row">
+                    <div class="macos-stage-info">
+                      <div class="macos-stage-km">KM 6,5 – 14,0</div>
+                      <div class="macos-stage-desc">Rurtal-Passage &amp; technische Wurzelpfade</div>
+                    </div>
+                    <div class="macos-stage-badge">VP 2: Malto</div>
+                  </div>
+                  <div class="macos-stage-row">
+                    <div class="macos-stage-info">
+                      <div class="macos-stage-km">KM 14,0 – 21,5</div>
+                      <div class="macos-stage-desc">Steile Anstiege aus dem Tal (Power-Hiking &gt; 12 %)</div>
+                    </div>
+                    <div class="macos-stage-badge">VP 3: Cola</div>
+                  </div>
+                  <div class="macos-stage-row">
+                    <div class="macos-stage-info">
+                      <div class="macos-stage-km">KM 21,5 – 27,0</div>
+                      <div class="macos-stage-desc">Höhenplateau &amp; Matschpassagen (Ø 125–128 bpm)</div>
+                    </div>
+                    <div class="macos-stage-badge">VP 4: Tee</div>
+                  </div>
+                  <div class="macos-stage-row">
+                    <div class="macos-stage-info">
+                      <div class="macos-stage-km">KM 27,0 – 30,7</div>
+                      <div class="macos-stage-desc">Schlussanstieg nach Monschau-Konzen (Finish)</div>
+                    </div>
+                    <div class="macos-stage-badge" style="color:#FFF; background:rgba(255,255,255,0.15);">Ziel</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Pane: Hero Visual Poster -->
+              <div class="macos-right-pane">
+                <div class="macos-poster-visual">
+                  <a href="https://www.peak-flow.app/?rennen=79ad147d-c935-4c51-a356-6efd4af7edff" target="_blank" class="map-komoot-overlay">
+                    Peak Flow Route ↗
+                  </a>
+                  <img src="assets/belgenbach_route_map.jpg" alt="Belgenbachtrail Streckenkarte" class="macos-poster-img">
+                </div>
+                <div class="macos-poster-body">
+                  <div class="macos-poster-hero-name">Belgenbachtrail 2027 · 30,7k (941 Hm)</div>
+                  <div class="macos-poster-meta-grid">
+                    <div class="macos-meta-card">
+                      <div class="macos-meta-lbl">WETTER-SETUP</div>
+                      <div class="macos-meta-val">6 °C · Eifel · Langarm &amp; Windschutz-Weste</div>
+                    </div>
+                    <div class="macos-meta-card">
+                      <div class="macos-meta-lbl">VERPFLEGUNG</div>
+                      <div class="macos-meta-val">2× 500 ml Malto-Flask · Grab &amp; Go im Gehen</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Apple Showcase Segmented Navigation underneath -->
+          <div class="apple-showcase-nav">
+            <button class="apple-showcase-tab active" onclick="switchAppleTab(this, 'Vollständiger Streckenverlauf über 30,7 km durch das Belgenbachtal und Rurtal mit allen 941 Höhenmetern unbeschnitten im Blick.')">1. Streckenverlauf &amp; Höhenprofil</button>
+            <button class="apple-showcase-tab" onclick="switchAppleTab(this, '5 Sektoren mit exakter Geländetaktik: Rampen zügig im Power-Hiking gehen, Schieferpfade sicher und flüssig rollen lassen.')">2. Marschtabelle &amp; Taktik</button>
+            <button class="apple-showcase-tab" onclick="switchAppleTab(this, '2× 500 ml Malto-Flasks in der Weste decken 30 km komplett ab. Schnelle Zufuhr an den 4 VPs ohne Standzeiten.')">3. Ausrüstung &amp; Grab &amp; Go</button>
+          </div>
+          <p class="apple-showcase-caption">
+            Vollständiger Streckenverlauf über 30,7 km durch das Belgenbachtal und Rurtal mit allen 941 Höhenmetern unbeschnitten im Blick.
+          </p>
+        </div>
+      </div>
+
       <!-- Bottom Setup Cards (Belgenbachtrail) -->
       <div class="setup-grid">
         <div class="setup-card">
@@ -1209,6 +1753,122 @@
             </tr>
           </tbody>
         </table>
+      </div>
+
+      <!-- RET22: Style 5 MacBook Air Showcase Window Layout -->
+      <div class="style-slot style-macbook-air">
+        <div class="section-label">
+          <span>RACEPLAN · ROADBOOK</span>
+          <span class="section-badge">macOS Showcase Window (MacBook Air)</span>
+        </div>
+
+        <div class="apple-window-wrap">
+          <!-- Floating macOS Window -->
+          <div class="macos-window">
+            <!-- macOS Titlebar -->
+            <div class="macos-titlebar">
+              <div class="macos-traffic-lights">
+                <span class="macos-dot red"></span>
+                <span class="macos-dot yellow"></span>
+                <span class="macos-dot green"></span>
+              </div>
+              <div class="macos-window-title">Rureifel Trail RET22 — Master Cockpit</div>
+              <div class="macos-actions">
+                <a href="https://tracedetrail.fr/fr/trace/275720" target="_blank" class="macos-pill-action">Track ↗</a>
+              </div>
+            </div>
+
+            <!-- macOS Split Body -->
+            <div class="macos-window-body">
+              <!-- Left Pane: 4 Pinned Metric Cards + Recents List -->
+              <div class="macos-left-pane">
+                <div class="macos-metrics-strip">
+                  <div class="macos-metric-pill">
+                    <div class="num">22.8</div>
+                    <div class="lbl">Kilometer</div>
+                  </div>
+                  <div class="macos-metric-pill">
+                    <div class="num">+851</div>
+                    <div class="lbl">Höhenmeter</div>
+                  </div>
+                  <div class="macos-metric-pill">
+                    <div class="num">10:30</div>
+                    <div class="lbl">Start Nideggen</div>
+                  </div>
+                  <div class="macos-metric-pill">
+                    <div class="num">2:45</div>
+                    <div class="lbl">Zielzeit [Hyp.]</div>
+                  </div>
+                </div>
+
+                <div class="macos-list-header">Abschnitte &amp; Roadbook</div>
+                <div class="macos-stage-list">
+                  <div class="macos-stage-row">
+                    <div class="macos-stage-info">
+                      <div class="macos-stage-km">KM 0 – 6,0</div>
+                      <div class="macos-stage-desc">Start Burg Nideggen, Downhill &amp; Anstieg Bergstein</div>
+                    </div>
+                    <div class="macos-stage-badge">VP 1: Tee</div>
+                  </div>
+                  <div class="macos-stage-row">
+                    <div class="macos-stage-info">
+                      <div class="macos-stage-km">KM 6,0 – 14,0</div>
+                      <div class="macos-stage-desc">Staubecken Obermaubach, Rollen am Seeufer</div>
+                    </div>
+                    <div class="macos-stage-badge">VP 2: Malto</div>
+                  </div>
+                  <div class="macos-stage-row">
+                    <div class="macos-stage-info">
+                      <div class="macos-stage-km">KM 14,0 – 18,5</div>
+                      <div class="macos-stage-desc">Eugenienstein &amp; Kickley (&gt; 20 % Power-Hiking)</div>
+                    </div>
+                    <div class="macos-stage-badge">VP 3: Cola</div>
+                  </div>
+                  <div class="macos-stage-row">
+                    <div class="macos-stage-info">
+                      <div class="macos-stage-km">KM 18,5 – 22,8</div>
+                      <div class="macos-stage-desc">Finaler Buntsandstein-Uphill zurück zur Burg</div>
+                    </div>
+                    <div class="macos-stage-badge" style="color:#FFF; background:rgba(255,255,255,0.15);">Ziel</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Pane: Hero Visual Poster -->
+              <div class="macos-right-pane">
+                <div class="macos-poster-visual">
+                  <a href="https://tracedetrail.fr/fr/trace/275720" target="_blank" class="map-komoot-overlay">
+                    Trace de Trail ↗
+                  </a>
+                  <img src="assets/ret22_route_map.jpg" alt="Rureifel Trail Streckenkarte" class="macos-poster-img">
+                </div>
+                <div class="macos-poster-body">
+                  <div class="macos-poster-hero-name">Rureifel Trail RET22 · 22,8k (851 Hm)</div>
+                  <div class="macos-poster-meta-grid">
+                    <div class="macos-meta-card">
+                      <div class="macos-meta-lbl">WETTER-SETUP</div>
+                      <div class="macos-meta-val">12 °C · Frühling · Kurzarm &amp; Armlinge</div>
+                    </div>
+                    <div class="macos-meta-card">
+                      <div class="macos-meta-lbl">VERPFLEGUNG</div>
+                      <div class="macos-meta-val">1–2× 500 ml Malto-Flask · Grab &amp; Go im Gehen</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Apple Showcase Segmented Navigation underneath -->
+          <div class="apple-showcase-nav">
+            <button class="apple-showcase-tab active" onclick="switchAppleTab(this, 'Die gesamte 22,8 km Schleife rund um Burg Nideggen, das Staubecken Obermaubach und die steilen Buntsandsteinfelsen unbeschnitten im Blick.')">1. Streckenverlauf &amp; Höhenprofil</button>
+            <button class="apple-showcase-tab" onclick="switchAppleTab(this, '4 taktische Phasen: kontrollierter Beginn, flaches Tempo-Rollen am See und maximaler Druck an den Steilrampen Eugenienstein &amp; Kickley.')">2. Marschtabelle &amp; Taktik</button>
+            <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'Fokus auf leichtes Equipment und flüssiges Grab &amp; Go an den 3 VPs. Keine Stehpausen.')">3. Ausrüstung &amp; Grab &amp; Go</button>
+          </div>
+          <p class="apple-showcase-caption">
+            Die gesamte 22,8 km Schleife rund um Burg Nideggen, das Staubecken Obermaubach und die steilen Buntsandsteinfelsen unbeschnitten im Blick.
+          </p>
+        </div>
       </div>
 
       <!-- Bottom Setup Cards (RET22) -->
@@ -1449,6 +2109,122 @@
         </table>
       </div>
 
+      <!-- TS16: Style 5 MacBook Air Showcase Window Layout -->
+      <div class="style-slot style-macbook-air">
+        <div class="section-label">
+          <span>RACEPLAN · ROADBOOK</span>
+          <span class="section-badge">macOS Showcase Window (MacBook Air)</span>
+        </div>
+
+        <div class="apple-window-wrap">
+          <!-- Floating macOS Window -->
+          <div class="macos-window">
+            <!-- macOS Titlebar -->
+            <div class="macos-titlebar">
+              <div class="macos-traffic-lights">
+                <span class="macos-dot red"></span>
+                <span class="macos-dot yellow"></span>
+                <span class="macos-dot green"></span>
+              </div>
+              <div class="macos-window-title">Tschirgant Sky Run TS16 — Master Cockpit</div>
+              <div class="macos-actions">
+                <a href="https://tracedetrail.fr/en/trace/224096" target="_blank" class="macos-pill-action">Track ↗</a>
+              </div>
+            </div>
+
+            <!-- macOS Split Body -->
+            <div class="macos-window-body">
+              <!-- Left Pane: 4 Pinned Metric Cards + Recents List -->
+              <div class="macos-left-pane">
+                <div class="macos-metrics-strip">
+                  <div class="macos-metric-pill">
+                    <div class="num">16.9</div>
+                    <div class="lbl">Kilometer</div>
+                  </div>
+                  <div class="macos-metric-pill">
+                    <div class="num">+850</div>
+                    <div class="lbl">Höhenmeter</div>
+                  </div>
+                  <div class="macos-metric-pill">
+                    <div class="num">15:30</div>
+                    <div class="lbl">Start Imst</div>
+                  </div>
+                  <div class="macos-metric-pill">
+                    <div class="num">2:15</div>
+                    <div class="lbl">Zielzeit [Hyp.]</div>
+                  </div>
+                </div>
+
+                <div class="macos-list-header">Abschnitte &amp; Roadbook</div>
+                <div class="macos-stage-list">
+                  <div class="macos-stage-row">
+                    <div class="macos-stage-info">
+                      <div class="macos-stage-km">KM 0 – 5,0</div>
+                      <div class="macos-stage-desc">Start Imst, flaches Einrollen Talboden (&lt; 120 bpm)</div>
+                    </div>
+                    <div class="macos-stage-badge">VP 1: Wasser</div>
+                  </div>
+                  <div class="macos-stage-row">
+                    <div class="macos-stage-info">
+                      <div class="macos-stage-km">KM 5,0 – 10,0</div>
+                      <div class="macos-stage-desc">Steiler Hauptanstieg Tschirgantwald (+650 Hm)</div>
+                    </div>
+                    <div class="macos-stage-badge">VP 2: Alm</div>
+                  </div>
+                  <div class="macos-stage-row">
+                    <div class="macos-stage-info">
+                      <div class="macos-stage-km">KM 10,0 – 14,0</div>
+                      <div class="macos-stage-desc">Alpiner Singletrail-Downhill (-680 Hm Bremskräfte)</div>
+                    </div>
+                    <div class="macos-stage-badge">VP 3: Cola</div>
+                  </div>
+                  <div class="macos-stage-row">
+                    <div class="macos-stage-info">
+                      <div class="macos-stage-km">KM 14,0 – 16,9</div>
+                      <div class="macos-stage-desc">Rollen Talboden zurück nach Imst (Schlusssprint)</div>
+                    </div>
+                    <div class="macos-stage-badge" style="color:#FFF; background:rgba(255,255,255,0.15);">Ziel</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Pane: Hero Visual Poster -->
+              <div class="macos-right-pane">
+                <div class="macos-poster-visual">
+                  <a href="https://tracedetrail.fr/en/trace/224096" target="_blank" class="map-komoot-overlay">
+                    Trace de Trail ↗
+                  </a>
+                  <img src="assets/ts16_route_map.jpg" alt="Tschirgant Sky Run Streckenkarte" class="macos-poster-img">
+                </div>
+                <div class="macos-poster-body">
+                  <div class="macos-poster-hero-name">Tschirgant Sky Run TS16 · 16,9k (850 Hm)</div>
+                  <div class="macos-poster-meta-grid">
+                    <div class="macos-meta-card">
+                      <div class="macos-meta-lbl">WETTER-SETUP</div>
+                      <div class="macos-meta-val">18 °C Tal / 12 °C Berg · Tirol · Singlet &amp; Cap</div>
+                    </div>
+                    <div class="macos-meta-card">
+                      <div class="macos-meta-lbl">VERPFLEGUNG</div>
+                      <div class="macos-meta-val">1× 500 ml Malto-Flask · Grab &amp; Go im Gehen</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Apple Showcase Segmented Navigation underneath -->
+          <div class="apple-showcase-nav">
+            <button class="apple-showcase-tab active" onclick="switchAppleTab(this, 'Kompakter alpiner Skyrun mit 650 Hm Anstieg am Stück und technisch anspruchsvollem Downhill unbeschnitten im Blick.')">1. Streckenverlauf &amp; Höhenprofil</button>
+            <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'Power-Hiking pur am Berg, gefolgt von hochkonzentrierter Downhill-Arbeit im Tschirgant-Wald.')">2. Marschtabelle &amp; Taktik</button>
+            <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'Körpernah getragene Flask, schnelles Nachtanken am Almgasthof, maximaler Vortrieb.')">3. Ausrüstung &amp; Grab &amp; Go</button>
+          </div>
+          <p class="apple-showcase-caption">
+            Kompakter alpiner Skyrun mit 650 Hm Anstieg am Stück und technisch anspruchsvollem Downhill unbeschnitten im Blick.
+          </p>
+        </div>
+      </div>
+
       <!-- Bottom Setup Cards (TS16) -->
       <div class="setup-grid">
         <div class="setup-card">
@@ -1687,6 +2463,122 @@
         </table>
       </div>
 
+      <!-- Drachenlauf: Style 5 MacBook Air Showcase Window Layout -->
+      <div class="style-slot style-macbook-air">
+        <div class="section-label">
+          <span>RACEPLAN · ROADBOOK</span>
+          <span class="section-badge">macOS Showcase Window (MacBook Air)</span>
+        </div>
+
+        <div class="apple-window-wrap">
+          <!-- Floating macOS Window -->
+          <div class="macos-window">
+            <!-- macOS Titlebar -->
+            <div class="macos-titlebar">
+              <div class="macos-traffic-lights">
+                <span class="macos-dot red"></span>
+                <span class="macos-dot yellow"></span>
+                <span class="macos-dot green"></span>
+              </div>
+              <div class="macos-window-title">Drachenlauf Königswinter — Master Cockpit</div>
+              <div class="macos-actions">
+                <a href="https://drachenlauf.net/" target="_blank" class="macos-pill-action">Ausschreibung ↗</a>
+              </div>
+            </div>
+
+            <!-- macOS Split Body -->
+            <div class="macos-window-body">
+              <!-- Left Pane: 4 Pinned Metric Cards + Recents List -->
+              <div class="macos-left-pane">
+                <div class="macos-metrics-strip">
+                  <div class="macos-metric-pill">
+                    <div class="num">26.0</div>
+                    <div class="lbl">Kilometer</div>
+                  </div>
+                  <div class="macos-metric-pill">
+                    <div class="num">+1020</div>
+                    <div class="lbl">Höhenmeter</div>
+                  </div>
+                  <div class="macos-metric-pill">
+                    <div class="num">10:30</div>
+                    <div class="lbl">Start Thomasbg.</div>
+                  </div>
+                  <div class="macos-metric-pill">
+                    <div class="num">3:15</div>
+                    <div class="lbl">Zielzeit [Hyp.]</div>
+                  </div>
+                </div>
+
+                <div class="macos-list-header">Abschnitte &amp; Roadbook</div>
+                <div class="macos-stage-list">
+                  <div class="macos-stage-row">
+                    <div class="macos-stage-info">
+                      <div class="macos-stage-km">KM 0 – 6,5</div>
+                      <div class="macos-stage-desc">Start, Petersberg &amp; Nonnenstromberg (&lt; 122 bpm)</div>
+                    </div>
+                    <div class="macos-stage-badge">VP 1: Tee</div>
+                  </div>
+                  <div class="macos-stage-row">
+                    <div class="macos-stage-info">
+                      <div class="macos-stage-km">KM 6,5 – 13,0</div>
+                      <div class="macos-stage-desc">Kleiner &amp; Großer Ölberg (460 m Peak Power-Hiking)</div>
+                    </div>
+                    <div class="macos-stage-badge">VP 2: Malto</div>
+                  </div>
+                  <div class="macos-stage-row">
+                    <div class="macos-stage-info">
+                      <div class="macos-stage-km">KM 13,0 – 19,5</div>
+                      <div class="macos-stage-desc">Rhöndorf, Poßberg &amp; Lohrberg (Rollen Ø 126 bpm)</div>
+                    </div>
+                    <div class="macos-stage-badge">VP 3: Cola</div>
+                  </div>
+                  <div class="macos-stage-row">
+                    <div class="macos-stage-info">
+                      <div class="macos-stage-km">KM 19,5 – 26,0</div>
+                      <div class="macos-stage-desc">Wolkenburg &amp; Geisberg (Finish Thomasberg)</div>
+                    </div>
+                    <div class="macos-stage-badge" style="color:#FFF; background:rgba(255,255,255,0.15);">Ziel</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Pane: Hero Visual Poster -->
+              <div class="macos-right-pane">
+                <div class="macos-poster-visual">
+                  <a href="https://drachenlauf.net/" target="_blank" class="map-komoot-overlay">
+                    Ausschreibung ↗
+                  </a>
+                  <img src="assets/drachenlauf_route_map.jpg" alt="Drachenlauf Streckenkarte" class="macos-poster-img">
+                </div>
+                <div class="macos-poster-body">
+                  <div class="macos-poster-hero-name">Drachenlauf Königswinter · 26,0k (1.020 Hm)</div>
+                  <div class="macos-poster-meta-grid">
+                    <div class="macos-meta-card">
+                      <div class="macos-meta-lbl">WETTER-SETUP</div>
+                      <div class="macos-meta-val">10 °C · Herbst · Longsleeve &amp; Windweste</div>
+                    </div>
+                    <div class="macos-meta-card">
+                      <div class="macos-meta-lbl">VERPFLEGUNG</div>
+                      <div class="macos-meta-val">2× 500 ml Malto-Flask · Grab &amp; Go im Gehen</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Apple Showcase Segmented Navigation underneath -->
+          <div class="apple-showcase-nav">
+            <button class="apple-showcase-tab active" onclick="switchAppleTab(this, 'Die Königsdisziplin im Siebengebirge mit allen 7 Bergen (Petersberg, Ölberg, Lohrberg, Geisberg, Wolkenburg) und über 1.000 Hm unbeschnitten im Blick.')">1. Streckenverlauf &amp; Höhenprofil</button>
+            <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'Aggressives Power-Hiking an allen Steilrampen, kontrollierte Downhills zur Schonung der Oberschenkel, Rollen auf den Verbindungsstücken.')">2. Marschtabelle &amp; Taktik</button>
+            <button class="apple-showcase-tab" onclick="switchAppleTab(this, '2× 500 ml Malto-Lösung körpernah in der Weste, an den 3 VPs im Gehen warmen Tee und Cola greifen.')">3. Ausrüstung &amp; Grab &amp; Go</button>
+          </div>
+          <p class="apple-showcase-caption">
+            Die Königsdisziplin im Siebengebirge mit allen 7 Bergen (Petersberg, Ölberg, Lohrberg, Geisberg, Wolkenburg) und über 1.000 Hm unbeschnitten im Blick.
+          </p>
+        </div>
+      </div>
+
       <!-- Bottom Setup Cards (Drachenlauf) -->
       <div class="setup-grid">
         <div class="setup-card">
@@ -1740,6 +2632,22 @@
 
       document.querySelectorAll('.style-slot').forEach(el => el.classList.remove('active'));
       document.querySelectorAll(`.style-${styleName}`).forEach(el => el.classList.add('active'));
+
+      const isMac = (styleName === 'macbook-air');
+      document.querySelectorAll('.cockpit-box').forEach(c => {
+        if (isMac) c.classList.add('macbook-air-mode');
+        else c.classList.remove('macbook-air-mode');
+      });
+    }
+
+    function switchAppleTab(btn, caption) {
+      const parentWrap = btn.closest('.apple-window-wrap');
+      if (parentWrap) {
+        parentWrap.querySelectorAll('.apple-showcase-tab').forEach(el => el.classList.remove('active'));
+        btn.classList.add('active');
+        const cap = parentWrap.querySelector('.apple-showcase-caption');
+        if (cap) cap.innerText = caption;
+      }
     }
   </script>
 
