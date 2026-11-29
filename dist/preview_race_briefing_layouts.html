@@ -496,9 +496,10 @@
       margin-top: 10px;
     }
 
-    .cockpit-box.macbook-air-mode .metrics-bar-5,
-    .cockpit-box.macbook-air-mode .map-frame,
-    .cockpit-box.macbook-air-mode .setup-grid {
+    .cockpit-box.macbook-air-mode > .cockpit-title-row,
+    .cockpit-box.macbook-air-mode > .metrics-bar-5,
+    .cockpit-box.macbook-air-mode > .map-frame,
+    .cockpit-box.macbook-air-mode > .setup-grid {
       display: none !important;
     }
 
@@ -584,21 +585,27 @@
     /* macOS Tab Views (switched by bottom Apple tabs) */
     .macos-tab-view {
       display: none;
-      animation: macosViewIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: macosViewIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      padding: 24px 26px 22px;
     }
     .macos-tab-view.active {
-      display: grid;
-      grid-template-columns: 1fr 1.05fr;
-      gap: 18px;
-      padding: 20px 22px 24px;
+      display: block;
     }
-    @media (max-width: 900px) {
-      .macos-tab-view.active {
-        grid-template-columns: 1fr;
-      }
+    .macos-tab-view .map-frame {
+      margin-bottom: 0;
+    }
+    .macos-tab-view .map-img {
+      max-height: none;
+      object-fit: contain;
+    }
+    .macos-tab-view .timeline-marsch {
+      margin-bottom: 0;
+    }
+    .macos-tab-view .setup-grid {
+      margin-bottom: 0;
     }
     @keyframes macosViewIn {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -1112,188 +1119,120 @@
               </div>
             </div>
 
-            <!-- VIEW 1: MAP & PROFILE (Streckenverlauf & Höhenprofil) -->
+            <!-- VIEW 1: STRECKENVERLAUF & HÖHENPROFIL -->
             <div class="macos-tab-view view-map active">
-              <!-- Left Pane: 4 Pinned Metric Cards + Schlüsselpunkte -->
-              <div class="macos-left-pane">
-                <div class="macos-metrics-strip">
-                  <div class="macos-metric-pill">
-                    <div class="num">21.4</div>
-                    <div class="lbl">Kilometer</div>
-                  </div>
-                  <div class="macos-metric-pill">
-                    <div class="num">+360</div>
-                    <div class="lbl">Höhenmeter</div>
-                  </div>
-                  <div class="macos-metric-pill">
-                    <div class="num">09:50</div>
-                    <div class="lbl">Start Gr. 2</div>
-                  </div>
-                  <div class="macos-metric-pill">
-                    <div class="num">2:28</div>
-                    <div class="lbl">Ziel [Hyp.]</div>
-                  </div>
+              <!-- 5 Big Numbers -->
+              <div class="metrics-bar-5">
+                <div class="metric-cell">
+                  <div class="metric-num">21.4</div>
+                  <div class="metric-sub">Kilometer</div>
                 </div>
-
-                <div class="macos-list-header">Schlüsselpunkte &amp; Anstiege</div>
-                <div class="macos-stage-list">
-                  <div class="macos-stage-row">
-                    <div class="macos-stage-info">
-                      <div class="macos-stage-km">KM 0,0 · Start</div>
-                      <div class="macos-stage-desc">Bürgerhaus Aegidienberg · Einrollen ins Tal</div>
-                    </div>
-                    <div class="macos-stage-badge">09:50</div>
-                  </div>
-                  <div class="macos-stage-row">
-                    <div class="macos-stage-info">
-                      <div class="macos-stage-km">KM 5,2 · Broderkonsberg</div>
-                      <div class="macos-stage-desc">378 m Peak · Erster langer Waldanstieg</div>
-                    </div>
-                    <div class="macos-stage-badge">+120 Hm</div>
-                  </div>
-                  <div class="macos-stage-row">
-                    <div class="macos-stage-info">
-                      <div class="macos-stage-km">KM 10,8 · Asberg</div>
-                      <div class="macos-stage-desc">435 m Peak · Höchster Punkt der Strecke</div>
-                    </div>
-                    <div class="macos-stage-badge">+90 Hm</div>
-                  </div>
-                  <div class="macos-stage-row">
-                    <div class="macos-stage-info">
-                      <div class="macos-stage-km">KM 21,4 · Bürgerhaus Finish</div>
-                      <div class="macos-stage-desc">Rollender Zielsprint nach Aegidienberg</div>
-                    </div>
-                    <div class="macos-stage-badge" style="color:#FFF; background:rgba(255,255,255,0.15);">Ziel</div>
-                  </div>
+                <div class="metric-cell">
+                  <div class="metric-num">+360</div>
+                  <div class="metric-sub">Höhenmeter</div>
+                </div>
+                <div class="metric-cell">
+                  <div class="metric-num">09:50</div>
+                  <div class="metric-sub">Start Gruppe 2</div>
+                </div>
+                <div class="metric-cell">
+                  <div class="metric-num">2:28</div>
+                  <div class="metric-sub">Zielzeit (h) [Hyp.]</div>
+                </div>
+                <div class="metric-cell">
+                  <div class="metric-num">3°C</div>
+                  <div class="metric-sub">Sonne</div>
                 </div>
               </div>
 
-              <!-- Right Pane: Hero Visual Poster -->
-              <div class="macos-right-pane">
-                <div class="macos-poster-visual">
-                  <a href="https://www.komoot.com/de-de/tour/3389646526" target="_blank" class="map-komoot-overlay">
-                    Komoot Track ↗
-                  </a>
-                  <img src="assets/7ghm_route_map.jpg" alt="7G-HM Streckenkarte" class="macos-poster-img">
-                </div>
-                <div class="macos-poster-body">
-                  <div class="macos-poster-hero-name">Siebengebirgs-Halbmarathon · 21,4k</div>
-                  <div class="macos-poster-meta-grid">
-                    <div class="macos-meta-card">
-                      <div class="macos-meta-lbl">STRECKE &amp; TERRAIN</div>
-                      <div class="macos-meta-val">Befestigte Forstwege &amp; Schotter · 360 Hm D+</div>
-                    </div>
-                    <div class="macos-meta-card">
-                      <div class="macos-meta-lbl">ZIELKORRIDOR</div>
-                      <div class="macos-meta-val">2:28 – 2:33 h [Hypothese] · Ø 6:55–7:09 /km</div>
-                    </div>
-                  </div>
-                </div>
+              <!-- Map with Komoot Overlay (Uncropped) -->
+              <div class="map-frame" style="margin-bottom: 0;">
+                <a href="https://www.komoot.com/de-de/tour/3389646526" target="_blank" class="map-komoot-overlay">
+                  Komoot Tour <span class="arrow">↗</span>
+                </a>
+                <img src="assets/7ghm_route_map.jpg" alt="7G-HM Streckenkarte &amp; Höhenprofil" class="map-img">
               </div>
             </div>
 
-            <!-- VIEW 2: ROADBOOK & TACTICS (Marschtabelle & Renntaktik) -->
+            <!-- VIEW 2: MARSCHTABELLE & TAKTIK -->
             <div class="macos-tab-view view-roadbook">
-              <!-- Left Pane: Pacing & Heart Rate Tactical Cards -->
-              <div class="macos-left-pane">
-                <div class="macos-list-header">Puls- &amp; Renntaktik-Direktiven</div>
-                <div class="macos-card-grid">
-                  <div class="macos-card-box">
-                    <div class="macos-card-box-header">
-                      <span class="macos-card-box-title">Kaltstart &amp; Einrollen</span>
-                      <span class="macos-card-box-badge">&lt; 122 bpm</span>
-                    </div>
-                    <div class="macos-card-box-text">Bis KM 4,5 zwingend unter VT1 bleiben. Frühe Azidose bei Kälte ruiniert die Fettverbrennung in der zweiten Rennhälfte.</div>
-                  </div>
-                  <div class="macos-card-box">
-                    <div class="macos-card-box-header">
-                      <span class="macos-card-box-title">Rampen &amp; Anstiege</span>
-                      <span class="macos-card-box-badge">Power-Hiking</span>
-                    </div>
-                    <div class="macos-card-box-text">Broderkonsberg &amp; Asberg: Steile Steigungsteile (> 8–10 %) sofort im Power-Hiking gehen, um die Oberschenkelmuskulatur zu schonen.</div>
-                  </div>
-                  <div class="macos-card-box">
-                    <div class="macos-card-box-header">
-                      <span class="macos-card-box-title">Rollenlassen</span>
-                      <span class="macos-card-box-badge">126–130 bpm</span>
-                    </div>
-                    <div class="macos-card-box-text">KM 12–16 auf breiten Waldautobahnen: Hohe Schrittfrequenz, kompakte Armführung, Rhythmus kontrolliert rollen lassen.</div>
+              <div class="section-label" style="margin-bottom: 14px;">
+                <span>RACEPLAN · ROADBOOK</span>
+                <span class="section-badge">Timeline Roadbook</span>
+              </div>
+              <div class="timeline-marsch" style="margin-bottom: 0;">
+                <div class="timeline-row">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-box-3col">
+                    <div class="t-km">KM 0 – 4,5</div>
+                    <div class="t-tactic">Rhythmus finden. Kältephase mit Handschuhen/Buff. Diszipliniert unter 122 bpm bleiben.</div>
+                    <div class="t-vp">KM 4,5: Tee im Gehen</div>
                   </div>
                 </div>
-              </div>
-
-              <!-- Right Pane: Full Marschtabelle Table -->
-              <div class="macos-right-pane" style="padding: 14px 16px; background: rgba(22, 26, 36, 0.95);">
-                <div class="macos-poster-hero-name" style="font-size:14px; margin-bottom: 6px;">Marschtabelle · 4 Abschnitte</div>
-                <table class="macos-table-styled">
-                  <tr>
-                    <td style="font-weight:900; color:#FFF; width:110px;">KM 0 – 4,5</td>
-                    <td>Rhythmus finden, Kältephase. Diszipliniert unter 122 bpm bleiben.</td>
-                    <td style="text-align:right; color:var(--apple-cyan); font-weight:800; width:110px;">VP 1: Tee</td>
-                  </tr>
-                  <tr>
-                    <td style="font-weight:900; color:#FFF;">KM 4,5 – 12,0</td>
-                    <td>Broderkonsberg &amp; Asberg (+210 Hm). Steile Rampen zügig Power-Hiken.</td>
-                    <td style="text-align:right; color:var(--apple-cyan); font-weight:800;">VP 2: Malto</td>
-                  </tr>
-                  <tr>
-                    <td style="font-weight:900; color:#FFF;">KM 12,0 – 16,0</td>
-                    <td>Waldautobahnen. Rhythmisches Rollenlassen bei Ø 126–130 bpm.</td>
-                    <td style="text-align:right; color:var(--apple-cyan); font-weight:800;">VP 3: Tee</td>
-                  </tr>
-                  <tr>
-                    <td style="font-weight:900; color:#FFF;">KM 16,0 – 21,4</td>
-                    <td>Rollender Auslauf nach Aegidienberg. Zielkorridor 2:28–2:33 h [Hyp.]</td>
-                    <td style="text-align:right; color:#FFF; font-weight:800;">Ziel Bürgerhaus</td>
-                  </tr>
-                </table>
+                <div class="timeline-row">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-box-3col">
+                    <div class="t-km">KM 4,5 – 12,0</div>
+                    <div class="t-tactic">Broderkonsberg &amp; Asberg. Steile Rampen zügig im Power-Hiking gehen (Azidose vermeiden!). Eigene Malto-Flask trinken.</div>
+                    <div class="t-vp">KM 9 &amp; 12: Cola &amp; Banane</div>
+                  </div>
+                </div>
+                <div class="timeline-row">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-box-3col">
+                    <div class="t-km">KM 12,0 – 16,0</div>
+                    <div class="t-tactic">Breite Waldautobahnen. Rhythmisches Rollenlassen bei Ø 126–130 bpm. Kompakter Schritt.</div>
+                    <div class="t-vp">KM 16,0: Letzter Tee</div>
+                  </div>
+                </div>
+                <div class="timeline-row">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-box-3col">
+                    <div class="t-km">KM 16,0 – 21,4</div>
+                    <div class="t-tactic">Rollender Auslauf nach Aegidienberg. Alle Reserven mobilisieren. Zielkorridor 2:28 – 2:33 h finishen.</div>
+                    <div class="t-vp" style="color:#FFFFFF;">Ziel Bürgerhaus</div>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <!-- VIEW 3: GEAR & GRAB & GO (Ausrüstung & Grab & Go) -->
+            <!-- VIEW 3: AUSRÜSTUNG & GRAB & GO -->
             <div class="macos-tab-view view-gear">
-              <!-- Left Pane: Weather & Clothing Setup -->
-              <div class="macos-left-pane">
-                <div class="macos-list-header">Wetter &amp; Bekleidung (3 °C &amp; Sonne)</div>
-                <div class="macos-card-grid">
-                  <div class="macos-card-box">
-                    <div class="macos-card-box-header">
-                      <span class="macos-card-box-title">Oberkörper-Schichten</span>
-                      <span class="macos-card-box-badge">Zwiebelprinzip</span>
-                    </div>
-                    <div class="macos-card-box-text">Dünnes Longsleeve + Windweste. Keine dicke Winterjacke tragen, um Überhitzung und Schweißstau bei Bergauf-Passagen zu verhindern.</div>
-                  </div>
-                  <div class="macos-card-box">
-                    <div class="macos-card-box-header">
-                      <span class="macos-card-box-title">Peripherie &amp; Kälteschutz</span>
-                      <span class="macos-card-box-badge">Startphase</span>
-                    </div>
-                    <div class="macos-card-box-text">Dünnhandschuhe und Buff für die ersten 20 min. Sobald Betriebstemperatur erreicht ist, in die Westentasche stecken.</div>
-                  </div>
-                  <div class="macos-card-box">
-                    <div class="macos-card-box-header">
-                      <span class="macos-card-box-title">Schuhwerk &amp; Grip</span>
-                      <span class="macos-card-box-badge">Forstwege</span>
-                    </div>
-                    <div class="macos-card-box-text">Leichter Trailschuh mit moderatem Profil für befestigte Waldwege und feuchten Schotter.</div>
-                  </div>
+              <div class="setup-grid" style="margin-bottom: 0;">
+                <div class="setup-card">
+                  <div class="setup-header">WETTER-SETUP · 3 °C &amp; SONNE</div>
+                  <ul class="bullet-list">
+                    <li class="bullet-item">
+                      <span class="dot">•</span>
+                      <div><strong>Kleidung:</strong> Dünnes Longsleeve + Windweste (keine dicke Winterjacke, Hitzestau vermeiden).</div>
+                    </li>
+                    <li class="bullet-item">
+                      <span class="dot">•</span>
+                      <div><strong>Peripherie:</strong> Dünnhandschuhe und Buff für die ersten 20 min, danach bei Betriebstemperatur in die Westentasche stecken.</div>
+                    </li>
+                    <li class="bullet-item">
+                      <span class="dot">•</span>
+                      <div><strong>Schuhwerk:</strong> Leichter Trailschuh mit moderatem Profil für befestigte Waldwege und feuchten Schotter.</div>
+                    </li>
+                  </ul>
                 </div>
-              </div>
 
-              <!-- Right Pane: Grab & Go Fuel Strategy -->
-              <div class="macos-right-pane" style="padding: 16px 18px; background: rgba(22, 26, 36, 0.95); display: flex; flex-direction: column; gap: 12px;">
-                <div class="macos-poster-hero-name" style="font-size:15px;">Grab &amp; Go Treibstoff-Protokoll</div>
-                <div class="macos-meta-card" style="background: rgba(255,159,10,0.08); border-color: rgba(255,159,10,0.25);">
-                  <div class="macos-meta-lbl" style="color:var(--apple-orange);">SSOT EIGENVERPFLEGUNG</div>
-                  <div class="macos-meta-val">Genau 1× 500 ml Softflask mit Maltodextrin-Lösung körpernah in der Weste. Kühlt nicht aus, liefert kontinuierlich Kohlenhydrate ohne Magenstress.</div>
-                </div>
-                <div class="macos-meta-card">
-                  <div class="macos-meta-lbl">STRECKEN-VERPFLEGUNGSPUNKTE (4 VPs)</div>
-                  <div class="macos-meta-val">An den VPs (KM 4,5 / 9 / 12 / 16) im Gehen warmen Tee oder Cola &amp; Banane greifen (10–15 s). Strikte Regel: Keine Stehpausen.</div>
-                </div>
-                <div class="macos-meta-card">
-                  <div class="macos-meta-lbl">REGENERATION NACH DEM RENNEN</div>
-                  <div class="macos-meta-val">Nach dem Sonntags-Wettkampf sind Montag und Dienstag zwingend 2 volle Tage vollständige Recovery (Ruhetag / CHILL / passiv).</div>
+                <div class="setup-card">
+                  <div class="setup-header">VERPFLEGUNG · GRAB &amp; GO</div>
+                  <ul class="bullet-list">
+                    <li class="bullet-item">
+                      <span class="dot">•</span>
+                      <div><strong>Treibstoff:</strong> Genau 1× 500 ml Softflask Malto körpernah in der Weste (kühlt nicht aus).</div>
+                    </li>
+                    <li class="bullet-item">
+                      <span class="dot">•</span>
+                      <div><strong>Stationen:</strong> An allen 4 Ladestationen nur im Gehen warmen Tee/Cola greifen (max. 10–15 s). Keine Stehpausen.</div>
+                    </li>
+                    <li class="bullet-item">
+                      <span class="dot">•</span>
+                      <div><strong>Recovery:</strong> Nach dem Sonntags-Wettkampf sind Montag und Dienstag zwingend 2 volle Tage vollständige Erholung (Ruhetag / CHILL / passiv).</div>
+                    </li>
+                  </ul>
                 </div>
               </div>
             </div>
