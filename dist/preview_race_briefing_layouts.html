@@ -827,14 +827,14 @@
       line-height: 1.3;
     }
 
-    /* Below the Window: Apple Showcase Tab Bar & Text */
+    /* Below the Window: Apple Showcase Tab Bar */
     .apple-showcase-nav {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 32px;
-      margin-top: 36px;
-      padding-bottom: 12px;
+      margin-top: 24px;
+      padding-bottom: 10px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       flex-wrap: wrap;
     }
@@ -858,19 +858,11 @@
     .apple-showcase-tab.active::after {
       content: "";
       position: absolute;
-      bottom: -13px;
+      bottom: -11px;
       left: 0;
       right: 0;
       height: 2px;
       background: #FFFFFF;
-    }
-    .apple-showcase-caption {
-      text-align: center;
-      max-width: 680px;
-      margin: 22px auto 0;
-      font-size: 15px;
-      line-height: 1.5;
-      color: rgba(255, 255, 255, 0.65);
     }
   </style>
 </head>
@@ -1240,13 +1232,10 @@
 
           <!-- Apple Showcase Segmented Navigation underneath (Apple.com Style) -->
           <div class="apple-showcase-nav">
-            <button class="apple-showcase-tab active" onclick="switchAppleTab(this, 'map', 'Streckenkarte und Höhenprofil stehen im direkten visuellen Fokus. Du siehst exakt, welche Rampe vor dir liegt und wo die Verpflegungsstationen warten.')">1. Streckenverlauf &amp; Höhenprofil</button>
-            <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'roadbook', 'Die Marschtabelle schlüsselt jeden Streckenabschnitt mit Höchstpuls, Geländetaktik und geplanter Verpflegung in Sekunden auf.')">2. Marschtabelle &amp; Taktik</button>
-            <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'gear', 'Grab &amp; Go Verpflegung mit körpernah getragener Maltodextrin-Lösung. Keine Stehpausen an den Stationen.')">3. Ausrüstung &amp; Grab &amp; Go</button>
+            <button class="apple-showcase-tab active" onclick="switchAppleTab(this, 'map')">1. Streckenverlauf &amp; Höhenprofil</button>
+            <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'roadbook')">2. Marschtabelle &amp; Taktik</button>
+            <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'gear')">3. Ausrüstung &amp; Grab &amp; Go</button>
           </div>
-          <p class="apple-showcase-caption">
-            Streckenkarte und Höhenprofil stehen im direkten visuellen Fokus. Du siehst exakt, welche Rampe vor dir liegt und wo die Verpflegungsstationen warten.
-          </p>
         </div>
       </div>
 
@@ -1729,13 +1718,10 @@
 
           <!-- Apple Showcase Segmented Navigation underneath -->
           <div class="apple-showcase-nav">
-            <button class="apple-showcase-tab active" onclick="switchAppleTab(this, 'map', 'Vollständiger Streckenverlauf über 30,7 km durch das Belgenbachtal und Rurtal mit allen 941 Höhenmetern unbeschnitten im Blick.')">1. Streckenverlauf &amp; Höhenprofil</button>
-            <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'roadbook', '5 Sektoren mit exakter Geländetaktik: Rampen zügig im Power-Hiking gehen, Schieferpfade sicher und flüssig rollen lassen.')">2. Marschtabelle &amp; Taktik</button>
-            <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'gear', '2× 500 ml Malto-Flasks in der Weste decken 30 km komplett ab. Schnelle Zufuhr an den 4 VPs ohne Standzeiten.')">3. Ausrüstung &amp; Grab &amp; Go</button>
+            <button class="apple-showcase-tab active" onclick="switchAppleTab(this, 'map')">1. Streckenverlauf &amp; Höhenprofil</button>
+            <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'roadbook')">2. Marschtabelle &amp; Taktik</button>
+            <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'gear')">3. Ausrüstung &amp; Grab &amp; Go</button>
           </div>
-          <p class="apple-showcase-caption">
-            Vollständiger Streckenverlauf über 30,7 km durch das Belgenbachtal und Rurtal mit allen 941 Höhenmetern unbeschnitten im Blick.
-          </p>
         </div>
       </div>
 
@@ -2189,13 +2175,10 @@
 
           <!-- Apple Showcase Segmented Navigation underneath -->
           <div class="apple-showcase-nav">
-            <button class="apple-showcase-tab active" onclick="switchAppleTab(this, 'map', 'Die gesamte 22,8 km Schleife rund um Burg Nideggen, das Staubecken Obermaubach und die steilen Buntsandsteinfelsen unbeschnitten im Blick.')">1. Streckenverlauf &amp; Höhenprofil</button>
-            <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'roadbook', '4 taktische Phasen: kontrollierter Beginn, flaches Tempo-Rollen am See und maximaler Druck an den Steilrampen Eugenienstein &amp; Kickley.')">2. Marschtabelle &amp; Taktik</button>
-            <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'gear', 'Fokus auf leichtes Equipment und flüssiges Grab &amp; Go an den 3 VPs. Keine Stehpausen.')">3. Ausrüstung &amp; Grab &amp; Go</button>
+            <button class="apple-showcase-tab active" onclick="switchAppleTab(this, 'map')">1. Streckenverlauf &amp; Höhenprofil</button>
+            <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'roadbook')">2. Marschtabelle &amp; Taktik</button>
+            <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'gear')">3. Ausrüstung &amp; Grab &amp; Go</button>
           </div>
-          <p class="apple-showcase-caption">
-            Die gesamte 22,8 km Schleife rund um Burg Nideggen, das Staubecken Obermaubach und die steilen Buntsandsteinfelsen unbeschnitten im Blick.
-          </p>
         </div>
       </div>
 
@@ -2543,13 +2526,10 @@
 
           <!-- Apple Showcase Segmented Navigation underneath -->
           <div class="apple-showcase-nav">
-            <button class="apple-showcase-tab active" onclick="switchAppleTab(this, 'Kompakter alpiner Skyrun mit 650 Hm Anstieg am Stück und technisch anspruchsvollem Downhill unbeschnitten im Blick.')">1. Streckenverlauf &amp; Höhenprofil</button>
-            <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'Power-Hiking pur am Berg, gefolgt von hochkonzentrierter Downhill-Arbeit im Tschirgant-Wald.')">2. Marschtabelle &amp; Taktik</button>
-            <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'Körpernah getragene Flask, schnelles Nachtanken am Almgasthof, maximaler Vortrieb.')">3. Ausrüstung &amp; Grab &amp; Go</button>
+            <button class="apple-showcase-tab active" onclick="switchAppleTab(this, 'map')">1. Streckenverlauf &amp; Höhenprofil</button>
+            <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'roadbook')">2. Marschtabelle &amp; Taktik</button>
+            <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'gear')">3. Ausrüstung &amp; Grab &amp; Go</button>
           </div>
-          <p class="apple-showcase-caption">
-            Kompakter alpiner Skyrun mit 650 Hm Anstieg am Stück und technisch anspruchsvollem Downhill unbeschnitten im Blick.
-          </p>
         </div>
       </div>
 
@@ -2897,13 +2877,10 @@
 
           <!-- Apple Showcase Segmented Navigation underneath -->
           <div class="apple-showcase-nav">
-            <button class="apple-showcase-tab active" onclick="switchAppleTab(this, 'Die Königsdisziplin im Siebengebirge mit allen 7 Bergen (Petersberg, Ölberg, Lohrberg, Geisberg, Wolkenburg) und über 1.000 Hm unbeschnitten im Blick.')">1. Streckenverlauf &amp; Höhenprofil</button>
-            <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'Aggressives Power-Hiking an allen Steilrampen, kontrollierte Downhills zur Schonung der Oberschenkel, Rollen auf den Verbindungsstücken.')">2. Marschtabelle &amp; Taktik</button>
-            <button class="apple-showcase-tab" onclick="switchAppleTab(this, '2× 500 ml Malto-Lösung körpernah in der Weste, an den 3 VPs im Gehen warmen Tee und Cola greifen.')">3. Ausrüstung &amp; Grab &amp; Go</button>
+            <button class="apple-showcase-tab active" onclick="switchAppleTab(this, 'map')">1. Streckenverlauf &amp; Höhenprofil</button>
+            <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'roadbook')">2. Marschtabelle &amp; Taktik</button>
+            <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'gear')">3. Ausrüstung &amp; Grab &amp; Go</button>
           </div>
-          <p class="apple-showcase-caption">
-            Die Königsdisziplin im Siebengebirge mit allen 7 Bergen (Petersberg, Ölberg, Lohrberg, Geisberg, Wolkenburg) und über 1.000 Hm unbeschnitten im Blick.
-          </p>
         </div>
       </div>
 
@@ -2968,7 +2945,7 @@
       });
     }
 
-    function switchAppleTab(btn, viewName, caption) {
+    function switchAppleTab(btn, viewName) {
       const parentWrap = btn.closest('.apple-window-wrap');
       if (parentWrap) {
         parentWrap.querySelectorAll('.apple-showcase-tab').forEach(el => el.classList.remove('active'));
@@ -2977,9 +2954,6 @@
         parentWrap.querySelectorAll('.macos-tab-view').forEach(v => v.classList.remove('active'));
         const targetView = parentWrap.querySelector(`.view-${viewName}`);
         if (targetView) targetView.classList.add('active');
-
-        const cap = parentWrap.querySelector('.apple-showcase-caption');
-        if (cap && caption) cap.innerText = caption;
       }
     }
 
