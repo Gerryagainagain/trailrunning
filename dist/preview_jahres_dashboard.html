@@ -3533,22 +3533,21 @@
         }
 
         contentHtml = `
-          <!-- 5 Key Metrics (Fixed at Top) -->
-          ${b.metrics ? `
-            <div class="metrics-bar-5">
-              ${b.metrics.map(m => `
-                <div class="metric-cell">
-                  <div class="metric-num">${m.val}</div>
-                  <div class="metric-sub">${m.lbl}</div>
-                </div>
-              `).join('')}
-            </div>
-          ` : ''}
-
           <!-- Tab Viewport (Fixed Height: Zero jumping) -->
           <div class="briefing-tab-viewport">
-            <!-- VIEW 1: MAP & PROFILE -->
+            <!-- VIEW 1: STRECKE (Key Metrics + Map) -->
             <div class="briefing-tab-view view-map active">
+              ${b.metrics ? `
+                <div class="metrics-bar-5">
+                  ${b.metrics.map(m => `
+                    <div class="metric-cell">
+                      <div class="metric-num">${m.val}</div>
+                      <div class="metric-sub">${m.lbl}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+
               ${b.mapImg ? `
                 <div class="map-frame" style="margin-bottom:0;">
                   ${(b.komootUrl || b.routeUrl) ? `
@@ -3561,9 +3560,9 @@
               ` : ''}
             </div>
 
-            <!-- VIEW 2: MARSCHTABELLE & TAKTIK -->
+            <!-- VIEW 2: RACEPLAN (Roadbook Timeline) -->
             <div class="briefing-tab-view view-roadbook">
-              <div class="section-label" style="margin-bottom:12px;">
+              <div class="section-label" style="margin-bottom:14px;">
                 <span>RACEPLAN · ROADBOOK</span>
                 <span class="section-badge">Timeline Roadbook</span>
               </div>
@@ -3583,7 +3582,7 @@
               ` : ''}
             </div>
 
-            <!-- VIEW 3: AUSRÜSTUNG & GRAB & GO -->
+            <!-- VIEW 3: VERPFLEGUNG (Grab & Go Treibstoff + Wetter) -->
             <div class="briefing-tab-view view-gear">
               <div class="setup-grid" style="margin-bottom:0;">
                 ${b.weatherSetup ? `
@@ -3618,9 +3617,9 @@
 
           <!-- Integrierte Apple Segmented Navigation am unteren Rand -->
           <div class="apple-showcase-nav">
-            <button class="apple-showcase-tab active" onclick="switchAppleTab(this, 'map')">1. Streckenverlauf &amp; Höhenprofil</button>
-            <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'roadbook')">2. Marschtabelle &amp; Taktik</button>
-            <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'gear')">3. Ausrüstung &amp; Grab &amp; Go</button>
+            <button class="apple-showcase-tab active" onclick="switchAppleTab(this, 'map')">Strecke</button>
+            <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'roadbook')">Raceplan</button>
+            <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'gear')">Verpflegung</button>
           </div>
         `;
       } else {

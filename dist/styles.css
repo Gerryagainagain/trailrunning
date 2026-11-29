@@ -2281,7 +2281,8 @@ body, body.clean-theme {
   left: 50%;
   right: auto;
   bottom: auto;
-  width: min(1040px, 94vw);
+  width: min(1080px, 95vw);
+  max-height: 94vh;
   background: #111218;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-top: 1px solid rgba(255, 255, 255, 0.28);
@@ -2296,7 +2297,7 @@ body, body.clean-theme {
   transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.24s ease;
   display: flex;
   flex-direction: column;
-  padding: 1.35rem 1.65rem 1.15rem;
+  padding: 1.4rem 1.75rem 1.25rem;
   gap: 0.85rem;
   box-sizing: border-box;
 }
@@ -2310,27 +2311,35 @@ body, body.clean-theme {
 /* Fixed Content Viewport: Height remains identical across all 3 tabs, zero jumping */
 .briefing-tab-viewport {
   position: relative;
-  height: 440px;
-  min-height: 440px;
-  max-height: 440px;
+  height: 520px;
+  min-height: 520px;
+  max-height: 520px;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  margin: 2px 0 0;
+  margin: 4px 0 0;
 }
 
 @media (max-height: 850px) {
   .briefing-tab-viewport {
-    height: 380px;
-    min-height: 380px;
-    max-height: 380px;
+    height: 460px;
+    min-height: 460px;
+    max-height: 460px;
+  }
+}
+
+@media (max-height: 750px) {
+  .briefing-tab-viewport {
+    height: 400px;
+    min-height: 400px;
+    max-height: 400px;
   }
 }
 
 @media (max-width: 768px) {
   .briefing-tab-viewport {
     height: auto;
-    min-height: 360px;
+    min-height: 380px;
     max-height: none;
     overflow-y: visible;
   }
@@ -2354,16 +2363,24 @@ body, body.clean-theme {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* View 1: Map & Profile */
+/* View 1: Map & Profile (Key metrics bar is ONLY here) */
 .briefing-tab-view.view-map {
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   overflow: hidden;
+  height: 100%;
+}
+
+.briefing-tab-view.view-map .metrics-bar-5 {
+  width: 100%;
+  margin-bottom: 12px;
+  flex-shrink: 0;
 }
 
 .briefing-tab-view.view-map .map-frame {
-  height: 100%;
-  max-height: 100%;
+  flex: 1;
+  min-height: 0;
+  max-height: calc(100% - 76px);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2412,36 +2429,79 @@ body, body.clean-theme {
   border-color: rgba(255, 255, 255, 0.45);
 }
 
-/* View 2: Roadbook & View 3: Gear */
+/* View 2: Roadbook & View 3: Gear (Full height without repeated key markers) */
 .briefing-tab-view.view-roadbook,
 .briefing-tab-view.view-gear {
   overflow-y: auto;
-  padding-right: 4px;
+  padding-right: 6px;
+  height: 100%;
 }
 
 .briefing-tab-view .timeline-marsch {
   margin-bottom: 0;
+  padding-top: 4px;
+}
+.briefing-tab-view .timeline-row {
+  margin-bottom: 12px;
+}
+.briefing-tab-view .timeline-row:last-child {
+  margin-bottom: 0;
 }
 .briefing-tab-view .timeline-box-3col {
-  background: rgba(255, 255, 255, 0.025);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 12px;
-  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 16px 22px;
+  grid-template-columns: 140px 1fr 140px;
+  gap: 16px;
 }
+.briefing-tab-view .t-km {
+  font-size: 16px;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+.briefing-tab-view .t-tactic {
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.88);
+}
+.briefing-tab-view .t-vp {
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.72);
+}
+
 .briefing-tab-view .setup-grid {
   margin-bottom: 0;
-  gap: 14px;
+  gap: 16px;
+  padding-top: 4px;
 }
 .briefing-tab-view .setup-card {
-  background: rgba(255, 255, 255, 0.025);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 14px;
-  padding: 20px 22px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 22px 26px;
+}
+.briefing-tab-view .setup-header {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 14px;
 }
 .briefing-tab-view .setup-card .bullet-item {
-  font-size: 12px;
-  line-height: 1.45;
-  color: rgba(255, 255, 255, 0.75);
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 12px;
+}
+.briefing-tab-view .setup-card .bullet-item:last-child {
+  margin-bottom: 0;
+}
+.briefing-tab-view .setup-card .bullet-item strong {
+  font-size: 14.5px;
+  color: #FFFFFF;
+  font-weight: 700;
 }
 
 /* Bottom Segmented Tab Bar */
@@ -2449,24 +2509,25 @@ body, body.clean-theme {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 32px;
-  padding: 10px 18px 2px;
+  gap: 36px;
+  padding: 12px 18px 2px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   flex-shrink: 0;
-  margin-top: 2px;
+  margin-top: 4px;
 }
 
 .apple-showcase-tab {
   background: none;
   border: none;
-  color: rgba(255, 255, 255, 0.5);
-  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 15px;
   font-weight: 700;
   padding: 6px 0;
   cursor: pointer;
   position: relative;
   transition: color 0.15s ease;
   font-family: inherit;
+  letter-spacing: -0.1px;
 }
 
 .apple-showcase-tab:hover {
