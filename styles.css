@@ -2271,3 +2271,311 @@ body, body.clean-theme {
 .btn-auth-submit-hig:active {
   transform: scale(0.98);
 }
+
+/* ==========================================================================
+   APPLE HIG RACE BRIEFING SHOWCASE MODAL (MACBOOK AIR 3-TAB WINDOW)
+   ========================================================================== */
+.race-drawer.showcase-mode {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  max-width: 1040px !important;
+  width: min(1040px, 95vw) !important;
+  max-height: 94vh !important;
+  overflow-y: auto !important;
+}
+
+.race-drawer.showcase-mode .race-drawer-content {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.apple-window-wrap {
+  background: radial-gradient(120% 120% at 50% 0%, rgba(64, 156, 255, 0.22) 0%, rgba(10, 16, 26, 0.95) 100%), #0A0D14;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 28px;
+  padding: 28px 28px 32px;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.9);
+  position: relative;
+  box-sizing: border-box;
+}
+
+.macos-window {
+  background: rgba(22, 25, 35, 0.94);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 20px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 590px;
+  box-sizing: border-box;
+}
+
+@media (max-height: 850px) {
+  .macos-window {
+    height: 540px;
+  }
+}
+
+@media (max-width: 768px) {
+  .macos-window {
+    height: auto;
+    min-height: 480px;
+  }
+  .apple-window-wrap {
+    padding: 16px 14px 20px;
+    border-radius: 20px;
+  }
+  .apple-showcase-nav {
+    gap: 16px !important;
+  }
+  .apple-showcase-tab {
+    font-size: 13px !important;
+  }
+}
+
+/* macOS Titlebar */
+.macos-titlebar {
+  height: 44px;
+  background: rgba(255, 255, 255, 0.035);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  flex-shrink: 0;
+}
+.macos-traffic-lights {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 70px;
+}
+.macos-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+  cursor: pointer;
+}
+.macos-dot.red { background: #FF5F56; border: 1px solid #E0443E; }
+.macos-dot.yellow { background: #FFBD2E; border: 1px solid #DEA123; }
+.macos-dot.green { background: #27C93F; border: 1px solid #1AAB29; }
+
+.macos-window-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: -0.2px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 8px;
+}
+.macos-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 70px;
+  justify-content: flex-end;
+}
+.macos-pill-action {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--apple-orange, #FF9F0A);
+  background: rgba(255, 159, 10, 0.15);
+  border: 1px solid rgba(255, 159, 10, 0.35);
+  border-radius: 999px;
+  padding: 3px 10px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+.macos-pill-action:hover {
+  background: var(--apple-orange, #FF9F0A);
+  color: #000;
+}
+
+/* Tab Views */
+.macos-tab-view {
+  display: none;
+  animation: macosViewIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 20px 24px;
+  height: calc(100% - 44px);
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+.macos-tab-view.active {
+  display: flex;
+  flex-direction: column;
+}
+@keyframes macosViewIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Tab 1: Map & Profile */
+.macos-tab-view.view-map.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+  padding: 16px 20px 18px;
+}
+.macos-tab-view.view-map .metrics-bar-5 {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  margin-bottom: 8px;
+  padding: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  flex-shrink: 0;
+}
+.macos-tab-view.view-map .metric-cell {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 4px 6px;
+  text-align: center;
+}
+.macos-tab-view.view-map .metric-num {
+  font-size: 24px;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+}
+.macos-tab-view.view-map .metric-sub {
+  font-size: 9px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.45);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 3px;
+}
+.macos-tab-view.view-map .map-frame {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  max-width: 100%;
+  flex: 1;
+  min-height: 0;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.macos-tab-view.view-map .map-img {
+  max-width: 100%;
+  max-height: 100%;
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  display: block;
+}
+.macos-tab-view.view-map .map-komoot-overlay {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(15, 17, 24, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #FFFFFF;
+  text-decoration: none;
+  z-index: 5;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  transition: all 0.15s ease;
+}
+.macos-tab-view.view-map .map-komoot-overlay:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Tab 2 & 3 styling */
+.macos-tab-view.view-roadbook.active,
+.macos-tab-view.view-gear.active {
+  justify-content: flex-start;
+}
+.macos-tab-view .timeline-marsch {
+  margin-bottom: 0;
+}
+.macos-tab-view .timeline-box-3col {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 14px 18px;
+}
+.macos-tab-view .setup-grid {
+  margin-bottom: 0;
+  gap: 14px;
+}
+.macos-tab-view .setup-card {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  padding: 20px 22px;
+}
+.macos-tab-view .setup-card .bullet-item {
+  font-size: 12px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Apple Showcase Navigation Underneath */
+.apple-showcase-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  margin-top: 24px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  flex-wrap: wrap;
+}
+.apple-showcase-tab {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 15px;
+  font-weight: 700;
+  padding: 8px 0;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.15s ease;
+  font-family: inherit;
+}
+.apple-showcase-tab:hover {
+  color: rgba(255, 255, 255, 0.85);
+}
+.apple-showcase-tab.active {
+  color: #FFFFFF;
+}
+.apple-showcase-tab.active::after {
+  content: "";
+  position: absolute;
+  bottom: -11px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #FFFFFF;
+}

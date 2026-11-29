@@ -16,8 +16,8 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="tokens.css?v=12.28">
-  <link rel="stylesheet" href="styles.css?v=12.28">
+  <link rel="stylesheet" href="tokens.css?v=12.29">
+  <link rel="stylesheet" href="styles.css?v=12.29">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -4326,7 +4326,7 @@
           title: 'WETTER-SETUP · ALPINER FRÜHSOMMER (CA. 18 °C TAL / 12 °C BERG)',
           bullets: [
             { label: 'Kleidung', text: 'Leichtes Singlet / Shirt, UV-Cap, ultraleichte Windweste im Rucksack für exponierte Bergabschnitte.' },
-            { label: 'Schuhwerk', text: 'Aggressives Trailprofil mit bissigem Nass-/Felsgrip für steile Waldböden und alpines Geröll.' }
+            { label: 'Peripherie', text: 'Trail-Cap / Stirnband gegen Sonneneinstrahlung und Schweiß in den Augen.' }
           ]
         },
         nutritionSetup: {
@@ -4382,7 +4382,7 @@
           title: 'WETTER-SETUP · HERBST IM SIEBENGEBIRGE (CA. 10 °C)',
           bullets: [
             { label: 'Kleidung', text: 'Langarm-Funktionsshirt oder Kurzarm + Armlinge, Windweste für exponierte Höhenzüge (Ölberg/Petersberg).' },
-            { label: 'Schuhwerk', text: 'Ausgeprägtes Stollenprofil für feuchte Basalt- und Schiefersteige sowie nasse Laub-Downhills.' }
+            { label: 'Peripherie', text: 'Dünne Handschuhe und Stirnband für die kühle Startphase und feuchte Waldschneisen.' }
           ]
         },
         nutritionSetup: {
@@ -4467,221 +4467,238 @@
       const b = raceBriefings[raceKey];
       if (!b) return;
 
-      document.getElementById('drawerTitle').innerText = b.title || '';
-      
+      const drawer = document.getElementById('raceDrawer');
       const subEl = document.getElementById('drawerSubtitle');
-      if (subEl) {
-        subEl.innerText = b.subtitle || '';
-        subEl.style.display = b.subtitle ? 'block' : 'none';
-      }
-
       const pillEl = document.getElementById('drawerTargetPill');
-      if (pillEl) {
-        pillEl.innerText = b.targetPill || '';
-        pillEl.style.display = b.targetPill ? 'inline-flex' : 'none';
-      }
-
       const orgLinkEl = document.getElementById('drawerOrganizerLink');
-      if (orgLinkEl) {
-        if (b.organizerUrl) {
-          orgLinkEl.href = b.organizerUrl;
-          orgLinkEl.innerText = b.organizerLabel || 'Offizielle Ausschreibung & Infos ↗';
-          orgLinkEl.style.display = 'inline-flex';
-        } else {
-          orgLinkEl.style.display = 'none';
-        }
-      }
-
       const routeLinkEl = document.getElementById('drawerRouteLink');
-      if (routeLinkEl) {
-        if (b.routeUrl) {
-          routeLinkEl.href = b.routeUrl;
-          routeLinkEl.innerText = b.routeLabel || 'Komoot Strecken-Route ↗';
-          routeLinkEl.style.display = 'inline-flex';
-        } else {
-          routeLinkEl.style.display = 'none';
-        }
-      }
+      const topBarEl = document.querySelector('.race-drawer-top-bar');
+      const metaEl = document.getElementById('drawerHeroMeta');
 
       let contentHtml = '';
-      const metaEl = document.getElementById('drawerHeroMeta');
-      if (metaEl) metaEl.style.display = b.useCockpit ? 'none' : 'flex';
 
       if (b.useCockpit) {
-        if (subEl) subEl.style.display = 'none';
-        if (pillEl) pillEl.style.display = 'none';
-        if (routeLinkEl) routeLinkEl.style.display = 'none';
-
-        let metricsHtml = '';
-        if (b.metrics) {
-          metricsHtml = `
-            <div class="metrics-bar-5">
-              ${b.metrics.map(m => `
-                <div class="metric-cell">
-                  <div class="metric-num">${m.val}</div>
-                  <div class="metric-sub">${m.lbl}</div>
-                </div>
-              `).join('')}
-            </div>
-          `;
-        }
-
-        let mapHtml = '';
-        if (b.mapImg) {
-          mapHtml = `
-            <div class="map-frame">
-              ${b.komootUrl ? `
-                <a href="${b.komootUrl}" target="_blank" rel="noopener noreferrer" class="map-komoot-overlay">
-                  ${b.routeLabel || 'Strecken-Route ↗'}
-                </a>
-              ` : ''}
-              <img src="${b.mapImg}" alt="${b.title} Streckenkarte" class="map-img">
-            </div>
-          `;
-        }
-
-        let roadbookHtml = '';
-        if (b.roadbook) {
-          roadbookHtml = `
-            <div class="section-label" style="font-size:10.5px; font-weight:900; letter-spacing:1.2px; text-transform:uppercase; color:rgba(255,255,255,0.5); margin:2px 0 8px;">
-              RACEPLAN · ROADBOOK
-            </div>
-            <div class="timeline-marsch">
-              ${b.roadbook.map(row => `
-                <div class="timeline-row">
-                  <div class="timeline-dot"></div>
-                  <div class="timeline-box-3col">
-                    <div class="t-km">${row.km}</div>
-                    <div class="t-tactic">${row.tactic}</div>
-                    <div class="t-vp" style="${row.isFinish ? 'color:#FFF;' : ''}">${row.vp}</div>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          `;
-        }
-
-        let setupHtml = '';
-        if (b.weatherSetup || b.nutritionSetup) {
-          setupHtml = `
-            <div class="setup-grid">
-              ${b.weatherSetup ? `
-                <div class="setup-card">
-                  <div class="setup-header">${b.weatherSetup.title}</div>
-                  <ul class="bullet-list">
-                    ${b.weatherSetup.bullets.map(it => `
-                      <li class="bullet-item">
-                        <span class="dot">•</span>
-                        <div><strong>${it.label}:</strong> ${it.text}</div>
-                      </li>
-                    `).join('')}
-                  </ul>
-                </div>
-              ` : ''}
-              ${b.nutritionSetup ? `
-                <div class="setup-card">
-                  <div class="setup-header">${b.nutritionSetup.title}</div>
-                  <ul class="bullet-list">
-                    ${b.nutritionSetup.bullets.map(it => `
-                      <li class="bullet-item">
-                        <span class="dot">•</span>
-                        <div><strong>${it.label}:</strong> ${it.text}</div>
-                      </li>
-                    `).join('')}
-                  </ul>
-                </div>
-              ` : ''}
-            </div>
-          `;
-        }
+        if (drawer) drawer.classList.add('showcase-mode');
+        if (topBarEl) topBarEl.style.display = 'none';
+        if (metaEl) metaEl.style.display = 'none';
 
         contentHtml = `
-          ${metricsHtml}
-          <div class="cockpit-body-grid">
-            <div class="cockpit-col-map">
-              ${mapHtml}
-              ${setupHtml}
+          <div class="apple-window-wrap">
+            <!-- Floating macOS Window -->
+            <div class="macos-window">
+              <!-- macOS Titlebar -->
+              <div class="macos-titlebar">
+                <div class="macos-traffic-lights">
+                  <span class="macos-dot red" onclick="closeRaceDrawer()" title="Schließen"></span>
+                  <span class="macos-dot yellow"></span>
+                  <span class="macos-dot green"></span>
+                </div>
+                <div class="macos-window-title">${b.title}</div>
+                <div class="macos-actions">
+                  ${b.organizerUrl ? `
+                    <a href="${b.organizerUrl}" target="_blank" rel="noopener noreferrer" class="macos-pill-action">
+                      ${b.organizerLabel || 'Ausschreibung ↗'}
+                    </a>
+                  ` : ''}
+                  <button class="race-drawer-close" onclick="closeRaceDrawer()" aria-label="Schließen" style="width:26px; height:26px; min-width:26px; min-height:26px; font-size:12px;">✕</button>
+                </div>
+              </div>
+
+              <!-- VIEW 1: MAP & PROFILE (Streckenverlauf & Höhenprofil) -->
+              <div class="macos-tab-view view-map active">
+                ${b.metrics ? `
+                  <div class="metrics-bar-5">
+                    ${b.metrics.map(m => `
+                      <div class="metric-cell">
+                        <div class="metric-num">${m.val}</div>
+                        <div class="metric-sub">${m.lbl}</div>
+                      </div>
+                    `).join('')}
+                  </div>
+                ` : ''}
+
+                ${b.mapImg ? `
+                  <div class="map-frame" style="margin-bottom:0;">
+                    ${(b.komootUrl || b.routeUrl) ? `
+                      <a href="${b.komootUrl || b.routeUrl}" target="_blank" rel="noopener noreferrer" class="map-komoot-overlay">
+                        ${b.routeLabel || 'Strecken-Route ↗'}
+                      </a>
+                    ` : ''}
+                    <img src="${b.mapImg}" alt="${b.title} Streckenkarte &amp; Höhenprofil" class="map-img">
+                  </div>
+                ` : ''}
+              </div>
+
+              <!-- VIEW 2: MARSCHTABELLE & TAKTIK -->
+              <div class="macos-tab-view view-roadbook">
+                <div class="section-label" style="margin-bottom:14px;">
+                  <span>RACEPLAN · ROADBOOK</span>
+                  <span class="section-badge">Timeline Roadbook</span>
+                </div>
+                ${b.roadbook ? `
+                  <div class="timeline-marsch" style="margin-bottom:0;">
+                    ${b.roadbook.map(row => `
+                      <div class="timeline-row">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-box-3col">
+                          <div class="t-km">${row.km}</div>
+                          <div class="t-tactic">${row.tactic}</div>
+                          <div class="t-vp" style="${row.isFinish ? 'color:#FFF;' : ''}">${row.vp}</div>
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+                ` : ''}
+              </div>
+
+              <!-- VIEW 3: AUSRÜSTUNG & GRAB & GO -->
+              <div class="macos-tab-view view-gear">
+                <div class="setup-grid" style="margin-bottom:0;">
+                  ${b.weatherSetup ? `
+                    <div class="setup-card">
+                      <div class="setup-header">${b.weatherSetup.title}</div>
+                      <ul class="bullet-list">
+                        ${b.weatherSetup.bullets.map(it => `
+                          <li class="bullet-item">
+                            <span class="dot">•</span>
+                            <div><strong>${it.label}:</strong> ${it.text}</div>
+                          </li>
+                        `).join('')}
+                      </ul>
+                    </div>
+                  ` : ''}
+                  ${b.nutritionSetup ? `
+                    <div class="setup-card">
+                      <div class="setup-header">${b.nutritionSetup.title}</div>
+                      <ul class="bullet-list">
+                        ${b.nutritionSetup.bullets.map(it => `
+                          <li class="bullet-item">
+                            <span class="dot">•</span>
+                            <div><strong>${it.label}:</strong> ${it.text}</div>
+                          </li>
+                        `).join('')}
+                      </ul>
+                    </div>
+                  ` : ''}
+                </div>
+              </div>
             </div>
-            <div class="cockpit-col-roadbook">
-              ${roadbookHtml}
+
+            <!-- Apple Showcase Segmented Navigation underneath -->
+            <div class="apple-showcase-nav">
+              <button class="apple-showcase-tab active" onclick="switchAppleTab(this, 'map')">1. Streckenverlauf &amp; Höhenprofil</button>
+              <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'roadbook')">2. Marschtabelle &amp; Taktik</button>
+              <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'gear')">3. Ausrüstung &amp; Grab &amp; Go</button>
             </div>
           </div>
         `;
-      } else if (b.sections) {
-        b.sections.forEach(sec => {
-          contentHtml += `<div class="race-section">`;
-          if (sec.title) {
+      } else {
+        if (drawer) drawer.classList.remove('showcase-mode');
+        if (topBarEl) topBarEl.style.display = 'flex';
+        if (metaEl) metaEl.style.display = 'flex';
+
+        document.getElementById('drawerTitle').innerText = b.title || '';
+        if (subEl) {
+          subEl.innerText = b.subtitle || '';
+          subEl.style.display = b.subtitle ? 'block' : 'none';
+        }
+        if (pillEl) {
+          pillEl.innerText = b.targetPill || '';
+          pillEl.style.display = b.targetPill ? 'inline-flex' : 'none';
+        }
+        if (orgLinkEl) {
+          if (b.organizerUrl) {
+            orgLinkEl.href = b.organizerUrl;
+            orgLinkEl.innerText = b.organizerLabel || 'Ausschreibung ↗';
+            orgLinkEl.style.display = 'inline-flex';
+          } else {
+            orgLinkEl.style.display = 'none';
+          }
+        }
+        if (routeLinkEl) {
+          if (b.routeUrl) {
+            routeLinkEl.href = b.routeUrl;
+            routeLinkEl.innerText = b.routeLabel || 'Komoot Strecken-Route ↗';
+            routeLinkEl.style.display = 'inline-flex';
+          } else {
+            routeLinkEl.style.display = 'none';
+          }
+        }
+
+        if (b.sections) {
+          b.sections.forEach(sec => {
+            contentHtml += `<div class="race-section">`;
             contentHtml += `<div class="race-section-title">${sec.title}</div>`;
-          }
 
-          if (sec.type === 'grid' && sec.items) {
-            contentHtml += `<div class="race-info-grid">`;
-            sec.items.forEach(it => {
-              contentHtml += `
-                <div class="race-info-item">
-                  <span class="race-info-label">${it.label}</span>
-                  <span class="race-info-val">${it.val}</span>
-                </div>
-              `;
-            });
-            contentHtml += `</div>`;
-          } else if (sec.type === 'logistics' && sec.items) {
-            contentHtml += `<div class="race-logistics-list">`;
-            sec.items.forEach(it => {
-              contentHtml += `
-                <div class="race-logistics-row">
-                  <span class="race-logistics-lbl">${it.label}</span>
-                  <span class="race-logistics-val">${it.val}</span>
-                </div>
-              `;
-            });
-            contentHtml += `</div>`;
-          } else if (sec.type === 'phases' && sec.items) {
-            contentHtml += `<div class="race-phases-list">`;
-            sec.items.forEach(p => {
-              contentHtml += `
-                <div class="race-phase-card">
-                  <div class="race-phase-top">
-                    <span class="race-phase-km">${p.km}</span>
-                    <span class="race-phase-hr">${p.hr}</span>
+            if (sec.type === 'grid' && sec.items) {
+              contentHtml += `<div class="race-info-grid">`;
+              sec.items.forEach(it => {
+                contentHtml += `
+                  <div class="race-info-item">
+                    <span class="race-info-label">${it.label}</span>
+                    <span class="race-info-val">${it.val}</span>
                   </div>
-                  <div class="race-phase-desc">${p.desc}</div>
-                </div>
-              `;
-            });
-            contentHtml += `</div>`;
-          } else if (sec.type === 'pacing' && sec.steps) {
-            contentHtml += `
-              <table class="pacing-table">
-                <thead>
-                  <tr>
-                    <th>${sec.columns ? sec.columns[0] : 'Abschnitt'}</th>
-                    <th>${sec.columns ? sec.columns[1] : 'Pace'}</th>
-                    <th>${sec.columns ? sec.columns[2] : 'Herzfrequenz'}</th>
-                  </tr>
-                </thead>
-                <tbody>
-            `;
-            sec.steps.forEach(st => {
+                `;
+              });
+              contentHtml += `</div>`;
+            } else if (sec.type === 'logistics' && sec.items) {
+              contentHtml += `<div class="race-logistics-list">`;
+              sec.items.forEach(it => {
+                contentHtml += `
+                  <div class="race-logistics-row">
+                    <span class="race-logistics-lbl">${it.label}</span>
+                    <span class="race-logistics-val">${it.val}</span>
+                  </div>
+                `;
+              });
+              contentHtml += `</div>`;
+            } else if (sec.type === 'phases' && sec.items) {
+              contentHtml += `<div class="race-phases-list">`;
+              sec.items.forEach(p => {
+                contentHtml += `
+                  <div class="race-phase-card">
+                    <div class="race-phase-top">
+                      <span class="race-phase-km">${p.km}</span>
+                      <span class="race-phase-hr">${p.hr}</span>
+                    </div>
+                    <div class="race-phase-desc">${p.desc}</div>
+                  </div>
+                `;
+              });
+              contentHtml += `</div>`;
+            } else if (sec.type === 'pacing' && sec.steps) {
               contentHtml += `
-                <tr>
-                  <td class="pacing-km">${st.km}</td>
-                  <td class="pacing-speed">${st.speed}</td>
-                  <td class="pacing-hr">${st.hr}</td>
-                </tr>
+                <table class="pacing-table">
+                  <thead>
+                    <tr>
+                      <th>${sec.columns ? sec.columns[0] : 'Abschnitt'}</th>
+                      <th>${sec.columns ? sec.columns[1] : 'Pace'}</th>
+                      <th>${sec.columns ? sec.columns[2] : 'Herzfrequenz'}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
               `;
-            });
-            contentHtml += `</tbody></table>`;
-            if (sec.strategy) {
-              const cleaned = sec.strategy.replace(/^(Rennstrategie|Strategie):\s*/i, '');
-              contentHtml += `<div class="pacing-note"><b>Strategie:</b> ${cleaned}</div>`;
+              sec.steps.forEach(st => {
+                contentHtml += `
+                  <tr>
+                    <td class="pacing-km">${st.km}</td>
+                    <td class="pacing-speed">${st.speed}</td>
+                    <td class="pacing-hr">${st.hr}</td>
+                  </tr>
+                `;
+              });
+              contentHtml += `</tbody></table>`;
+              if (sec.strategy) {
+                const cleaned = sec.strategy.replace(/^(Rennstrategie|Strategie):\s*/i, '');
+                contentHtml += `<div class="pacing-note"><b>Strategie:</b> ${cleaned}</div>`;
+              }
+            } else if (sec.type === 'text') {
+              contentHtml += `<div class="race-note-text">${sec.text}</div>`;
             }
-          } else if (sec.type === 'text') {
-            contentHtml += `<div class="race-note-text">${sec.text}</div>`;
-          }
 
-          contentHtml += `</div>`;
-        });
+            contentHtml += `</div>`;
+          });
+        }
       }
 
       document.getElementById('drawerContent').innerHTML = contentHtml;
@@ -4693,8 +4710,27 @@
     function closeRaceDrawer() {
       const drawer = document.getElementById('raceDrawer');
       const backdrop = document.getElementById('raceDrawerBackdrop');
-      if (drawer) drawer.classList.remove('open');
+      if (drawer) {
+        drawer.classList.remove('open');
+        drawer.classList.remove('showcase-mode');
+      }
       if (backdrop) backdrop.classList.remove('open');
+      const topBarEl = document.querySelector('.race-drawer-top-bar');
+      if (topBarEl) topBarEl.style.display = 'flex';
+      const metaEl = document.getElementById('drawerHeroMeta');
+      if (metaEl) metaEl.style.display = 'flex';
+    }
+
+    function switchAppleTab(btn, viewName) {
+      const parentWrap = btn.closest('.apple-window-wrap');
+      if (parentWrap) {
+        parentWrap.querySelectorAll('.apple-showcase-tab').forEach(el => el.classList.remove('active'));
+        btn.classList.add('active');
+
+        parentWrap.querySelectorAll('.macos-tab-view').forEach(v => v.classList.remove('active'));
+        const targetView = parentWrap.querySelector(`.view-${viewName}`);
+        if (targetView) targetView.classList.add('active');
+      }
     }
 
     document.addEventListener('keydown', (e) => {
