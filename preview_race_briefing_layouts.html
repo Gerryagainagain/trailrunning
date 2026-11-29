@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Race Briefing — Apple Minimal Desktop Cockpit</title>
+  <title>Marschtabelle / Roadbook Varianten — Apple Minimal</title>
   <link rel="stylesheet" href="tokens.css?v=12.21">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -11,7 +11,7 @@
       background: #07070B;
       color: #FFFFFF;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      padding: 24px 24px 90px;
+      padding: 24px 20px 90px;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -26,7 +26,7 @@
       z-index: 100;
       display: flex;
       gap: 6px;
-      background: rgba(18, 19, 26, 0.9);
+      background: rgba(18, 19, 26, 0.92);
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
       border: 1px solid rgba(255, 255, 255, 0.12);
@@ -41,7 +41,7 @@
       color: rgba(255, 255, 255, 0.55);
       font-size: 12px;
       font-weight: 700;
-      padding: 7px 16px;
+      padding: 8px 16px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.16s ease;
@@ -58,7 +58,7 @@
       box-shadow: 0 2px 10px rgba(255, 255, 255, 0.25);
     }
 
-    /* Variant Containers */
+    /* Container */
     .variant-pane {
       display: none;
       width: 100%;
@@ -73,7 +73,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Apple Minimal Cockpit Card */
     .cockpit-box {
       background: #111218;
       border: 1px solid rgba(255, 255, 255, 0.1);
@@ -83,12 +82,12 @@
       position: relative;
     }
 
-    /* Header: Minimal & Quiet */
+    /* Header */
     .cockpit-title-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
     .cockpit-title {
       font-size: 32px;
@@ -100,9 +99,9 @@
     .minimal-link {
       font-size: 12px;
       font-weight: 700;
-      color: rgba(255, 255, 255, 0.6);
+      color: rgba(255, 255, 255, 0.65);
       text-decoration: none;
-      padding: 7px 14px;
+      padding: 7px 15px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.12);
@@ -114,7 +113,7 @@
       border-color: rgba(255, 255, 255, 0.25);
     }
 
-    /* 5 Huge Key Metrics Bar — Apple Typography (Calm & High Contrast) */
+    /* 5 Huge Numbers */
     .metrics-bar-5 {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -123,7 +122,7 @@
       border: 1px solid rgba(255, 255, 255, 0.07);
       border-radius: 20px;
       padding: 24px 28px;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
     .metric-cell {
       text-align: left;
@@ -145,7 +144,7 @@
       margin-top: 8px;
     }
 
-    /* Key Visual Map Card — Pure & Uncluttered */
+    /* Map with Komoot Overlay Link */
     .map-frame {
       position: relative;
       background: #000000;
@@ -162,8 +161,39 @@
       object-position: center bottom;
       display: block;
     }
+    /* Komoot Overlay Pill (Apple Translucent Dark Glass) */
+    .map-komoot-overlay {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(10, 10, 14, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 7px 15px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #FFFFFF;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+      transition: all 0.15s ease;
+      z-index: 10;
+    }
+    .map-komoot-overlay:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.35);
+      transform: translateY(-1px);
+    }
+    .map-komoot-overlay .arrow {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 12px;
+    }
 
-    /* Section Headline: RACEPLAN */
+    /* Section Label */
     .section-label {
       font-size: 11.5px;
       font-weight: 900;
@@ -173,56 +203,68 @@
       margin-bottom: 14px;
     }
 
-    /* Raceplan 4-Card Grid — Clean Apple Cards */
-    .raceplan-cards {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-    .rp-card {
-      background: rgba(255, 255, 255, 0.03);
+    /* MARSCHTABELLE (TABLE MATRIX) */
+    .marsch-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: rgba(255, 255, 255, 0.025);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 18px;
-      padding: 20px 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 180px;
+      overflow: hidden;
+      margin-bottom: 24px;
     }
-    /* Die beiden Kern-Metriken im Raceplan — JETZT DEUTLICH GRÖSSER & FOKUSSIERT */
-    .rp-km {
-      font-size: 22px;
+    .marsch-table th {
+      background: rgba(255, 255, 255, 0.04);
+      padding: 13px 18px;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: rgba(255, 255, 255, 0.45);
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .marsch-table td {
+      padding: 16px 18px;
+      font-size: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      vertical-align: middle;
+    }
+    .marsch-table tr:last-child td {
+      border-bottom: none;
+    }
+    .marsch-table tr:hover td {
+      background: rgba(255, 255, 255, 0.015);
+    }
+    .marsch-km {
+      font-size: 16px;
       font-weight: 900;
       color: #FFFFFF;
-      letter-spacing: -0.6px;
-      line-height: 1.1;
+      letter-spacing: -0.4px;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
-    .rp-pace {
-      font-size: 16px;
+    .marsch-pace {
+      font-size: 14px;
       font-weight: 800;
       color: rgba(255, 255, 255, 0.95);
-      margin-top: 4px;
-      margin-bottom: 12px;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
-    .rp-tactic {
-      font-size: 11.5px;
-      color: rgba(255, 255, 255, 0.65);
+    .marsch-tactic {
+      font-size: 12px;
       line-height: 1.45;
-      margin-bottom: 12px;
+      color: rgba(255, 255, 255, 0.7);
     }
-    .rp-vp {
-      margin-top: auto;
-      padding-top: 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      font-size: 11px;
+    .marsch-vp {
+      font-size: 11.5px;
       font-weight: 700;
-      color: rgba(255, 255, 255, 0.45);
+      color: rgba(255, 255, 255, 0.55);
+      white-space: nowrap;
     }
 
-    /* Structured Bullets: Wetter & Verpflegung */
+    /* Setup Cards (Wetter & Verpflegung) */
     .setup-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -268,20 +310,68 @@
     }
 
     /* ========================================================
-       VARIANT 2: SPLIT COCKPIT (50/50 APPLE MINIMAL)
+       VARIANTE 3: SEGMENT ROW CARDS (APPLE FITNESS STACK)
        ======================================================== */
-    .split-layout {
+    .segment-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .segment-row-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: grid;
+      grid-template-columns: 140px 120px 1fr 180px;
+      align-items: center;
+      gap: 16px;
+      transition: background 0.15s;
+    }
+    .segment-row-card:hover {
+      background: rgba(255, 255, 255, 0.045);
+    }
+    .src-km {
+      font-size: 18px;
+      font-weight: 900;
+      color: #FFFFFF;
+      letter-spacing: -0.5px;
+    }
+    .src-pace {
+      font-size: 15px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.95);
+    }
+    .src-tactic {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.4;
+    }
+    .src-vp {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.5);
+      text-align: right;
+    }
+
+    /* ========================================================
+       VARIANTE 4: SPLIT ROADBOOK (50/50 MIT SCROLL-MATRIX)
+       ======================================================== */
+    .split-roadbook {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 24px;
-      align-items: stretch;
+      align-items: start;
     }
-    .split-left {
+    .split-col-left {
+      position: sticky;
+      top: 90px;
       display: flex;
       flex-direction: column;
       gap: 16px;
     }
-    .split-right {
+    .split-col-right {
       display: flex;
       flex-direction: column;
       gap: 16px;
@@ -295,14 +385,14 @@
       border-radius: 18px;
       padding: 16px 18px;
     }
-    .compact-metric-stat .compact-num {
+    .compact-num {
       font-size: 30px;
       font-weight: 900;
       line-height: 1;
       letter-spacing: -1.2px;
       color: #FFFFFF;
     }
-    .compact-metric-stat .compact-lbl {
+    .compact-lbl {
       font-size: 9.5px;
       font-weight: 800;
       text-transform: uppercase;
@@ -310,174 +400,31 @@
       color: rgba(255, 255, 255, 0.45);
       margin-top: 5px;
     }
-    .vertical-timeline {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .vt-item {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
-      padding: 14px 16px;
-      display: flex;
-      align-items: flex-start;
-      gap: 16px;
-    }
-    .vt-left {
-      width: 100px;
-      flex-shrink: 0;
-    }
-    .vt-km {
-      font-size: 16px;
-      font-weight: 900;
-      color: #FFFFFF;
-      letter-spacing: -0.4px;
-    }
-    .vt-pace {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: rgba(255, 255, 255, 0.85);
-      margin-top: 2px;
-    }
-    .vt-content {
-      font-size: 11.5px;
-      color: rgba(255, 255, 255, 0.7);
-      line-height: 1.4;
-    }
-    .vt-vp-tag {
-      display: inline-block;
-      margin-top: 4px;
-      font-size: 11px;
-      font-weight: 700;
-      color: rgba(255, 255, 255, 0.45);
-    }
-
-    /* ========================================================
-       VARIANT 3: BENTO GRID (APPLE MINIMAL)
-       ======================================================== */
-    .bento-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 18px;
-      margin-bottom: 24px;
-    }
-    .bento-metrics-col {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .bento-hero-tile {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 18px;
-      padding: 18px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .bento-hero-num {
-      font-size: 42px;
-      font-weight: 900;
-      line-height: 1;
-      letter-spacing: -1.5px;
-      color: #FFFFFF;
-    }
-
-    /* ========================================================
-       VARIANT 4: MARSCHTABELLE (DATA MATRIX)
-       ======================================================== */
-    .marsch-table {
-      width: 100%;
-      border-collapse: separate;
-      border-spacing: 0;
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 18px;
-      overflow: hidden;
-      margin-bottom: 24px;
-    }
-    .marsch-table th {
-      background: rgba(255, 255, 255, 0.04);
-      padding: 13px 16px;
-      font-size: 10.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.9px;
-      color: rgba(255, 255, 255, 0.45);
-      text-align: left;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-    }
-    .marsch-table td {
-      padding: 16px 16px;
-      font-size: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      vertical-align: middle;
-    }
-    .marsch-table tr:last-child td {
-      border-bottom: none;
-    }
-    .marsch-km {
-      font-size: 15px;
-      font-weight: 900;
-      color: #FFFFFF;
-      white-space: nowrap;
-    }
-    .marsch-pace {
-      font-size: 13px;
-      font-weight: 800;
-      color: rgba(255, 255, 255, 0.9);
-      white-space: nowrap;
-    }
-
-    /* ========================================================
-       VARIANT 5: COMMAND STAGE
-       ======================================================== */
-    .stage-hero {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 22px;
-      padding: 24px 28px;
-      margin-bottom: 24px;
-    }
-    .stage-hero-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
-    }
-    .stage-hero-metrics {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-    }
   </style>
 </head>
 <body>
 
   <!-- Top Interactive Switcher -->
   <nav class="variant-nav">
-    <button class="variant-btn active" onclick="switchVariant('v1')">1. Master HUD (Apple Minimal)</button>
-    <button class="variant-btn" onclick="switchVariant('v2')">2. Split Cockpit (50/50)</button>
-    <button class="variant-btn" onclick="switchVariant('v3')">3. Bento Modular Grid</button>
-    <button class="variant-btn" onclick="switchVariant('v4')">4. Marschtabelle Matrix</button>
-    <button class="variant-btn" onclick="switchVariant('v5')">5. Command Stage (Hero)</button>
+    <button class="variant-btn active" onclick="switchVariant('v1')">1. Marschtabelle (4 Abschnitte)</button>
+    <button class="variant-btn" onclick="switchVariant('v2')">2. Multi-Stage (6 Abschnitte Trail)</button>
+    <button class="variant-btn" onclick="switchVariant('v3')">3. Segment-Row Cards (Apple Stack)</button>
+    <button class="variant-btn" onclick="switchVariant('v4')">4. Split Roadbook (50/50)</button>
+    <button class="variant-btn" onclick="switchVariant('v5')">5. Höhenprofil-Matrix (+/- Hm)</button>
   </nav>
 
   <!-- ========================================================
-       VARIANTE 1: MASTER HUD (APPLE DESIGN MINIMALISM)
+       VARIANTE 1: MARSCHTABELLE MATRIX (4 ABSCHNITTE)
        ======================================================== -->
   <div id="v1" class="variant-pane active">
     <div class="cockpit-box">
 
-      <!-- Header: Minimal & Ruhig (Kein Datum oben, keine überflüssigen Buttons) -->
       <div class="cockpit-title-row">
         <h1 class="cockpit-title">Siebengebirgs-Halbmarathon</h1>
         <a href="https://siebengebirgsmarathon.net/" target="_blank" class="minimal-link">Ausschreibung ↗</a>
       </div>
 
-      <!-- 5 Gigantische Key Metrics — Monochrome Apple Typo (Weiß auf Dunkel) -->
+      <!-- 5 Big Numbers -->
       <div class="metrics-bar-5">
         <div class="metric-cell">
           <div class="metric-num">21.4</div>
@@ -501,52 +448,54 @@
         </div>
       </div>
 
-      <!-- Key Visual Karte — Völlig frei von überflüssigen Overlay-Pills -->
+      <!-- Map with Komoot Overlay Link -->
       <div class="map-frame">
-        <img src="assets/7ghm_route_map.jpg" alt="7G-HM Streckenkarte &amp; Höhenprofil" class="map-img">
+        <a href="https://www.komoot.com/de-de/tour/3389646526" target="_blank" class="map-komoot-overlay">
+          Komoot Tour <span class="arrow">↗</span>
+        </a>
+        <img src="assets/7ghm_route_map.jpg" alt="Karte" class="map-img">
       </div>
 
-      <!-- RACEPLAN (Große Metriken: KM & Pace als Held) -->
-      <div class="section-label">RACEPLAN</div>
-      <div class="raceplan-cards">
-        <div class="rp-card">
-          <div>
-            <div class="rp-km">KM 0 – 4,5</div>
-            <div class="rp-pace">6:55 – 7:05 /km</div>
-            <div class="rp-tactic">Rhythmus finden. Kältephase mit Handschuhen und Buff. Puls diszipliniert unter 122 bpm halten.</div>
-          </div>
-          <div class="rp-vp">KM 4,5: Tee im Gehen</div>
-        </div>
+      <!-- Raceplan als saubere Marschtabelle (4 Abschnitte) -->
+      <div class="section-label">RACEPLAN · MARSCHTABELLE (4 ABSCHNITTE)</div>
+      <table class="marsch-table">
+        <thead>
+          <tr>
+            <th>Abschnitt</th>
+            <th>Soll-Pace</th>
+            <th>Taktik &amp; HF-Deckel</th>
+            <th>Verpflegung (Grab &amp; Go)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="marsch-km">KM 0 – 4,5</td>
+            <td class="marsch-pace">6:55 – 7:05 /km</td>
+            <td class="marsch-tactic">Rhythmus finden. Kältephase mit Handschuhen/Buff. Diszipliniert unter 122 bpm bleiben.</td>
+            <td class="marsch-vp">KM 4,5: Tee im Gehen</td>
+          </tr>
+          <tr>
+            <td class="marsch-km">KM 4,5 – 12,0</td>
+            <td class="marsch-pace">Power-Hiking</td>
+            <td class="marsch-tactic">Broderkonsberg &amp; Asberg. Steile Rampen zügig gehen (Azidose vermeiden!). Eigene Malto-Flask.</td>
+            <td class="marsch-vp">KM 9 &amp; 12: Cola &amp; Banane</td>
+          </tr>
+          <tr>
+            <td class="marsch-km">KM 12,0 – 16,0</td>
+            <td class="marsch-pace">6:45 – 6:55 /km</td>
+            <td class="marsch-tactic">Breite Waldautobahnen. Rhythmisches Rollenlassen bei Ø 126–130 bpm. Kompakter Schritt.</td>
+            <td class="marsch-vp">KM 16,0: Letzter Tee</td>
+          </tr>
+          <tr>
+            <td class="marsch-km">KM 16,0 – 21,4</td>
+            <td class="marsch-pace">6:35 – 6:45 /km</td>
+            <td class="marsch-tactic">Rollender Auslauf nach Aegidienberg. Alle Reserven mobilisieren. Ziel 2:28 h finishen.</td>
+            <td class="marsch-vp" style="color:#FFF;">Ziel Bürgerhaus</td>
+          </tr>
+        </tbody>
+      </table>
 
-        <div class="rp-card">
-          <div>
-            <div class="rp-km">KM 4,5 – 12,0</div>
-            <div class="rp-pace">Power-Hiking</div>
-            <div class="rp-tactic">Broderkonsberg &amp; Asberg. Steile Rampen zügig gehen (keine Azidose!). Eigene Malto-Flask trinken.</div>
-          </div>
-          <div class="rp-vp">KM 9 &amp; 12: Cola / Banane</div>
-        </div>
-
-        <div class="rp-card">
-          <div>
-            <div class="rp-km">KM 12,0 – 16,0</div>
-            <div class="rp-pace">6:45 – 6:55 /km</div>
-            <div class="rp-tactic">Breite Waldautobahnen. Rhythmisches Rollenlassen bei Ø 126–130 bpm. Schritte kompakt halten.</div>
-          </div>
-          <div class="rp-vp">KM 16: Letzter Tee</div>
-        </div>
-
-        <div class="rp-card">
-          <div>
-            <div class="rp-km">KM 16,0 – 21,4</div>
-            <div class="rp-pace">6:35 – 6:45 /km</div>
-            <div class="rp-tactic">Rollender Auslauf nach Aegidienberg. Alle Reserven mobilisieren. Zielkorridor 2:28 – 2:33 h finishen.</div>
-          </div>
-          <div class="rp-vp" style="color:#FFFFFF;">Ziel: Bürgerhaus</div>
-        </div>
-      </div>
-
-      <!-- Wetter-Setup & Verpflegung als saubere Bullets (Kein Fließtext, kein Farb-Zirkus) -->
+      <!-- Setup Bullets -->
       <div class="setup-grid">
         <div class="setup-card">
           <div class="setup-header">WETTER-SETUP · 3 °C &amp; SONNE</div>
@@ -582,259 +531,17 @@
 
 
   <!-- ========================================================
-       VARIANTE 2: SPLIT COCKPIT (50/50 APPLE MINIMAL)
+       VARIANTE 2: MULTI-STAGE ULTRA TRAIL (6 ABSCHNITTE / VPS)
+       Demonstriert die perfekte Skalierung bei mehr Abschnitten
        ======================================================== -->
   <div id="v2" class="variant-pane">
     <div class="cockpit-box">
 
       <div class="cockpit-title-row">
-        <h1 class="cockpit-title">Siebengebirgs-Halbmarathon</h1>
-        <a href="https://siebengebirgsmarathon.net/" target="_blank" class="minimal-link">Ausschreibung ↗</a>
-      </div>
-
-      <div class="split-layout">
-        <!-- Spalte Links: Karte & Setup -->
-        <div class="split-left">
-          <div class="map-frame" style="margin-bottom:0;">
-            <img src="assets/7ghm_route_map.jpg" alt="Karte" class="map-img">
-          </div>
-
-          <div class="setup-card">
-            <div class="setup-header">WETTER-SETUP · 3 °C &amp; SONNE</div>
-            <ul class="bullet-list">
-              <li class="bullet-item">
-                <span class="dot">•</span>
-                <div><strong>Kleidung:</strong> Dünnes Longsleeve + Windweste (keine dicke Winterjacke, Hitzestau vermeiden).</div>
-              </li>
-              <li class="bullet-item">
-                <span class="dot">•</span>
-                <div><strong>Peripherie:</strong> Dünnhandschuhe und Buff für die ersten 20 min, danach in die Weste.</div>
-              </li>
-            </ul>
-          </div>
-
-          <div class="setup-card">
-            <div class="setup-header">VERPFLEGUNG · GRAB &amp; GO</div>
-            <ul class="bullet-list">
-              <li class="bullet-item">
-                <span class="dot">•</span>
-                <div><strong>Treibstoff:</strong> Genau 1× 500 ml Softflask Malto körpernah in der Weste.</div>
-              </li>
-              <li class="bullet-item">
-                <span class="dot">•</span>
-                <div><strong>Stationen:</strong> An allen 4 Ladestationen nur im Gehen warmen Tee/Cola greifen. Keine Stehpausen.</div>
-              </li>
-            </ul>
-          </div>
+        <div>
+          <h1 class="cockpit-title">Siebengebirgs-Halbmarathon</h1>
+          <div style="font-size:12px; color:rgba(255,255,255,0.45); margin-top:4px;">Multi-Stage Demonstration (6 VP-Sektoren)</div>
         </div>
-
-        <!-- Spalte Rechts: Key Metrics & Vertikaler Raceplan -->
-        <div class="split-right">
-          <div class="compact-metrics-grid">
-            <div class="compact-metric-stat">
-              <div class="compact-num">21.4</div>
-              <div class="compact-lbl">KM</div>
-            </div>
-            <div class="compact-metric-stat">
-              <div class="compact-num">+360</div>
-              <div class="compact-lbl">Hm</div>
-            </div>
-            <div class="compact-metric-stat">
-              <div class="compact-num">09:50</div>
-              <div class="compact-lbl">Start Gr. 2</div>
-            </div>
-            <div class="compact-metric-stat">
-              <div class="compact-num">2:28</div>
-              <div class="compact-lbl">Zielzeit</div>
-            </div>
-            <div class="compact-metric-stat">
-              <div class="compact-num">3°C</div>
-              <div class="compact-lbl">Sonne</div>
-            </div>
-          </div>
-
-          <div class="section-label">RACEPLAN</div>
-          <div class="vertical-timeline">
-            <div class="vt-item">
-              <div class="vt-left">
-                <div class="vt-km">KM 0 – 4,5</div>
-                <div class="vt-pace">6:55 – 7:05</div>
-              </div>
-              <div class="vt-content">
-                Rhythmus finden. Kältephase mit Handschuhen/Buff. Puls diszipliniert &lt; 122 bpm.<br>
-                <span class="vt-vp-tag">KM 4,5: Tee im Gehen</span>
-              </div>
-            </div>
-
-            <div class="vt-item">
-              <div class="vt-left">
-                <div class="vt-km">KM 4,5 – 12</div>
-                <div class="vt-pace">Power-Hike</div>
-              </div>
-              <div class="vt-content">
-                Broderkonsberg &amp; Asberg. Steile Rampen zügig gehen. Eigene Malto-Flask trinken.<br>
-                <span class="vt-vp-tag">KM 9 &amp; 12: Cola &amp; Banane</span>
-              </div>
-            </div>
-
-            <div class="vt-item">
-              <div class="vt-left">
-                <div class="vt-km">KM 12 – 16</div>
-                <div class="vt-pace">6:45 – 6:55</div>
-              </div>
-              <div class="vt-content">
-                Breite Waldautobahnen. Rhythmisches Rollenlassen bei Ø 126–130 bpm.<br>
-                <span class="vt-vp-tag">KM 16: Letzter Tee</span>
-              </div>
-            </div>
-
-            <div class="vt-item">
-              <div class="vt-left">
-                <div class="vt-km">KM 16 – 21,4</div>
-                <div class="vt-pace">6:35 – 6:45</div>
-              </div>
-              <div class="vt-content">
-                Rollender Auslauf nach Aegidienberg. Alle Reserven mobilisieren. 2:28 h finishen.<br>
-                <span class="vt-vp-tag" style="color:#FFF;">Ziel Bürgerhaus</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-
-  <!-- ========================================================
-       VARIANTE 3: BENTO MODULAR GRID (APPLE MINIMAL)
-       ======================================================== -->
-  <div id="v3" class="variant-pane">
-    <div class="cockpit-box">
-
-      <div class="cockpit-title-row">
-        <h1 class="cockpit-title">Siebengebirgs-Halbmarathon</h1>
-        <a href="https://siebengebirgsmarathon.net/" target="_blank" class="minimal-link">Ausschreibung ↗</a>
-      </div>
-
-      <div class="bento-grid">
-        <div class="map-frame" style="margin-bottom:0; height:100%;">
-          <img src="assets/7ghm_route_map.jpg" alt="Karte" class="map-img" style="height:100%;">
-        </div>
-
-        <div class="bento-metrics-col">
-          <div class="bento-hero-tile">
-            <div>
-              <div class="metric-sub">Distanz &amp; Klettern</div>
-              <div style="display:flex; gap:18px; align-items:baseline; margin-top:4px;">
-                <span class="bento-hero-num">21.4</span><span style="font-size:13px; color:rgba(255,255,255,0.45);">KM</span>
-                <span class="bento-hero-num">+360</span><span style="font-size:13px; color:rgba(255,255,255,0.45);">HM</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="bento-hero-tile">
-            <div>
-              <div class="metric-sub">Startzeit (Welle 2)</div>
-              <div class="bento-hero-num" style="margin-top:4px;">09:50</div>
-            </div>
-            <div style="text-align:right;">
-              <div class="metric-sub">Wetter</div>
-              <div class="bento-hero-num" style="margin-top:4px;">3°C</div>
-            </div>
-          </div>
-
-          <div class="bento-hero-tile">
-            <div>
-              <div class="metric-sub">Zielzeit Korridor</div>
-              <div class="bento-hero-num" style="margin-top:4px;">2:28 h</div>
-            </div>
-            <div style="font-size:11px; font-weight:800; color:rgba(255,255,255,0.45); text-align:right;">
-              Schnitt ~6:55/km
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="section-label">RACEPLAN</div>
-      <div class="raceplan-cards">
-        <div class="rp-card">
-          <div>
-            <div class="rp-km">KM 0 – 4,5</div>
-            <div class="rp-pace">6:55 – 7:05 /km</div>
-            <div class="rp-tactic">Rhythmus finden. Kältephase (Handschuhe/Buff). Puls &lt; 122 bpm.</div>
-          </div>
-          <div class="rp-vp">KM 4,5: Tee im Gehen</div>
-        </div>
-
-        <div class="rp-card">
-          <div>
-            <div class="rp-km">KM 4,5 – 12,0</div>
-            <div class="rp-pace">Power-Hiking</div>
-            <div class="rp-tactic">Broderkonsberg &amp; Asberg. Steile Rampen gehen. Malto-Flask.</div>
-          </div>
-          <div class="rp-vp">KM 9 &amp; 12: Cola / Banane</div>
-        </div>
-
-        <div class="rp-card">
-          <div>
-            <div class="rp-km">KM 12,0 – 16,0</div>
-            <div class="rp-pace">6:45 – 6:55 /km</div>
-            <div class="rp-tactic">Waldautobahnen. Rollenlassen bei Ø 126–130 bpm.</div>
-          </div>
-          <div class="rp-vp">KM 16: Letzter Tee</div>
-        </div>
-
-        <div class="rp-card">
-          <div>
-            <div class="rp-km">KM 16,0 – 21,4</div>
-            <div class="rp-pace">6:35 – 6:45 /km</div>
-            <div class="rp-tactic">Rollender Auslauf. Alle Reserven mobilisieren. 2:28 h finishen.</div>
-          </div>
-          <div class="rp-vp" style="color:#FFF;">Ziel: Bürgerhaus</div>
-        </div>
-      </div>
-
-      <div class="setup-grid">
-        <div class="setup-card">
-          <div class="setup-header">WETTER-SETUP · 3 °C &amp; SONNE</div>
-          <ul class="bullet-list">
-            <li class="bullet-item">
-              <span class="dot">•</span>
-              <div><strong>Kleidung:</strong> Dünnes Longsleeve + Windweste (keine dicke Winterjacke, Hitzestau vermeiden).</div>
-            </li>
-            <li class="bullet-item">
-              <span class="dot">•</span>
-              <div><strong>Peripherie:</strong> Dünnhandschuhe und Buff für die ersten 20 min, danach in die Weste.</div>
-            </li>
-          </ul>
-        </div>
-
-        <div class="setup-card">
-          <div class="setup-header">VERPFLEGUNG · GRAB &amp; GO</div>
-          <ul class="bullet-list">
-            <li class="bullet-item">
-              <span class="dot">•</span>
-              <div><strong>Treibstoff:</strong> Genau 1× 500 ml Softflask Malto körpernah in der Weste.</div>
-            </li>
-            <li class="bullet-item">
-              <span class="dot">•</span>
-              <div><strong>Stationen:</strong> An allen 4 Ladestationen nur im Gehen warmen Tee/Cola greifen. Keine Stehpausen.</div>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-
-
-  <!-- ========================================================
-       VARIANTE 4: MARSCHTABELLE (DATA MATRIX)
-       ======================================================== -->
-  <div id="v4" class="variant-pane">
-    <div class="cockpit-box">
-
-      <div class="cockpit-title-row">
-        <h1 class="cockpit-title">Siebengebirgs-Halbmarathon</h1>
         <a href="https://siebengebirgsmarathon.net/" target="_blank" class="minimal-link">Ausschreibung ↗</a>
       </div>
 
@@ -862,43 +569,65 @@
       </div>
 
       <div class="map-frame">
+        <a href="https://www.komoot.com/de-de/tour/3389646526" target="_blank" class="map-komoot-overlay">
+          Komoot Tour <span class="arrow">↗</span>
+        </a>
         <img src="assets/7ghm_route_map.jpg" alt="Karte" class="map-img">
       </div>
 
-      <div class="section-label">RACEPLAN · MARSCHTABELLE</div>
+      <div class="section-label">RACEPLAN · MULTI-STAGE ROADBOOK (6 ABSCHNITTE SKALIERBAR)</div>
       <table class="marsch-table">
         <thead>
           <tr>
-            <th>Abschnitt</th>
+            <th>Sektor / VP</th>
+            <th>Distanz</th>
             <th>Soll-Pace</th>
-            <th>Taktik &amp; HF-Deckel</th>
-            <th>Verpflegung (Grab &amp; Go)</th>
+            <th>Taktik &amp; Gelände</th>
+            <th>Verpflegungs-Aktion</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td class="marsch-km">KM 0 – 4,5</td>
-            <td class="marsch-pace">6:55 – 7:05 /km</td>
-            <td>Rhythmus finden. Kältephase (Handschuhe/Buff). Diszipliniert unter 122 bpm bleiben.</td>
-            <td style="color:rgba(255,255,255,0.7);">KM 4,5: Tee im Gehen</td>
+            <td class="marsch-km">Sektor 1</td>
+            <td style="color:#FFF; font-weight:800;">KM 0 – 4,5</td>
+            <td class="marsch-pace">6:55 – 7:05</td>
+            <td class="marsch-tactic">Start Bürgerhaus, sanftes Einrollen. Kältephase, Puls diszipliniert &lt; 122 bpm.</td>
+            <td class="marsch-vp">VP 1 (KM 4,5): Warmer Tee</td>
           </tr>
           <tr>
-            <td class="marsch-km">KM 4,5 – 12,0</td>
-            <td class="marsch-pace">Power-Hiking</td>
-            <td>Broderkonsberg &amp; Asberg. Steile Rampen zügig gehen (Azidose vermeiden!).</td>
-            <td style="color:rgba(255,255,255,0.7);">KM 9 &amp; 12: Cola &amp; Banane + Malto</td>
+            <td class="marsch-km">Sektor 2</td>
+            <td style="color:#FFF; font-weight:800;">KM 4,5 – 9,0</td>
+            <td class="marsch-pace">Power-Hike</td>
+            <td class="marsch-tactic">Anstieg Broderkonsberg (+120 Hm). Frühes Gehen, ZNS &amp; Beine schonen.</td>
+            <td class="marsch-vp">VP 2 (KM 9,0): Banane + Malto</td>
           </tr>
           <tr>
-            <td class="marsch-km">KM 12,0 – 16,0</td>
-            <td class="marsch-pace">6:45 – 6:55 /km</td>
-            <td>Breite Waldautobahnen. Rhythmisches Rollenlassen bei Ø 126–130 bpm.</td>
-            <td style="color:rgba(255,255,255,0.7);">KM 16,0: Letzter Tee</td>
+            <td class="marsch-km">Sektor 3</td>
+            <td style="color:#FFF; font-weight:800;">KM 9,0 – 12,0</td>
+            <td class="marsch-pace">7:10 – 7:25</td>
+            <td class="marsch-tactic">Kuppenpassage Asberg. Wechsel aus leichtem Trab und Hiking.</td>
+            <td class="marsch-vp">VP 3 (KM 12,0): Cola &amp; Wasser</td>
           </tr>
           <tr>
-            <td class="marsch-km">KM 16,0 – 21,4</td>
-            <td class="marsch-pace">6:35 – 6:45 /km</td>
-            <td>Rollender Auslauf nach Aegidienberg. Alle Reserven mobilisieren. Ziel 2:28 h finishen.</td>
-            <td style="color:#FFFFFF; font-weight:700;">Ziel Bürgerhaus</td>
+            <td class="marsch-km">Sektor 4</td>
+            <td style="color:#FFF; font-weight:800;">KM 12,0 – 16,0</td>
+            <td class="marsch-pace">6:45 – 6:55</td>
+            <td class="marsch-tactic">Breite Waldautobahnen leicht fallend. Tempogewinn ohne Überzocken.</td>
+            <td class="marsch-vp">VP 4 (KM 16,0): Letzter Tee</td>
+          </tr>
+          <tr>
+            <td class="marsch-km">Sektor 5</td>
+            <td style="color:#FFF; font-weight:800;">KM 16,0 – 19,5</td>
+            <td class="marsch-pace">6:40 – 6:50</td>
+            <td class="marsch-tactic">Letzte Gegenwellen vor Aegidienberg. Frequenz halten, Fokus nach vorn.</td>
+            <td class="marsch-vp">Eigene Malto-Flask leeren</td>
+          </tr>
+          <tr>
+            <td class="marsch-km">Sektor 6 (Finish)</td>
+            <td style="color:#FFF; font-weight:800;">KM 19,5 – 21,4</td>
+            <td class="marsch-pace">6:30 – 6:40</td>
+            <td class="marsch-tactic">Finaler Zielsprint zum Bürgerhaus. Voller Durchzug bis zur Ziellinie.</td>
+            <td class="marsch-vp" style="color:#FFF;">Ziel-Buffet / Recovery</td>
           </tr>
         </tbody>
       </table>
@@ -932,86 +661,81 @@
           </ul>
         </div>
       </div>
+
     </div>
   </div>
 
 
   <!-- ========================================================
-       VARIANTE 5: COMMAND STAGE (APPLE MINIMAL)
+       VARIANTE 3: SEGMENT-ROW CARDS (APPLE FITNESS STACK)
+       Breite Zeilen-Karten statt klassischer Table-Borders
        ======================================================== -->
-  <div id="v5" class="variant-pane">
+  <div id="v3" class="variant-pane">
     <div class="cockpit-box">
 
-      <div class="stage-hero">
-        <div class="stage-hero-head">
-          <h1 class="cockpit-title" style="font-size:28px;">Siebengebirgs-Halbmarathon</h1>
-          <a href="https://siebengebirgsmarathon.net/" target="_blank" class="minimal-link">Ausschreibung ↗</a>
-        </div>
+      <div class="cockpit-title-row">
+        <h1 class="cockpit-title">Siebengebirgs-Halbmarathon</h1>
+        <a href="https://siebengebirgsmarathon.net/" target="_blank" class="minimal-link">Ausschreibung ↗</a>
+      </div>
 
-        <div class="stage-hero-metrics">
-          <div class="metric-cell">
-            <div class="metric-num">21.4</div>
-            <div class="metric-sub">Kilometer</div>
-          </div>
-          <div class="metric-cell">
-            <div class="metric-num">+360</div>
-            <div class="metric-sub">Höhenmeter</div>
-          </div>
-          <div class="metric-cell">
-            <div class="metric-num">09:50</div>
-            <div class="metric-sub">Start Gruppe 2</div>
-          </div>
-          <div class="metric-cell">
-            <div class="metric-num">2:28</div>
-            <div class="metric-sub">Zielzeit (h)</div>
-          </div>
-          <div class="metric-cell">
-            <div class="metric-num">3°C</div>
-            <div class="metric-sub">Sonne</div>
-          </div>
+      <div class="metrics-bar-5">
+        <div class="metric-cell">
+          <div class="metric-num">21.4</div>
+          <div class="metric-sub">Kilometer</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num">+360</div>
+          <div class="metric-sub">Höhenmeter</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num">09:50</div>
+          <div class="metric-sub">Start Gruppe 2</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num">2:28</div>
+          <div class="metric-sub">Zielzeit (h)</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num">3°C</div>
+          <div class="metric-sub">Sonne</div>
         </div>
       </div>
 
       <div class="map-frame">
+        <a href="https://www.komoot.com/de-de/tour/3389646526" target="_blank" class="map-komoot-overlay">
+          Komoot Tour <span class="arrow">↗</span>
+        </a>
         <img src="assets/7ghm_route_map.jpg" alt="Karte" class="map-img">
       </div>
 
-      <div class="section-label">RACEPLAN</div>
-      <div class="raceplan-cards">
-        <div class="rp-card">
-          <div>
-            <div class="rp-km">KM 0 – 4,5</div>
-            <div class="rp-pace">6:55 – 7:05 /km</div>
-            <div class="rp-tactic">Rhythmus finden. Kältephase mit Handschuhen/Buff. Puls strikt &lt; 122 bpm.</div>
-          </div>
-          <div class="rp-vp">KM 4,5: Tee im Gehen</div>
+      <div class="section-label">RACEPLAN · SEGMENT STACK (GESTAPELTE KARTEN)</div>
+      <div class="segment-stack">
+        <div class="segment-row-card">
+          <div class="src-km">KM 0 – 4,5</div>
+          <div class="src-pace">6:55 – 7:05 /km</div>
+          <div class="src-tactic">Rhythmus finden. Kältephase mit Handschuhen/Buff. Puls diszipliniert &lt; 122 bpm.</div>
+          <div class="src-vp">KM 4,5: Tee im Gehen</div>
         </div>
 
-        <div class="rp-card">
-          <div>
-            <div class="rp-km">KM 4,5 – 12,0</div>
-            <div class="rp-pace">Power-Hiking</div>
-            <div class="rp-tactic">Broderkonsberg &amp; Asberg. Steile Rampen zügig gehen. Malto-Flask.</div>
-          </div>
-          <div class="rp-vp">KM 9 &amp; 12: Cola / Banane</div>
+        <div class="segment-row-card">
+          <div class="src-km">KM 4,5 – 12,0</div>
+          <div class="src-pace">Power-Hiking</div>
+          <div class="src-tactic">Broderkonsberg &amp; Asberg. Steile Rampen zügig gehen. Eigene Malto-Flask trinken.</div>
+          <div class="src-vp">KM 9 &amp; 12: Cola / Banane</div>
         </div>
 
-        <div class="rp-card">
-          <div>
-            <div class="rp-km">KM 12,0 – 16,0</div>
-            <div class="rp-pace">6:45 – 6:55 /km</div>
-            <div class="rp-tactic">Breite Waldautobahnen. Rollenlassen bei Ø 126–130 bpm. Kompakter Schritt.</div>
-          </div>
-          <div class="rp-vp">KM 16: Letzter Tee</div>
+        <div class="segment-row-card">
+          <div class="src-km">KM 12,0 – 16,0</div>
+          <div class="src-pace">6:45 – 6:55 /km</div>
+          <div class="src-tactic">Breite Waldautobahnen. Rhythmisches Rollenlassen bei Ø 126–130 bpm.</div>
+          <div class="src-vp">KM 16,0: Letzter Tee</div>
         </div>
 
-        <div class="rp-card">
-          <div>
-            <div class="rp-km">KM 16,0 – 21,4</div>
-            <div class="rp-pace">6:35 – 6:45 /km</div>
-            <div class="rp-tactic">Rollender Auslauf. Reserven abrufen. 2:28 h finishen.</div>
-          </div>
-          <div class="rp-vp" style="color:#FFF;">Ziel: Bürgerhaus</div>
+        <div class="segment-row-card">
+          <div class="src-km">KM 16,0 – 21,4</div>
+          <div class="src-pace">6:35 – 6:45 /km</div>
+          <div class="src-tactic">Rollender Auslauf nach Aegidienberg. Alle Reserven mobilisieren. 2:28 h finishen.</div>
+          <div class="src-vp" style="color:#FFF;">Ziel Bürgerhaus</div>
         </div>
       </div>
 
@@ -1044,6 +768,244 @@
           </ul>
         </div>
       </div>
+
+    </div>
+  </div>
+
+
+  <!-- ========================================================
+       VARIANTE 4: SPLIT ROADBOOK (50/50 MIT SCROLL-TABELLE)
+       ======================================================== -->
+  <div id="v4" class="variant-pane">
+    <div class="cockpit-box">
+
+      <div class="cockpit-title-row">
+        <h1 class="cockpit-title">Siebengebirgs-Halbmarathon</h1>
+        <a href="https://siebengebirgsmarathon.net/" target="_blank" class="minimal-link">Ausschreibung ↗</a>
+      </div>
+
+      <div class="split-roadbook">
+        <!-- Spalte Links: Karte & Metriken (Sticky) -->
+        <div class="split-col-left">
+          <div class="compact-metrics-grid">
+            <div>
+              <div class="compact-num">21.4</div>
+              <div class="compact-lbl">KM</div>
+            </div>
+            <div>
+              <div class="compact-num">+360</div>
+              <div class="compact-lbl">Hm</div>
+            </div>
+            <div>
+              <div class="compact-num">09:50</div>
+              <div class="compact-lbl">Start</div>
+            </div>
+            <div>
+              <div class="compact-num">2:28</div>
+              <div class="compact-lbl">Zielzeit</div>
+            </div>
+            <div>
+              <div class="compact-num">3°C</div>
+              <div class="compact-lbl">Sonne</div>
+            </div>
+          </div>
+
+          <div class="map-frame" style="margin-bottom:0;">
+            <a href="https://www.komoot.com/de-de/tour/3389646526" target="_blank" class="map-komoot-overlay">
+              Komoot Tour <span class="arrow">↗</span>
+            </a>
+            <img src="assets/7ghm_route_map.jpg" alt="Karte" class="map-img">
+          </div>
+        </div>
+
+        <!-- Spalte Rechts: Marschtabelle & Setup -->
+        <div class="split-col-right">
+          <div class="section-label">RACEPLAN · ROADBOOK</div>
+          <table class="marsch-table" style="margin-bottom:16px;">
+            <thead>
+              <tr>
+                <th>KM</th>
+                <th>Pace</th>
+                <th>Taktik</th>
+                <th>VP</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="marsch-km" style="font-size:14px;">0 – 4,5</td>
+                <td class="marsch-pace" style="font-size:12.5px;">6:55–7:05</td>
+                <td class="marsch-tactic" style="font-size:11.5px;">Rhythmus finden, Kältephase. Diszipliniert &lt; 122 bpm.</td>
+                <td class="marsch-vp" style="font-size:11px;">Tee</td>
+              </tr>
+              <tr>
+                <td class="marsch-km" style="font-size:14px;">4,5 – 12</td>
+                <td class="marsch-pace" style="font-size:12.5px;">Hike</td>
+                <td class="marsch-tactic" style="font-size:11.5px;">Broderkonsberg &amp; Asberg. Steile Rampen zügig gehen.</td>
+                <td class="marsch-vp" style="font-size:11px;">Cola</td>
+              </tr>
+              <tr>
+                <td class="marsch-km" style="font-size:14px;">12 – 16</td>
+                <td class="marsch-pace" style="font-size:12.5px;">6:45–6:55</td>
+                <td class="marsch-tactic" style="font-size:11.5px;">Breite Waldwege. Rollenlassen bei Ø 126–130 bpm.</td>
+                <td class="marsch-vp" style="font-size:11px;">Tee</td>
+              </tr>
+              <tr>
+                <td class="marsch-km" style="font-size:14px;">16 – 21,4</td>
+                <td class="marsch-pace" style="font-size:12.5px;">6:35–6:45</td>
+                <td class="marsch-tactic" style="font-size:11.5px;">Rollender Auslauf. Reserven abrufen. 2:28 h finishen.</td>
+                <td class="marsch-vp" style="font-size:11px; color:#FFF;">Ziel</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="setup-card">
+            <div class="setup-header">WETTER-SETUP · 3 °C &amp; SONNE</div>
+            <ul class="bullet-list">
+              <li class="bullet-item">
+                <span class="dot">•</span>
+                <div><strong>Kleidung:</strong> Dünnes Longsleeve + Windweste.</div>
+              </li>
+              <li class="bullet-item">
+                <span class="dot">•</span>
+                <div><strong>Peripherie:</strong> Dünnhandschuhe &amp; Buff für 20 min.</div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="setup-card">
+            <div class="setup-header">VERPFLEGUNG · GRAB &amp; GO</div>
+            <ul class="bullet-list">
+              <li class="bullet-item">
+                <span class="dot">•</span>
+                <div><strong>Treibstoff:</strong> 1× 500 ml Flask Malto körpernah.</div>
+              </li>
+              <li class="bullet-item">
+                <span class="dot">•</span>
+                <div><strong>Stationen:</strong> Tee/Cola im Gehen (10–15 s).</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ========================================================
+       VARIANTE 5: PROFIL-MATRIX (MIT HÖHENMETER-SPALTE +/-)
+       ======================================================== -->
+  <div id="v5" class="variant-pane">
+    <div class="cockpit-box">
+
+      <div class="cockpit-title-row">
+        <h1 class="cockpit-title">Siebengebirgs-Halbmarathon</h1>
+        <a href="https://siebengebirgsmarathon.net/" target="_blank" class="minimal-link">Ausschreibung ↗</a>
+      </div>
+
+      <div class="metrics-bar-5">
+        <div class="metric-cell">
+          <div class="metric-num">21.4</div>
+          <div class="metric-sub">Kilometer</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num">+360</div>
+          <div class="metric-sub">Höhenmeter</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num">09:50</div>
+          <div class="metric-sub">Start Gruppe 2</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num">2:28</div>
+          <div class="metric-sub">Zielzeit (h)</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num">3°C</div>
+          <div class="metric-sub">Sonne</div>
+        </div>
+      </div>
+
+      <div class="map-frame">
+        <a href="https://www.komoot.com/de-de/tour/3389646526" target="_blank" class="map-komoot-overlay">
+          Komoot Tour <span class="arrow">↗</span>
+        </a>
+        <img src="assets/7ghm_route_map.jpg" alt="Karte" class="map-img">
+      </div>
+
+      <div class="section-label">RACEPLAN · HÖHENPROFIL-MATRIX (MIT +/- HM JE SEKTOR)</div>
+      <table class="marsch-table">
+        <thead>
+          <tr>
+            <th>Abschnitt</th>
+            <th>Hm Profil</th>
+            <th>Soll-Pace</th>
+            <th>Taktik &amp; HF-Deckel</th>
+            <th>Verpflegung (Grab &amp; Go)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="marsch-km">KM 0 – 4,5</td>
+            <td style="color:rgba(255,255,255,0.7); font-weight:700;">+40 Hm / -80 Hm</td>
+            <td class="marsch-pace">6:55 – 7:05 /km</td>
+            <td class="marsch-tactic">Rhythmus finden. Kältephase mit Handschuhen/Buff. Diszipliniert unter 122 bpm bleiben.</td>
+            <td class="marsch-vp">KM 4,5: Tee im Gehen</td>
+          </tr>
+          <tr>
+            <td class="marsch-km">KM 4,5 – 12,0</td>
+            <td style="color:#FFF; font-weight:800;">+210 Hm / -60 Hm</td>
+            <td class="marsch-pace">Power-Hiking</td>
+            <td class="marsch-tactic">Broderkonsberg &amp; Asberg. Steile Rampen zügig gehen (Azidose vermeiden!). Eigene Malto-Flask.</td>
+            <td class="marsch-vp">KM 9 &amp; 12: Cola &amp; Banane</td>
+          </tr>
+          <tr>
+            <td class="marsch-km">KM 12,0 – 16,0</td>
+            <td style="color:rgba(255,255,255,0.7); font-weight:700;">+30 Hm / -120 Hm</td>
+            <td class="marsch-pace">6:45 – 6:55 /km</td>
+            <td class="marsch-tactic">Breite Waldautobahnen. Rhythmisches Rollenlassen bei Ø 126–130 bpm. Kompakter Schritt.</td>
+            <td class="marsch-vp">KM 16,0: Letzter Tee</td>
+          </tr>
+          <tr>
+            <td class="marsch-km">KM 16,0 – 21,4</td>
+            <td style="color:rgba(255,255,255,0.7); font-weight:700;">+80 Hm / -90 Hm</td>
+            <td class="marsch-pace">6:35 – 6:45 /km</td>
+            <td class="marsch-tactic">Rollender Auslauf nach Aegidienberg. Alle Reserven mobilisieren. Ziel 2:28 h finishen.</td>
+            <td class="marsch-vp" style="color:#FFF;">Ziel Bürgerhaus</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="setup-grid">
+        <div class="setup-card">
+          <div class="setup-header">WETTER-SETUP · 3 °C &amp; SONNE</div>
+          <ul class="bullet-list">
+            <li class="bullet-item">
+              <span class="dot">•</span>
+              <div><strong>Kleidung:</strong> Dünnes Longsleeve + Windweste (keine dicke Winterjacke, Hitzestau vermeiden).</div>
+            </li>
+            <li class="bullet-item">
+              <span class="dot">•</span>
+              <div><strong>Peripherie:</strong> Dünnhandschuhe und Buff für die ersten 20 min, danach in die Weste.</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="setup-card">
+          <div class="setup-header">VERPFLEGUNG · GRAB &amp; GO</div>
+          <ul class="bullet-list">
+            <li class="bullet-item">
+              <span class="dot">•</span>
+              <div><strong>Treibstoff:</strong> Genau 1× 500 ml Softflask Malto körpernah in der Weste.</div>
+            </li>
+            <li class="bullet-item">
+              <span class="dot">•</span>
+              <div><strong>Stationen:</strong> An allen 4 Ladestationen nur im Gehen warmen Tee/Cola greifen. Keine Stehpausen.</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
     </div>
   </div>
 
