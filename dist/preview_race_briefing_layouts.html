@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Race Briefing — Master Cockpit (Karte + Key Metrics + Strukturierter Raceplan)</title>
+  <title>5 Race Briefing Layout-Varianten (Desktop Master)</title>
   <link rel="stylesheet" href="tokens.css?v=12.21">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -11,60 +11,101 @@
       background: #07070B;
       color: #FFFFFF;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      padding: 30px 20px 80px;
+      padding: 20px 24px 90px;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
 
-    .cockpit-container {
+    /* Top Navigation Switcher */
+    .variant-nav {
+      position: sticky;
+      top: 16px;
+      z-index: 100;
+      display: flex;
+      gap: 8px;
+      background: rgba(17, 18, 26, 0.92);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      padding: 6px;
+      margin-bottom: 28px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    }
+    .variant-btn {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+    .variant-btn:hover {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .variant-btn.active {
+      background: var(--apple-orange, #FF9500);
+      color: #000000;
+      font-weight: 800;
+      box-shadow: 0 2px 12px rgba(255, 149, 0, 0.35);
+    }
+
+    /* Variant Containers */
+    .variant-pane {
+      display: none;
       width: 100%;
-      max-width: 920px;
+      max-width: 980px;
+      animation: fadeIn 0.2s ease-out;
+    }
+    .variant-pane.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Common Card & HUD Components */
+    .cockpit-box {
       background: #11121A;
-      border: 1.5px solid rgba(255, 255, 255, 0.14);
-      border-radius: 28px;
-      padding: 36px;
-      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.95);
+      border: 1.5px solid rgba(255, 255, 255, 0.13);
+      border-radius: 26px;
+      padding: 34px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85);
       position: relative;
       overflow: hidden;
     }
 
-    /* Ambient Background Glow */
     .ambient-glow {
       position: absolute;
       top: -120px;
       right: -80px;
-      width: 400px;
-      height: 400px;
-      background: radial-gradient(circle, rgba(255, 149, 0, 0.16) 0%, transparent 70%);
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(255, 149, 0, 0.14) 0%, transparent 70%);
       pointer-events: none;
     }
 
-    /* Header */
-    .cockpit-header {
+    /* Title & Actions */
+    .cockpit-title-row {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 28px;
-      position: relative;
-      z-index: 2;
-    }
-    .cockpit-date-tag {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      color: var(--apple-orange, #FF9500);
-      margin-bottom: 4px;
+      align-items: center;
+      margin-bottom: 24px;
     }
     .cockpit-title {
-      font-size: 32px;
+      font-size: 30px;
       font-weight: 900;
       letter-spacing: -0.6px;
-      line-height: 1.1;
+      line-height: 1.15;
     }
-    .cockpit-header-actions {
+    .cockpit-actions {
       display: flex;
       gap: 10px;
       align-items: center;
@@ -73,12 +114,11 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 16px;
+      padding: 8px 15px;
       border-radius: 10px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       text-decoration: none;
-      backdrop-filter: blur(12px);
       transition: all 0.15s;
     }
     .outline-pill.orange {
@@ -96,117 +136,126 @@
       transform: translateY(-1px);
     }
 
-    /* ELEMENT 1: DIE 5 GIGANTISCHEN KEY METRICS */
-    .key-metrics-strip {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      padding: 24px 28px;
+    /* 5 Huge Key Metrics Bar */
+    .metrics-bar-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
       background: rgba(255, 255, 255, 0.035);
       border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 20px;
-      margin-bottom: 28px;
-      position: relative;
-      z-index: 2;
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 24px;
     }
-    .metric-stat {
+    .metric-cell {
       text-align: left;
     }
-    .metric-stat-num {
-      font-size: 50px;
+    .metric-num {
+      font-size: 46px;
       font-weight: 900;
       line-height: 1;
       letter-spacing: -2px;
       font-variant-numeric: tabular-nums;
     }
-    .metric-stat-lbl {
-      font-size: 10.5px;
+    .metric-sub {
+      font-size: 10px;
       font-weight: 800;
       letter-spacing: 0.8px;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.45);
+      color: rgba(255, 255, 255, 0.48);
       margin-top: 6px;
     }
 
-    /* ELEMENT 2: DIE KARTE MIT HÖHENPROFIL (KEY VISUAL) */
-    .map-visual-card {
+    /* Key Visual Map Card with Black Pill Overlay */
+    .map-frame {
       position: relative;
       background: #000;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 18px;
       overflow: hidden;
-      margin-bottom: 28px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+      margin-bottom: 24px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
     }
-    .map-visual-img {
+    .map-img {
       width: 100%;
       height: auto;
-      max-height: 440px;
+      max-height: 420px;
       object-fit: cover;
       object-position: center bottom;
       display: block;
     }
-    .map-overlay-badge {
+    /* Black Pill Overlay in top-left */
+    .map-black-pill {
       position: absolute;
       top: 14px;
       left: 14px;
-      background: rgba(18, 19, 28, 0.85);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 8px;
-      padding: 5px 10px;
-      font-size: 11px;
+      background: rgba(8, 8, 12, 0.88);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 11.5px;
       font-weight: 800;
-      color: #FFF;
-      display: flex;
+      color: #FFFFFF;
+      display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
+      letter-spacing: 0.2px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+      z-index: 5;
     }
-    .map-overlay-badge span {
-      color: var(--apple-cyan);
+    .map-black-pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--apple-orange, #FF9500);
+      box-shadow: 0 0 8px var(--apple-orange, #FF9500);
     }
-    .map-link-overlay {
+    .map-komoot-link {
       position: absolute;
       top: 14px;
       right: 14px;
-      background: rgba(18, 19, 28, 0.85);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 8px;
-      padding: 5px 12px;
-      font-size: 11px;
+      background: rgba(8, 8, 12, 0.88);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(0, 180, 216, 0.45);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 11.5px;
       font-weight: 800;
-      color: var(--apple-cyan);
+      color: var(--apple-cyan, #00B4D8);
       text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       transition: all 0.15s;
+      z-index: 5;
     }
-    .map-link-overlay:hover {
+    .map-komoot-link:hover {
       background: rgba(0, 180, 216, 0.25);
       color: #FFF;
     }
 
-    /* ELEMENT 3: STRUKTURIERTER RACEPLAN (KEIN FLIESSTEXT) */
-    .section-title-wrap {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-    .section-headline {
+    /* Section Headline: RACEPLAN */
+    .section-label {
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 900;
+      letter-spacing: 1px;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--apple-orange);
+      color: var(--apple-orange, #FF9500);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .raceplan-grid {
+    /* Raceplan 4-Card Grid */
+    .raceplan-cards {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 12px;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
-    .phase-card {
+    .rp-card {
       background: rgba(255, 255, 255, 0.035);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 16px;
@@ -214,235 +263,959 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      position: relative;
+      min-height: 165px;
     }
-    .phase-card.active-start {
+    .rp-card.highlight-blue {
       border-color: rgba(0, 180, 216, 0.35);
       background: rgba(0, 180, 216, 0.04);
     }
-    .phase-card.active-climb {
+    .rp-card.highlight-orange {
       border-color: rgba(255, 149, 0, 0.35);
       background: rgba(255, 149, 0, 0.04);
     }
-    .phase-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
+    .rp-card.highlight-green {
+      border-color: rgba(48, 209, 88, 0.35);
+      background: rgba(48, 209, 88, 0.04);
     }
-    .phase-km {
+    .rp-km {
       font-size: 14px;
       font-weight: 900;
-      color: #FFF;
-    }
-    .phase-badge {
-      font-size: 9.5px;
-      font-weight: 800;
-      padding: 2px 6px;
-      border-radius: 5px;
-      text-transform: uppercase;
-    }
-    .phase-badge.cyan { background: rgba(0,180,216,0.18); color: var(--apple-cyan); }
-    .phase-badge.orange { background: rgba(255,149,0,0.18); color: var(--apple-orange); }
-    .phase-badge.green { background: rgba(48,209,88,0.18); color: var(--apple-green, #30D158); }
-
-    .phase-pace {
-      font-size: 12.5px;
-      font-weight: 800;
-      color: rgba(255, 255, 255, 0.95);
+      color: #FFFFFF;
+      letter-spacing: -0.2px;
       margin-bottom: 4px;
     }
-    .phase-tactic {
+    .rp-pace {
+      font-size: 12px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 8px;
+    }
+    .rp-tactic {
       font-size: 11.5px;
       color: rgba(255, 255, 255, 0.65);
       line-height: 1.4;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
-    .phase-vp {
+    .rp-vp {
       margin-top: auto;
       padding-top: 8px;
       border-top: 1px solid rgba(255, 255, 255, 0.06);
       font-size: 10.5px;
       font-weight: 700;
-      color: var(--apple-cyan);
+      color: var(--apple-cyan, #00B4D8);
       display: flex;
       align-items: center;
       gap: 4px;
     }
 
-    /* Bottom 2 Setup Cards */
-    .setup-cards-row {
+    /* Structured Bullets: Wetter & Verpflegung */
+    .setup-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 14px;
     }
-    .setup-box {
+    .setup-card {
       background: rgba(255, 255, 255, 0.035);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 16px;
-      padding: 16px 18px;
+      padding: 18px 20px;
     }
-    .setup-box-header {
+    .setup-header {
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 900;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
-      margin-bottom: 6px;
+      letter-spacing: 0.8px;
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
       gap: 6px;
     }
-    .setup-box-text {
-      font-size: 12.5px;
-      color: rgba(255, 255, 255, 0.85);
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .bullet-item {
+      font-size: 12px;
       line-height: 1.45;
+      color: rgba(255, 255, 255, 0.82);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .bullet-item .dot {
+      color: var(--apple-orange, #FF9500);
+      font-size: 14px;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+    .bullet-item.cyan .dot {
+      color: var(--apple-cyan, #00B4D8);
+    }
+    .bullet-item strong {
+      color: #FFFFFF;
+      font-weight: 800;
+    }
+
+    /* ========================================================
+       VARIANT 2 SPECIFICS: SPLIT COCKPIT (50% Map / 50% Content)
+       ======================================================== */
+    .split-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+    .split-left {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .split-right {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .compact-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+    .compact-metric-stat .compact-num {
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -1px;
+    }
+    .compact-metric-stat .compact-lbl {
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: rgba(255, 255, 255, 0.45);
+      margin-top: 4px;
+    }
+    .vertical-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .vt-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .vt-left {
+      width: 76px;
+      flex-shrink: 0;
+    }
+    .vt-km {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #FFF;
+    }
+    .vt-pace {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--apple-cyan, #00B4D8);
+    }
+    .vt-content {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.75);
+      line-height: 1.35;
+    }
+    .vt-vp-tag {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--apple-orange, #FF9500);
+    }
+
+    /* ========================================================
+       VARIANT 3 SPECIFICS: BENTO GRID
+       ======================================================== */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+    .bento-metrics-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .bento-hero-tile {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 18px;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .bento-hero-num {
+      font-size: 44px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -1.5px;
+    }
+
+    /* ========================================================
+       VARIANT 4 SPECIFICS: MARSCHTABELLE (DATA MATRIX)
+       ======================================================== */
+    .marsch-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .marsch-table th {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 12px 14px;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: rgba(255, 255, 255, 0.5);
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .marsch-table td {
+      padding: 13px 14px;
+      font-size: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      vertical-align: middle;
+    }
+    .marsch-table tr:last-child td {
+      border-bottom: none;
+    }
+    .marsch-km {
+      font-size: 13px;
+      font-weight: 900;
+      color: #FFF;
+      white-space: nowrap;
+    }
+    .marsch-pace {
+      font-weight: 800;
+      color: var(--apple-cyan, #00B4D8);
+      white-space: nowrap;
+    }
+
+    /* ========================================================
+       VARIANT 5 SPECIFICS: COMMAND STAGE
+       ======================================================== */
+    .stage-hero {
+      background: linear-gradient(180deg, rgba(255, 149, 0, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+      border: 1.5px solid rgba(255, 149, 0, 0.25);
+      border-radius: 20px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+    }
+    .stage-hero-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .stage-hero-metrics {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
     }
   </style>
 </head>
 <body>
 
-  <div class="cockpit-container">
-    <div class="ambient-glow"></div>
+  <!-- Top Interactive Switcher -->
+  <nav class="variant-nav">
+    <button class="variant-btn active" onclick="switchVariant('v1')">1. Master HUD (Zentral)</button>
+    <button class="variant-btn" onclick="switchVariant('v2')">2. Split Cockpit (50/50)</button>
+    <button class="variant-btn" onclick="switchVariant('v3')">3. Bento Modular Grid</button>
+    <button class="variant-btn" onclick="switchVariant('v4')">4. Marschtabelle Matrix</button>
+    <button class="variant-btn" onclick="switchVariant('v5')">5. Command Stage (Hero)</button>
+  </nav>
 
-    <!-- Header -->
-    <div class="cockpit-header">
-      <div>
-        <div class="cockpit-date-tag">Sonntag, 06. Dezember 2026 · Aegidienberg</div>
+  <!-- ========================================================
+       VARIANTE 1: MASTER HUD (ZENTRAL GESTREAMLINET)
+       ======================================================== -->
+  <div id="v1" class="variant-pane active">
+    <div class="cockpit-box">
+      <div class="ambient-glow"></div>
+
+      <!-- Header: Keinerlei Datum oben -->
+      <div class="cockpit-title-row">
         <h1 class="cockpit-title">Siebengebirgs-Halbmarathon</h1>
+        <div class="cockpit-actions">
+          <a href="https://siebengebirgsmarathon.net/" target="_blank" class="outline-pill orange">Offizielle Ausschreibung ↗</a>
+          <a href="https://www.komoot.com/de-de/tour/3389646526" target="_blank" class="outline-pill cyan">Komoot Track ↗</a>
+        </div>
       </div>
-      <div class="cockpit-header-actions">
-        <a href="https://siebengebirgsmarathon.net/" target="_blank" class="outline-pill orange">Offizielle Ausschreibung ↗</a>
-        <a href="https://www.komoot.com/de-de/tour/3389646526" target="_blank" class="outline-pill cyan">Komoot Track ↗</a>
-      </div>
-    </div>
 
-    <!-- ELEMENT 1: DIE 5 GIGANTISCHEN KEY METRICS -->
-    <div class="key-metrics-strip">
-      <div class="metric-stat">
-        <div class="metric-stat-num" style="color:#FFF;">21.4</div>
-        <div class="metric-stat-lbl">Kilometer</div>
+      <!-- 5 Gigantische Key Metrics -->
+      <div class="metrics-bar-5">
+        <div class="metric-cell">
+          <div class="metric-num" style="color:#FFF;">21.4</div>
+          <div class="metric-sub">Kilometer</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num" style="color:var(--apple-orange);">+360</div>
+          <div class="metric-sub">Höhenmeter</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num" style="color:var(--apple-cyan);">09:50</div>
+          <div class="metric-sub">Start Gruppe 2</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num" style="color:var(--apple-orange);">2:28</div>
+          <div class="metric-sub">Zielzeit (h)</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num" style="color:var(--apple-yellow, #FFD60A);">3°C</div>
+          <div class="metric-sub">Sonne</div>
+        </div>
       </div>
-      <div class="metric-stat">
-        <div class="metric-stat-num" style="color:var(--apple-orange);">+360</div>
-        <div class="metric-stat-lbl">Höhenmeter</div>
-      </div>
-      <div class="metric-stat">
-        <div class="metric-stat-num" style="color:var(--apple-cyan);">09:50</div>
-        <div class="metric-stat-lbl">Start Gruppe 2</div>
-      </div>
-      <div class="metric-stat">
-        <div class="metric-stat-num" style="color:var(--apple-orange);">2:28</div>
-        <div class="metric-stat-lbl">Zielzeit (h)</div>
-      </div>
-      <div class="metric-stat">
-        <div class="metric-stat-num" style="color:var(--apple-yellow, #FFD60A);">3°C</div>
-        <div class="metric-stat-lbl">Sonne</div>
-      </div>
-    </div>
 
-    <!-- ELEMENT 2: DIE KARTE MIT HÖHENPROFIL (KEY VISUAL) -->
-    <div class="map-visual-card">
-      <div class="map-overlay-badge">
-        <span>●</span> Komoot Strecken-Track &amp; Höhenprofil (21,2 km / 350 Hm)
+      <!-- Key Visual Karte mit schwarzer Pill links oben -->
+      <div class="map-frame">
+        <div class="map-black-pill">
+          <span class="dot"></span> Sonntag, 06. Dezember 2026 · Aegidienberg
+        </div>
+        <a href="https://www.komoot.com/de-de/tour/3389646526" target="_blank" class="map-komoot-link">
+          In Komoot öffnen ↗
+        </a>
+        <img src="assets/7ghm_route_map.jpg" alt="7G-HM Streckenkarte &amp; Höhenprofil" class="map-img">
       </div>
-      <a href="https://www.komoot.com/de-de/tour/3389646526" target="_blank" class="map-link-overlay">
-        Interaktive Route in Komoot öffnen ↗
-      </a>
-      <img src="assets/7ghm_route_map.jpg" alt="7G-HM Streckenkarte &amp; Höhenprofil" class="map-visual-img">
-    </div>
 
-    <!-- ELEMENT 3: STRUKTURIERTER RACEPLAN (4 PHASEN · KEIN FLIESSTEXT) -->
-    <div class="section-title-wrap">
-      <div class="section-headline">⏱ Strukturierter Renn- &amp; Taktikplan</div>
-      <span style="font-size:11px; color:rgba(255,255,255,0.5);">Pace-Korridor: Schnitt 6:55 – 7:10 min/km</span>
-    </div>
-
-    <div class="raceplan-grid">
-      <!-- Phase 1 -->
-      <div class="phase-card active-start">
-        <div>
-          <div class="phase-header">
-            <span class="phase-km">KM 0 – 4,5</span>
-            <span class="phase-badge cyan">Warmup</span>
+      <!-- RACEPLAN (Kein Fließtext, keine Badges wie Warmup, keine graue Subtitle-Wiederholung) -->
+      <div class="section-label">⚡️ RACEPLAN</div>
+      <div class="raceplan-cards">
+        <div class="rp-card highlight-blue">
+          <div>
+            <div class="rp-km">KM 0 – 4,5</div>
+            <div class="rp-pace">6:55 – 7:05 /km</div>
+            <div class="rp-tactic">Rhythmus finden. Kältephase mit Handschuhen und Buff. Puls diszipliniert unter 122 bpm halten.</div>
           </div>
-          <div class="phase-pace">6:55 – 7:05 /km</div>
-          <div class="phase-tactic">Rhythmus finden. Kältephase (Handschuhe/Buff an). Puls diszipliniert unter 122 bpm halten.</div>
+          <div class="rp-vp">⚡️ KM 4,5: Tee im Gehen</div>
         </div>
-        <div class="phase-vp">
-          <span>⚡️ KM 4,5:</span> Tee im Gehen (Handschuhe in Weste)
+
+        <div class="rp-card highlight-orange">
+          <div>
+            <div class="rp-km">KM 4,5 – 12,0</div>
+            <div class="rp-pace">Power-Hiking</div>
+            <div class="rp-tactic">Broderkonsberg &amp; Asberg. Steile Rampen zügig gehen (keine Azidose!). Eigene Malto-Flask trinken.</div>
+          </div>
+          <div class="rp-vp">⚡️ KM 9 &amp; 12: Cola / Banane</div>
+        </div>
+
+        <div class="rp-card highlight-blue">
+          <div>
+            <div class="rp-km">KM 12,0 – 16,0</div>
+            <div class="rp-pace">6:45 – 6:55 /km</div>
+            <div class="rp-tactic">Breite Waldautobahnen. Rhythmisches Rollenlassen bei Ø 126–130 bpm. Schritte kompakt halten.</div>
+          </div>
+          <div class="rp-vp">⚡️ KM 16: Letzter Tee</div>
+        </div>
+
+        <div class="rp-card highlight-green">
+          <div>
+            <div class="rp-km">KM 16,0 – 21,4</div>
+            <div class="rp-pace">6:35 – 6:45 /km</div>
+            <div class="rp-tactic">Rollender Auslauf nach Aegidienberg. Alle Reserven mobilisieren. Zielkorridor 2:28 – 2:33 h finishen!</div>
+          </div>
+          <div class="rp-vp" style="color:var(--apple-green, #30D158);">🏁 Ziel: Bürgerhaus</div>
         </div>
       </div>
 
-      <!-- Phase 2 -->
-      <div class="phase-card active-climb">
-        <div>
-          <div class="phase-header">
-            <span class="phase-km">KM 4,5 – 12,0</span>
-            <span class="phase-badge orange">Bergteil</span>
+      <!-- Wetter-Setup & Verpflegung als saubere Bullets (Kein Fließtext) -->
+      <div class="setup-grid">
+        <div class="setup-card">
+          <div class="setup-header" style="color:var(--apple-yellow, #FFD60A);">
+            <span>🌦</span> WETTER-SETUP: 3 °C &amp; SONNE
           </div>
-          <div class="phase-pace">Power-Hiking</div>
-          <div class="phase-tactic">Broderkonsberg &amp; Asberg. Steile Rampen zügig gehen (keine Azidose!). Eigene Malto-Flask trinken.</div>
+          <ul class="bullet-list">
+            <li class="bullet-item">
+              <span class="dot">•</span>
+              <div><strong>Kleidung:</strong> Dünnes Longsleeve + Windweste (keine dicke Winterjacke, Hitzestau vermeiden).</div>
+            </li>
+            <li class="bullet-item">
+              <span class="dot">•</span>
+              <div><strong>Peripherie:</strong> Dünnhandschuhe und Buff für die ersten 20 min, danach bei Betriebstemperatur in die Westentasche stecken.</div>
+            </li>
+          </ul>
         </div>
-        <div class="phase-vp">
-          <span>⚡️ KM 9 &amp; 12:</span> Cola &amp; Banane im Gehen
+
+        <div class="setup-card">
+          <div class="setup-header" style="color:var(--apple-cyan);">
+            <span>⚡️</span> VERPFLEGUNG: GRAB &amp; GO
+          </div>
+          <ul class="bullet-list">
+            <li class="bullet-item cyan">
+              <span class="dot">•</span>
+              <div><strong>Treibstoff:</strong> Genau 1× 500 ml Softflask Malto körpernah in der Weste (kühlt nicht aus).</div>
+            </li>
+            <li class="bullet-item cyan">
+              <span class="dot">•</span>
+              <div><strong>Stationen:</strong> An allen 4 Ladestationen nur im Gehen warmen Tee/Cola greifen (max. 10–15 s). Keine Stehpausen.</div>
+            </li>
+          </ul>
         </div>
       </div>
 
-      <!-- Phase 3 -->
-      <div class="phase-card">
-        <div>
-          <div class="phase-header">
-            <span class="phase-km">KM 12,0 – 16,0</span>
-            <span class="phase-badge cyan">Flow</span>
-          </div>
-          <div class="phase-pace">6:45 – 6:55 /km</div>
-          <div class="phase-tactic">Breite Waldautobahnen. Rhythmisches Rollenlassen bei Ø 126–130 bpm. Schritte kompakt halten.</div>
-        </div>
-        <div class="phase-vp">
-          <span>⚡️ KM 16,0:</span> Letzter Tee vor dem Finale
-        </div>
-      </div>
-
-      <!-- Phase 4 -->
-      <div class="phase-card" style="border-color:rgba(48,209,88,0.35); background:rgba(48,209,88,0.04);">
-        <div>
-          <div class="phase-header">
-            <span class="phase-km">KM 16,0 – 21,4</span>
-            <span class="phase-badge green">Push &amp; Ziel</span>
-          </div>
-          <div class="phase-pace">6:35 – 6:45 /km</div>
-          <div class="phase-tactic">Rollender Auslauf nach Aegidienberg. Alle Reserven mobilisieren. Zielzeit 2:28 – 2:33 h finishen!</div>
-        </div>
-        <div class="phase-vp" style="color:var(--apple-green, #30D158);">
-          <span>🏁 Ziel:</span> Bürgerhaus Aegidienberg
-        </div>
-      </div>
     </div>
-
-    <!-- Bottom Setup & Nutrition -->
-    <div class="setup-cards-row">
-      <div class="setup-box">
-        <div class="setup-box-header" style="color:var(--apple-yellow, #FFD60A);">
-          <span>🌦</span> WETTER-SETUP: 3 °C &amp; SONNE
-        </div>
-        <div class="setup-box-text">
-          <b>Kleidung:</b> Dünnes Longsleeve + Windweste (keine dicke Winterjacke, Hitzestau vermeiden).<br>
-          <b>Peripherie:</b> Dünnhandschuhe und Buff für die ersten 20 min, danach bei Betriebstemperatur in die Westentasche stecken.
-        </div>
-      </div>
-
-      <div class="setup-box">
-        <div class="setup-box-header" style="color:var(--apple-cyan);">
-          <span>⚡️</span> VERPFLEGUNG: GRAB &amp; GO
-        </div>
-        <div class="setup-box-text">
-          <b>Treibstoff:</b> Genau 1× 500 ml Softflask Malto körpernah in der Weste (kühlt nicht aus).<br>
-          <b>Stationen:</b> An allen 4 Ladestationen nur im Gehen warmen Tee/Cola greifen (max. 10–15 s). <b>Keine Stehpausen.</b>
-        </div>
-      </div>
-    </div>
-
   </div>
+
+
+  <!-- ========================================================
+       VARIANTE 2: SPLIT COCKPIT (50% KARTE LINKS / 50% DATEN RECHTS)
+       ======================================================== -->
+  <div id="v2" class="variant-pane">
+    <div class="cockpit-box">
+      <div class="ambient-glow"></div>
+
+      <div class="cockpit-title-row">
+        <h1 class="cockpit-title">Siebengebirgs-Halbmarathon</h1>
+        <div class="cockpit-actions">
+          <a href="https://siebengebirgsmarathon.net/" target="_blank" class="outline-pill orange">Ausschreibung ↗</a>
+          <a href="https://www.komoot.com/de-de/tour/3389646526" target="_blank" class="outline-pill cyan">Komoot Track ↗</a>
+        </div>
+      </div>
+
+      <div class="split-layout">
+        <!-- Spalte Links: Karte & Setup -->
+        <div class="split-left">
+          <div class="map-frame" style="margin-bottom:0;">
+            <div class="map-black-pill">
+              <span class="dot"></span> Sonntag, 06. Dezember 2026 · Aegidienberg
+            </div>
+            <img src="assets/7ghm_route_map.jpg" alt="Karte" class="map-img">
+          </div>
+
+          <div class="setup-card">
+            <div class="setup-header" style="color:var(--apple-yellow, #FFD60A);">
+              <span>🌦</span> WETTER-SETUP (3 °C &amp; SONNE)
+            </div>
+            <ul class="bullet-list">
+              <li class="bullet-item">
+                <span class="dot">•</span>
+                <div><strong>Kleidung:</strong> Dünnes Longsleeve + Windweste (keine dicke Winterjacke, Hitzestau vermeiden).</div>
+              </li>
+              <li class="bullet-item">
+                <span class="dot">•</span>
+                <div><strong>Peripherie:</strong> Dünnhandschuhe und Buff für die ersten 20 min, danach bei Betriebstemperatur in die Westentasche stecken.</div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="setup-card">
+            <div class="setup-header" style="color:var(--apple-cyan);">
+              <span>⚡️</span> VERPFLEGUNG (GRAB &amp; GO)
+            </div>
+            <ul class="bullet-list">
+              <li class="bullet-item cyan">
+                <span class="dot">•</span>
+                <div><strong>Treibstoff:</strong> Genau 1× 500 ml Softflask Malto körpernah in der Weste (kühlt nicht aus).</div>
+              </li>
+              <li class="bullet-item cyan">
+                <span class="dot">•</span>
+                <div><strong>Stationen:</strong> An allen 4 Ladestationen nur im Gehen warmen Tee/Cola greifen (max. 10–15 s). Keine Stehpausen.</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Spalte Rechts: Key Metrics & Vertikaler Raceplan -->
+        <div class="split-right">
+          <!-- Compact Key Metrics 2-Zeilig -->
+          <div class="compact-metrics-grid">
+            <div class="compact-metric-stat">
+              <div class="compact-num" style="color:#FFF;">21.4</div>
+              <div class="compact-lbl">KM</div>
+            </div>
+            <div class="compact-metric-stat">
+              <div class="compact-num" style="color:var(--apple-orange);">+360</div>
+              <div class="compact-lbl">Hm</div>
+            </div>
+            <div class="compact-metric-stat">
+              <div class="compact-num" style="color:var(--apple-cyan);">09:50</div>
+              <div class="compact-lbl">Start Gr. 2</div>
+            </div>
+            <div class="compact-metric-stat">
+              <div class="compact-num" style="color:var(--apple-orange);">2:28</div>
+              <div class="compact-lbl">Zielzeit</div>
+            </div>
+            <div class="compact-metric-stat">
+              <div class="compact-num" style="color:var(--apple-yellow, #FFD60A);">3°C</div>
+              <div class="compact-lbl">Sonne</div>
+            </div>
+          </div>
+
+          <!-- RACEPLAN Vertikal -->
+          <div class="section-label">⚡️ RACEPLAN</div>
+          <div class="vertical-timeline">
+            <div class="vt-item" style="border-left: 3px solid var(--apple-cyan);">
+              <div class="vt-left">
+                <div class="vt-km">KM 0 – 4,5</div>
+                <div class="vt-pace">6:55–7:05</div>
+              </div>
+              <div class="vt-content">
+                Rhythmus finden. Kältephase (Handschuhe/Buff an). Puls diszipliniert unter 122 bpm halten.<br>
+                <span class="vt-vp-tag">⚡️ KM 4,5: Tee im Gehen</span>
+              </div>
+            </div>
+
+            <div class="vt-item" style="border-left: 3px solid var(--apple-orange);">
+              <div class="vt-left">
+                <div class="vt-km">KM 4,5 – 12</div>
+                <div class="vt-pace">Power-Hike</div>
+              </div>
+              <div class="vt-content">
+                Broderkonsberg &amp; Asberg. Steile Rampen zügig gehen (keine Azidose!). Eigene Malto-Flask trinken.<br>
+                <span class="vt-vp-tag">⚡️ KM 9 &amp; 12: Cola &amp; Banane</span>
+              </div>
+            </div>
+
+            <div class="vt-item" style="border-left: 3px solid var(--apple-cyan);">
+              <div class="vt-left">
+                <div class="vt-km">KM 12 – 16</div>
+                <div class="vt-pace">6:45–6:55</div>
+              </div>
+              <div class="vt-content">
+                Breite Waldautobahnen. Rhythmisches Rollenlassen bei Ø 126–130 bpm. Schritte kompakt halten.<br>
+                <span class="vt-vp-tag">⚡️ KM 16: Letzter Tee</span>
+              </div>
+            </div>
+
+            <div class="vt-item" style="border-left: 3px solid var(--apple-green, #30D158);">
+              <div class="vt-left">
+                <div class="vt-km">KM 16 – 21,4</div>
+                <div class="vt-pace">6:35–6:45</div>
+              </div>
+              <div class="vt-content">
+                Rollender Auslauf nach Aegidienberg. Alle Reserven mobilisieren. Zielkorridor 2:28 – 2:33 h finishen!<br>
+                <span class="vt-vp-tag" style="color:var(--apple-green, #30D158);">🏁 Bürgerhaus Ziel</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ========================================================
+       VARIANTE 3: BENTO MODULAR GRID
+       ======================================================== -->
+  <div id="v3" class="variant-pane">
+    <div class="cockpit-box">
+      <div class="ambient-glow"></div>
+
+      <div class="cockpit-title-row">
+        <h1 class="cockpit-title">Siebengebirgs-Halbmarathon</h1>
+        <div class="cockpit-actions">
+          <a href="https://siebengebirgsmarathon.net/" target="_blank" class="outline-pill orange">Ausschreibung ↗</a>
+          <a href="https://www.komoot.com/de-de/tour/3389646526" target="_blank" class="outline-pill cyan">Komoot Track ↗</a>
+        </div>
+      </div>
+
+      <!-- Bento Top Row: Karte 60% / Key Numbers 40% -->
+      <div class="bento-grid">
+        <div class="map-frame" style="margin-bottom:0; height:100%;">
+          <div class="map-black-pill">
+            <span class="dot"></span> Sonntag, 06. Dezember 2026 · Aegidienberg
+          </div>
+          <img src="assets/7ghm_route_map.jpg" alt="Karte" class="map-img" style="height:100%;">
+        </div>
+
+        <div class="bento-metrics-col">
+          <div class="bento-hero-tile">
+            <div>
+              <div class="metric-sub">Distanz &amp; Klettern</div>
+              <div style="display:flex; gap:16px; align-items:baseline; margin-top:4px;">
+                <span class="bento-hero-num" style="color:#FFF;">21.4</span><span style="font-size:14px; color:rgba(255,255,255,0.5);">KM</span>
+                <span class="bento-hero-num" style="color:var(--apple-orange);">+360</span><span style="font-size:14px; color:rgba(255,255,255,0.5);">HM</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bento-hero-tile" style="border-color:rgba(0,180,216,0.3); background:rgba(0,180,216,0.05);">
+            <div>
+              <div class="metric-sub" style="color:var(--apple-cyan);">Startzeit (Welle 2)</div>
+              <div class="bento-hero-num" style="color:var(--apple-cyan); margin-top:4px;">09:50</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="metric-sub" style="color:var(--apple-yellow, #FFD60A);">Wetter</div>
+              <div class="bento-hero-num" style="color:var(--apple-yellow, #FFD60A); margin-top:4px;">3°C</div>
+            </div>
+          </div>
+
+          <div class="bento-hero-tile" style="border-color:rgba(255,149,0,0.35); background:rgba(255,149,0,0.06);">
+            <div>
+              <div class="metric-sub" style="color:var(--apple-orange);">Zielzeit Korridor</div>
+              <div class="bento-hero-num" style="color:var(--apple-orange); margin-top:4px;">2:28 h</div>
+            </div>
+            <div style="font-size:11px; font-weight:800; color:rgba(255,255,255,0.45); text-align:right;">
+              Schnitt ~6:55/km
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RACEPLAN -->
+      <div class="section-label">⚡️ RACEPLAN</div>
+      <div class="raceplan-cards">
+        <div class="rp-card highlight-blue">
+          <div>
+            <div class="rp-km">KM 0 – 4,5</div>
+            <div class="rp-pace">6:55 – 7:05 /km</div>
+            <div class="rp-tactic">Rhythmus finden. Kältephase (Handschuhe/Buff). Puls unter 122 bpm halten.</div>
+          </div>
+          <div class="rp-vp">⚡️ KM 4,5: Tee im Gehen</div>
+        </div>
+
+        <div class="rp-card highlight-orange">
+          <div>
+            <div class="rp-km">KM 4,5 – 12,0</div>
+            <div class="rp-pace">Power-Hiking</div>
+            <div class="rp-tactic">Broderkonsberg &amp; Asberg. Steile Rampen gehen. Eigene Malto-Flask trinken.</div>
+          </div>
+          <div class="rp-vp">⚡️ KM 9 &amp; 12: Cola / Banane</div>
+        </div>
+
+        <div class="rp-card highlight-blue">
+          <div>
+            <div class="rp-km">KM 12,0 – 16,0</div>
+            <div class="rp-pace">6:45 – 6:55 /km</div>
+            <div class="rp-tactic">Waldautobahnen. Rhythmisches Rollenlassen bei Ø 126–130 bpm.</div>
+          </div>
+          <div class="rp-vp">⚡️ KM 16: Letzter Tee</div>
+        </div>
+
+        <div class="rp-card highlight-green">
+          <div>
+            <div class="rp-km">KM 16,0 – 21,4</div>
+            <div class="rp-pace">6:35 – 6:45 /km</div>
+            <div class="rp-tactic">Rollender Auslauf nach Aegidienberg. Alle Reserven mobilisieren. 2:28 h finishen!</div>
+          </div>
+          <div class="rp-vp" style="color:var(--apple-green, #30D158);">🏁 Ziel: Bürgerhaus</div>
+        </div>
+      </div>
+
+      <!-- Setup Bullets -->
+      <div class="setup-grid">
+        <div class="setup-card">
+          <div class="setup-header" style="color:var(--apple-yellow, #FFD60A);">
+            <span>🌦</span> WETTER-SETUP: 3 °C &amp; SONNE
+          </div>
+          <ul class="bullet-list">
+            <li class="bullet-item">
+              <span class="dot">•</span>
+              <div><strong>Kleidung:</strong> Dünnes Longsleeve + Windweste (keine dicke Winterjacke, Hitzestau vermeiden).</div>
+            </li>
+            <li class="bullet-item">
+              <span class="dot">•</span>
+              <div><strong>Peripherie:</strong> Dünnhandschuhe und Buff für die ersten 20 min, danach bei Betriebstemperatur in die Westentasche stecken.</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="setup-card">
+          <div class="setup-header" style="color:var(--apple-cyan);">
+            <span>⚡️</span> VERPFLEGUNG: GRAB &amp; GO
+          </div>
+          <ul class="bullet-list">
+            <li class="bullet-item cyan">
+              <span class="dot">•</span>
+              <div><strong>Treibstoff:</strong> Genau 1× 500 ml Softflask Malto körpernah in der Weste (kühlt nicht aus).</div>
+            </li>
+            <li class="bullet-item cyan">
+              <span class="dot">•</span>
+              <div><strong>Stationen:</strong> An allen 4 Ladestationen nur im Gehen warmen Tee/Cola greifen (max. 10–15 s). Keine Stehpausen.</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ========================================================
+       VARIANTE 4: MARSCHTABELLE (DATA MATRIX)
+       ======================================================== -->
+  <div id="v4" class="variant-pane">
+    <div class="cockpit-box">
+      <div class="ambient-glow"></div>
+
+      <div class="cockpit-title-row">
+        <h1 class="cockpit-title">Siebengebirgs-Halbmarathon</h1>
+        <div class="cockpit-actions">
+          <a href="https://siebengebirgsmarathon.net/" target="_blank" class="outline-pill orange">Ausschreibung ↗</a>
+          <a href="https://www.komoot.com/de-de/tour/3389646526" target="_blank" class="outline-pill cyan">Komoot Track ↗</a>
+        </div>
+      </div>
+
+      <div class="metrics-bar-5">
+        <div class="metric-cell">
+          <div class="metric-num" style="color:#FFF;">21.4</div>
+          <div class="metric-sub">Kilometer</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num" style="color:var(--apple-orange);">+360</div>
+          <div class="metric-sub">Höhenmeter</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num" style="color:var(--apple-cyan);">09:50</div>
+          <div class="metric-sub">Start Gruppe 2</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num" style="color:var(--apple-orange);">2:28</div>
+          <div class="metric-sub">Zielzeit (h)</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num" style="color:var(--apple-yellow, #FFD60A);">3°C</div>
+          <div class="metric-sub">Sonne</div>
+        </div>
+      </div>
+
+      <div class="map-frame">
+        <div class="map-black-pill">
+          <span class="dot"></span> Sonntag, 06. Dezember 2026 · Aegidienberg
+        </div>
+        <img src="assets/7ghm_route_map.jpg" alt="Karte" class="map-img">
+      </div>
+
+      <!-- RACEPLAN als technische Marschtabelle -->
+      <div class="section-label">⚡️ RACEPLAN · MARSCHTABELLE</div>
+      <table class="marsch-table">
+        <thead>
+          <tr>
+            <th>Abschnitt</th>
+            <th>Soll-Pace</th>
+            <th>Taktik &amp; HF-Deckel</th>
+            <th>Verpflegung (Grab &amp; Go)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="marsch-km">KM 0 – 4,5</td>
+            <td class="marsch-pace">6:55 – 7:05 /km</td>
+            <td>Rhythmus finden. Kältephase (Handschuhe/Buff an). Diszipliniert unter 122 bpm bleiben.</td>
+            <td style="color:var(--apple-cyan);">⚡️ KM 4,5: Tee im Gehen</td>
+          </tr>
+          <tr>
+            <td class="marsch-km">KM 4,5 – 12,0</td>
+            <td class="marsch-pace" style="color:var(--apple-orange);">Power-Hiking</td>
+            <td>Broderkonsberg &amp; Asberg. Steile Rampen zügig gehen (Azidose vermeiden!).</td>
+            <td style="color:var(--apple-orange);">⚡️ KM 9 &amp; 12: Cola &amp; Banane + Malto</td>
+          </tr>
+          <tr>
+            <td class="marsch-km">KM 12,0 – 16,0</td>
+            <td class="marsch-pace">6:45 – 6:55 /km</td>
+            <td>Breite Waldautobahnen. Rhythmisches Rollenlassen bei Ø 126–130 bpm.</td>
+            <td style="color:var(--apple-cyan);">⚡️ KM 16,0: Letzter Tee</td>
+          </tr>
+          <tr>
+            <td class="marsch-km">KM 16,0 – 21,4</td>
+            <td class="marsch-pace" style="color:var(--apple-green, #30D158);">6:35 – 6:45 /km</td>
+            <td>Rollender Auslauf nach Aegidienberg. Alle Reserven mobilisieren. Ziel 2:28 h finishen!</td>
+            <td style="color:var(--apple-green, #30D158);">🏁 Ziel Bürgerhaus</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Setup Bullets -->
+      <div class="setup-grid">
+        <div class="setup-card">
+          <div class="setup-header" style="color:var(--apple-yellow, #FFD60A);">
+            <span>🌦</span> WETTER-SETUP: 3 °C &amp; SONNE
+          </div>
+          <ul class="bullet-list">
+            <li class="bullet-item">
+              <span class="dot">•</span>
+              <div><strong>Kleidung:</strong> Dünnes Longsleeve + Windweste (keine dicke Winterjacke, Hitzestau vermeiden).</div>
+            </li>
+            <li class="bullet-item">
+              <span class="dot">•</span>
+              <div><strong>Peripherie:</strong> Dünnhandschuhe und Buff für die ersten 20 min, danach bei Betriebstemperatur in die Westentasche stecken.</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="setup-card">
+          <div class="setup-header" style="color:var(--apple-cyan);">
+            <span>⚡️</span> VERPFLEGUNG: GRAB &amp; GO
+          </div>
+          <ul class="bullet-list">
+            <li class="bullet-item cyan">
+              <span class="dot">•</span>
+              <div><strong>Treibstoff:</strong> Genau 1× 500 ml Softflask Malto körpernah in der Weste (kühlt nicht aus).</div>
+            </li>
+            <li class="bullet-item cyan">
+              <span class="dot">•</span>
+              <div><strong>Stationen:</strong> An allen 4 Ladestationen nur im Gehen warmen Tee/Cola greifen (max. 10–15 s). Keine Stehpausen.</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ========================================================
+       VARIANTE 5: COMMAND STAGE (HERO HUD)
+       ======================================================== -->
+  <div id="v5" class="variant-pane">
+    <div class="cockpit-box">
+      <div class="ambient-glow"></div>
+
+      <!-- Hero Header Box mit 5 Riesen-Metrics integriert -->
+      <div class="stage-hero">
+        <div class="stage-hero-head">
+          <h1 class="cockpit-title" style="font-size:28px;">Siebengebirgs-Halbmarathon</h1>
+          <div class="cockpit-actions">
+            <a href="https://siebengebirgsmarathon.net/" target="_blank" class="outline-pill orange">Ausschreibung ↗</a>
+            <a href="https://www.komoot.com/de-de/tour/3389646526" target="_blank" class="outline-pill cyan">Komoot Track ↗</a>
+          </div>
+        </div>
+
+        <div class="stage-hero-metrics">
+          <div class="metric-cell">
+            <div class="metric-num" style="color:#FFF;">21.4</div>
+            <div class="metric-sub">Kilometer</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-num" style="color:var(--apple-orange);">+360</div>
+            <div class="metric-sub">Höhenmeter</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-num" style="color:var(--apple-cyan);">09:50</div>
+            <div class="metric-sub">Start Gruppe 2</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-num" style="color:var(--apple-orange);">2:28</div>
+            <div class="metric-sub">Zielzeit (h)</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-num" style="color:var(--apple-yellow, #FFD60A);">3°C</div>
+            <div class="metric-sub">Sonne</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Karte mit schwarzer Pill -->
+      <div class="map-frame">
+        <div class="map-black-pill">
+          <span class="dot"></span> Sonntag, 06. Dezember 2026 · Aegidienberg
+        </div>
+        <img src="assets/7ghm_route_map.jpg" alt="Karte" class="map-img">
+      </div>
+
+      <!-- RACEPLAN -->
+      <div class="section-label">⚡️ RACEPLAN</div>
+      <div class="raceplan-cards">
+        <div class="rp-card highlight-blue">
+          <div>
+            <div class="rp-km">KM 0 – 4,5</div>
+            <div class="rp-pace">6:55 – 7:05 /km</div>
+            <div class="rp-tactic">Rhythmus finden. Kältephase mit Handschuhen/Buff. Puls strikt &lt; 122 bpm.</div>
+          </div>
+          <div class="rp-vp">⚡️ KM 4,5: Tee im Gehen</div>
+        </div>
+
+        <div class="rp-card highlight-orange">
+          <div>
+            <div class="rp-km">KM 4,5 – 12,0</div>
+            <div class="rp-pace">Power-Hiking</div>
+            <div class="rp-tactic">Broderkonsberg &amp; Asberg. Steile Rampen zügig gehen. Eigene Malto-Flask.</div>
+          </div>
+          <div class="rp-vp">⚡️ KM 9 &amp; 12: Cola / Banane</div>
+        </div>
+
+        <div class="rp-card highlight-blue">
+          <div>
+            <div class="rp-km">KM 12,0 – 16,0</div>
+            <div class="rp-pace">6:45 – 6:55 /km</div>
+            <div class="rp-tactic">Breite Waldautobahnen. Rollenlassen bei Ø 126–130 bpm. Kompakter Schritt.</div>
+          </div>
+          <div class="rp-vp">⚡️ KM 16: Letzter Tee</div>
+        </div>
+
+        <div class="rp-card highlight-green">
+          <div>
+            <div class="rp-km">KM 16,0 – 21,4</div>
+            <div class="rp-pace">6:35 – 6:45 /km</div>
+            <div class="rp-tactic">Rollender Auslauf. Reserven abrufen. Zielkorridor 2:28 – 2:33 h finishen!</div>
+          </div>
+          <div class="rp-vp" style="color:var(--apple-green, #30D158);">🏁 Ziel: Bürgerhaus</div>
+        </div>
+      </div>
+
+      <!-- Setup Bullets -->
+      <div class="setup-grid">
+        <div class="setup-card">
+          <div class="setup-header" style="color:var(--apple-yellow, #FFD60A);">
+            <span>🌦</span> WETTER-SETUP: 3 °C &amp; SONNE
+          </div>
+          <ul class="bullet-list">
+            <li class="bullet-item">
+              <span class="dot">•</span>
+              <div><strong>Kleidung:</strong> Dünnes Longsleeve + Windweste (keine dicke Winterjacke, Hitzestau vermeiden).</div>
+            </li>
+            <li class="bullet-item">
+              <span class="dot">•</span>
+              <div><strong>Peripherie:</strong> Dünnhandschuhe und Buff für die ersten 20 min, danach bei Betriebstemperatur in die Westentasche stecken.</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="setup-card">
+          <div class="setup-header" style="color:var(--apple-cyan);">
+            <span>⚡️</span> VERPFLEGUNG: GRAB &amp; GO
+          </div>
+          <ul class="bullet-list">
+            <li class="bullet-item cyan">
+              <span class="dot">•</span>
+              <div><strong>Treibstoff:</strong> Genau 1× 500 ml Softflask Malto körpernah in der Weste (kühlt nicht aus).</div>
+            </li>
+            <li class="bullet-item cyan">
+              <span class="dot">•</span>
+              <div><strong>Stationen:</strong> An allen 4 Ladestationen nur im Gehen warmen Tee/Cola greifen (max. 10–15 s). Keine Stehpausen.</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function switchVariant(id) {
+      document.querySelectorAll('.variant-pane').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.variant-btn').forEach(el => el.classList.remove('active'));
+      
+      const targetPane = document.getElementById(id);
+      if (targetPane) targetPane.classList.add('active');
+
+      const clickedBtn = Array.from(document.querySelectorAll('.variant-btn')).find(b => b.getAttribute('onclick').includes(id));
+      if (clickedBtn) clickedBtn.classList.add('active');
+      
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
 
 </body>
 </html>
