@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="tokens.css?v=12.29">
-  <link rel="stylesheet" href="styles.css?v=12.30">
+  <link rel="stylesheet" href="styles.css?v=12.31">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -1609,18 +1609,6 @@
       display: flex;
       flex-direction: column;
       gap: 0.75rem;
-    }
-    .race-drawer.showcase-mode {
-      background: transparent !important;
-      border: none !important;
-      box-shadow: none !important;
-      padding: 0 !important;
-      max-width: 1040px !important;
-      width: min(1040px, 95vw) !important;
-      max-height: 94vh !important;
-      overflow: visible !important;
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
     }
 
     .cockpit-col-roadbook {
@@ -4498,49 +4486,45 @@
       let contentHtml = '';
 
       if (b.useCockpit) {
-        if (drawer) drawer.classList.add('showcase-mode');
-        if (topBarEl) topBarEl.style.display = 'none';
+        if (topBarEl) topBarEl.style.display = 'flex';
+        document.getElementById('drawerTitle').innerText = b.title || '';
         if (metaEl) metaEl.style.display = 'none';
 
+        if (orgLinkEl) {
+          if (b.organizerUrl) {
+            orgLinkEl.href = b.organizerUrl;
+            orgLinkEl.innerText = b.organizerLabel || 'Ausschreibung ↗';
+            orgLinkEl.style.display = 'inline-flex';
+          } else {
+            orgLinkEl.style.display = 'none';
+          }
+        }
+        if (routeLinkEl) {
+          routeLinkEl.style.display = 'none';
+        }
+
         contentHtml = `
-          <!-- Single macOS Window (Kein doppelter Rahmen) -->
-          <div class="macos-window">
-            <!-- macOS Titlebar -->
-            <div class="macos-titlebar">
-              <div class="macos-traffic-lights">
-                <span class="macos-dot red" onclick="closeRaceDrawer()" title="Schließen"></span>
-                <span class="macos-dot yellow"></span>
-                <span class="macos-dot green"></span>
-              </div>
-              <div class="macos-window-title">${b.title}</div>
-              <div class="macos-actions">
-                ${b.organizerUrl ? `
-                  <a href="${b.organizerUrl}" target="_blank" rel="noopener noreferrer" class="macos-pill-action">
-                    ${b.organizerLabel || 'Ausschreibung ↗'}
-                  </a>
-                ` : ''}
-                <button class="race-drawer-close" onclick="closeRaceDrawer()" aria-label="Schließen" style="width:26px; height:26px; min-width:26px; min-height:26px; font-size:12px;">✕</button>
-              </div>
-            </div>
-
-            <!-- VIEW 1: MAP & PROFILE (Streckenverlauf & Höhenprofil) -->
-            <div class="macos-tab-view view-map active">
-              ${b.metrics ? `
-                <div class="metrics-bar-5">
-                  ${b.metrics.map(m => `
-                    <div class="metric-cell">
-                      <div class="metric-num">${m.val}</div>
-                      <div class="metric-sub">${m.lbl}</div>
-                    </div>
-                  `).join('')}
+          <!-- 5 Key Metrics (Fixed at Top) -->
+          ${b.metrics ? `
+            <div class="metrics-bar-5">
+              ${b.metrics.map(m => `
+                <div class="metric-cell">
+                  <div class="metric-num">${m.val}</div>
+                  <div class="metric-sub">${m.lbl}</div>
                 </div>
-              ` : ''}
+              `).join('')}
+            </div>
+          ` : ''}
 
+          <!-- Tab Viewport (Fixed Height: Zero jumping) -->
+          <div class="briefing-tab-viewport">
+            <!-- VIEW 1: MAP & PROFILE -->
+            <div class="briefing-tab-view view-map active">
               ${b.mapImg ? `
                 <div class="map-frame" style="margin-bottom:0;">
                   ${(b.komootUrl || b.routeUrl) ? `
                     <a href="${b.komootUrl || b.routeUrl}" target="_blank" rel="noopener noreferrer" class="map-komoot-overlay">
-                      ${b.routeLabel || 'Strecken-Route ↗'}
+                      ${b.routeLabel || 'Komoot Tour ↗'}
                     </a>
                   ` : ''}
                   <img src="${b.mapImg}" alt="${b.title} Streckenkarte &amp; Höhenprofil" class="map-img">
@@ -4549,8 +4533,8 @@
             </div>
 
             <!-- VIEW 2: MARSCHTABELLE & TAKTIK -->
-            <div class="macos-tab-view view-roadbook">
-              <div class="section-label" style="margin-bottom:14px;">
+            <div class="briefing-tab-view view-roadbook">
+              <div class="section-label" style="margin-bottom:12px;">
                 <span>RACEPLAN · ROADBOOK</span>
                 <span class="section-badge">Timeline Roadbook</span>
               </div>
@@ -4571,7 +4555,7 @@
             </div>
 
             <!-- VIEW 3: AUSRÜSTUNG & GRAB & GO -->
-            <div class="macos-tab-view view-gear">
+            <div class="briefing-tab-view view-gear">
               <div class="setup-grid" style="margin-bottom:0;">
                 ${b.weatherSetup ? `
                   <div class="setup-card">
@@ -4601,13 +4585,13 @@
                 ` : ''}
               </div>
             </div>
+          </div>
 
-            <!-- Integrierte Apple Segmented Navigation am unteren Fensterrand -->
-            <div class="apple-showcase-nav">
-              <button class="apple-showcase-tab active" onclick="switchAppleTab(this, 'map')">1. Streckenverlauf &amp; Höhenprofil</button>
-              <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'roadbook')">2. Marschtabelle &amp; Taktik</button>
-              <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'gear')">3. Ausrüstung &amp; Grab &amp; Go</button>
-            </div>
+          <!-- Integrierte Apple Segmented Navigation am unteren Rand -->
+          <div class="apple-showcase-nav">
+            <button class="apple-showcase-tab active" onclick="switchAppleTab(this, 'map')">1. Streckenverlauf &amp; Höhenprofil</button>
+            <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'roadbook')">2. Marschtabelle &amp; Taktik</button>
+            <button class="apple-showcase-tab" onclick="switchAppleTab(this, 'gear')">3. Ausrüstung &amp; Grab &amp; Go</button>
           </div>
         `;
       } else {
@@ -4740,12 +4724,12 @@
     }
 
     function switchAppleTab(btn, viewName) {
-      const parentWrap = btn.closest('.macos-window');
+      const parentWrap = btn.closest('#drawerContent') || btn.closest('.race-drawer') || document;
       if (parentWrap) {
         parentWrap.querySelectorAll('.apple-showcase-tab').forEach(el => el.classList.remove('active'));
         btn.classList.add('active');
 
-        parentWrap.querySelectorAll('.macos-tab-view').forEach(v => v.classList.remove('active'));
+        parentWrap.querySelectorAll('.briefing-tab-view').forEach(v => v.classList.remove('active'));
         const targetView = parentWrap.querySelector(`.view-${viewName}`);
         if (targetView) targetView.classList.add('active');
       }
