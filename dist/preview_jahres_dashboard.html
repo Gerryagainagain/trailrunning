@@ -3364,29 +3364,59 @@
       },
       drachenlauf: {
         title: 'Drachenlauf Siebengebirge',
-        subtitle: 'Sonntag, 24. Oktober 2027 · Königswinter',
-        targetPill: '[HYPOTHESE – Abstimmung offen] · 1.250 Hm',
+        subtitle: 'Sonntag, 24. Oktober 2027 · Königswinter / Thomasberg',
+        targetPill: '[HYPOTHESE – Abstimmung offen] · 1.050–1.250 Hm',
         organizerUrl: 'https://www.drachenlauf.net/',
-        organizerLabel: 'Ausschreibung ↗',
+        organizerLabel: 'Offizielle Website ↗',
         routeUrl: 'https://www.komoot.com/de-de/tour/1882550924?share_token=aKlmkGGP9QBKIGBYNofjmXhqYJ5YwPvvoWl2QgWkmoCSU36YTz&ref=wtd&t_s=referral&t_cid=route_share&t_ref_username=5238953605179',
-        routeLabel: 'Komoot-Route ↗',
-        sections: [
+        routeLabel: 'Komoot Track ↗',
+        useCockpit: true,
+        metrics: [
+          { val: '26.0', lbl: 'Kilometer' },
+          { val: '+1050', lbl: 'Höhenmeter D+' },
+          { val: '10:30', lbl: 'Start Thomasberg' },
+          { val: '3:15', lbl: 'Zielzeit (h) [Hyp.]' },
+          { val: '10°C', lbl: 'Herbst' }
+        ],
+        mapImg: 'assets/drachenlauf_route_map.jpg',
+        komootUrl: 'https://www.komoot.com/de-de/tour/1882550924?share_token=aKlmkGGP9QBKIGBYNofjmXhqYJ5YwPvvoWl2QgWkmoCSU36YTz&ref=wtd&t_s=referral&t_cid=route_share&t_ref_username=5238953605179',
+        roadbook: [
           {
-            title: 'Zielzeit & Rennkorridor',
-            type: 'text',
-            text: '<b>[HYPOTHESE – Abstimmung im Spätsommer 2027]</b><br><span style="font-size:0.80rem; opacity:0.85; display:inline-block; margin-top:4px;">Konkrete Durchgangszeiten und HF-Zonen werden anhand der Trainingsdaten der Kampagne 2027 kalibriert.</span>'
+            km: 'KM 0 – 6,5',
+            tactic: 'Start Thomasberg, Anstieg Petersberg (331 m) & Nonnenstromberg. Zügiges Einrollen, an den ersten Stufen diszipliniert unter 122 bpm bleiben.',
+            vp: 'VP 1 (KM 6,5): Wasser & Tee'
           },
           {
-            title: 'Pacing & Herzfrequenz',
-            type: 'text',
-            text: '[HYPOTHESE] Power-Hiking an Anstiegen, Kräfte schonen bis Drachenfels/Petersberg. Genaue Zonenabstimmung erfolgt vor dem Rennen.'
+            km: 'KM 6,5 – 13,0',
+            tactic: 'Kleiner & Großer Ölberg (460 m Peak, steilste Rampe!). Kompromissloses Power-Hiking, Azidose vermeiden, kontrollierter Downhill ins Nachtigallental.',
+            vp: 'VP 2 (KM 13,0): Malto & Banane'
           },
           {
-            title: 'Verpflegung & Versorgung',
-            type: 'text',
-            text: '2 × 500 ml Malto · 6 Strecken-VPs (Bananen ab KM 11, Cola).'
+            km: 'KM 13,0 – 19,5',
+            tactic: 'Rhöndorf-Schleife, Poßberg (375 m) & Lohrberg. Zickzack-Trails, wechselnder Belag, Rollphasen bei Ø 125–128 bpm nutzen.',
+            vp: 'VP 3 (KM 19,5): Cola & Tee'
+          },
+          {
+            km: 'KM 19,5 – 26,0',
+            tactic: 'Schmitzbruch, Wolkenburg (324 m) & finaler Gegenanstieg zur Geisberg/Drachenfels-Flanke. Alle Körner mobilisieren, Finish zum Ziel!',
+            vp: 'Ziel Thomasberg',
+            isFinish: true
           }
-        ]
+        ],
+        weatherSetup: {
+          title: 'WETTER-SETUP · HERBST IM SIEBENGEBIRGE (CA. 10 °C)',
+          bullets: [
+            { label: 'Kleidung', text: 'Langarm-Funktionsshirt oder Kurzarm + Armlinge, Windweste für exponierte Höhenzüge (Ölberg/Petersberg).' },
+            { label: 'Schuhwerk', text: 'Ausgeprägtes Stollenprofil für feuchte Basalt- und Schiefersteige sowie nasse Laub-Downhills.' }
+          ]
+        },
+        nutritionSetup: {
+          title: 'VERPFLEGUNG · GRAB & GO (26,0 KM)',
+          bullets: [
+            { label: 'Treibstoff', text: '2× 500 ml Softflasks mit Malto-Lösung körpernah in der Weste (ausreichend für 26 km).' },
+            { label: 'Stationen', text: 'An allen Strecken-VPs (KM 6,5 / 13 / 19,5) im Gehen warmen Tee/Cola greifen. Keine Stehpausen.' }
+          ]
+        }
       }
     };
 
