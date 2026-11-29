@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Race Briefing — 5 Desktop Layouts</title>
+  <link rel="stylesheet" href="tokens.css?v=12.21">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0B0B10;
+      color: #FFFFFF;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      padding: 30px 20px 80px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Top Selector Bar */
+    .selector-bar {
+      position: sticky;
+      top: 15px;
+      z-index: 100;
+      background: rgba(22, 22, 30, 0.90);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 6px;
+      display: flex;
+      gap: 6px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+      margin-bottom: 35px;
+    }
+    .layout-btn {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.65);
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .layout-btn:hover {
+      color: #FFF;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .layout-btn.active {
+      background: var(--apple-cyan, #00B4D8);
+      color: #000;
+      box-shadow: 0 2px 10px rgba(0, 180, 216, 0.35);
+    }
+
+    .layout-container {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .layout-view {
+      display: none;
+      width: 100%;
+      animation: fadeIn 0.25s ease-out;
+    }
+    .layout-view.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .concept-meta {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .concept-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--apple-orange, #FF9500);
+      margin-bottom: 6px;
+    }
+    .concept-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+    .concept-desc {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.6);
+      margin-top: 4px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Common Card Styles */
+    .bento-card {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 20px;
+      backdrop-filter: blur(20px);
+    }
+    .card-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--apple-cyan, #00B4D8);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .outline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .outline-pill.orange {
+      background: rgba(255, 149, 0, 0.12);
+      border: 1px solid rgba(255, 149, 0, 0.35);
+      color: var(--apple-orange, #FF9500);
+    }
+    .outline-pill.cyan {
+      background: rgba(0, 180, 216, 0.12);
+      border: 1px solid rgba(0, 180, 216, 0.35);
+      color: var(--apple-cyan, #00B4D8);
+    }
+    .outline-pill:hover {
+      filter: brightness(1.2);
+      transform: translateY(-1px);
+    }
+
+    /* =========================================================
+       LAYOUT 1: 2-SPALTEN BENTO SHEET (820px)
+       ========================================================= */
+    .sheet-wrapper-1 {
+      max-width: 840px;
+      margin: 0 auto;
+      background: #181922;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+    }
+    .header-1 {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .header-1-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+    .header-1-sub {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.6);
+      margin-top: 4px;
+    }
+    .header-1-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .bento-grid-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .metric-mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .metric-box {
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .metric-box-lbl {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.5);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .metric-box-val {
+      font-size: 14px;
+      font-weight: 800;
+      color: #FFF;
+      margin-top: 2px;
+    }
+
+    /* =========================================================
+       LAYOUT 2: MARSCHTABELLE & FLOW (840px)
+       ========================================================= */
+    .sheet-wrapper-2 {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #181922;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+    }
+    .flow-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      margin: 28px 0 32px;
+      padding: 0 10px;
+    }
+    .flow-track {
+      position: absolute;
+      left: 30px;
+      right: 30px;
+      top: 18px;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.12);
+      z-index: 1;
+    }
+    .flow-step {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .flow-node {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #1E202C;
+      border: 2px solid var(--apple-cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #FFF;
+      box-shadow: 0 0 12px rgba(0, 180, 216, 0.4);
+    }
+    .flow-node.finish {
+      border-color: var(--apple-orange);
+      box-shadow: 0 0 12px rgba(255, 149, 0, 0.5);
+    }
+    .flow-title {
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+    .flow-sub {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.5);
+      margin-top: 2px;
+      max-width: 110px;
+    }
+
+    /* =========================================================
+       LAYOUT 3: SEGMENTED TABS (740px)
+       ========================================================= */
+    .sheet-wrapper-3 {
+      max-width: 760px;
+      margin: 0 auto;
+      background: #181922;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+    }
+    .tab-pills-bar {
+      display: flex;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 24px;
+      gap: 4px;
+    }
+    .tab-pill-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.65);
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-pill-btn.active {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFF;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+    .tab-pane-view {
+      display: none;
+    }
+    .tab-pane-view.active {
+      display: block;
+    }
+
+    /* =========================================================
+       LAYOUT 4: SPLIT-VIEW RACE STAGE (920px 40:60)
+       ========================================================= */
+    .sheet-wrapper-4 {
+      max-width: 940px;
+      margin: 0 auto;
+      background: #181922;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+    }
+    .split-layout-4 {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+    }
+    .profile-sidebar {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* =========================================================
+       LAYOUT 5: MINIMALIST HUD CARD (700px)
+       ========================================================= */
+    .sheet-wrapper-5 {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #13141B;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 20px;
+      padding: 36px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+    }
+    .hud-hero-strip {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+    }
+    .hud-stat {
+      text-align: left;
+    }
+    .hud-stat-num {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      font-family: var(--font-display, inherit);
+    }
+    .hud-stat-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.45);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 2px;
+    }
+    .hud-row {
+      display: flex;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      gap: 20px;
+    }
+    .hud-row-lbl {
+      width: 140px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--apple-cyan);
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+    .hud-row-val {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.4;
+    }
+    .check-bullet {
+      color: var(--apple-cyan);
+      font-weight: 800;
+    }
+    .vp-table-mini {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-top: 6px;
+    }
+    .vp-table-mini th {
+      text-align: left;
+      color: rgba(255, 255, 255, 0.4);
+      padding: 4px 6px;
+      font-size: 10px;
+      text-transform: uppercase;
+    }
+    .vp-table-mini td {
+      padding: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      color: rgba(255, 255, 255, 0.85);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Layout Switcher -->
+  <div class="selector-bar">
+    <button class="layout-btn active" onclick="showLayout(1)">1. 2-Spalten Bento (820px)</button>
+    <button class="layout-btn" onclick="showLayout(2)">2. Marschtabelle & Flow</button>
+    <button class="layout-btn" onclick="showLayout(3)">3. Segmented Tabs (740px)</button>
+    <button class="layout-btn" onclick="showLayout(4)">4. Split-Cockpit (920px)</button>
+    <button class="layout-btn" onclick="showLayout(5)">5. Minimalist HUD (700px)</button>
+  </div>
+
+  <div class="layout-container">
+
+    <!-- =========================================================================
+         LAYOUT 1: 2-SPALTEN BENTO SHEET (820px)
+         ========================================================================= -->
+    <div id="layout-1" class="layout-view active">
+      <div class="concept-meta">
+        <span class="concept-tag">Layout 1 · Chef-Designer Empfehlung</span>
+        <h2 class="concept-title">Zentriertes 2-Spalten Bento-Sheet (820 px)</h2>
+        <p class="concept-desc">Modulare Kacheln nutzen die Desktop-Breite perfekt aus. Null Quetschung, klare Trennung von Vorstart-Logistik und Renntaktik.</p>
+      </div>
+
+      <div class="sheet-wrapper-1">
+        <div class="header-1">
+          <div>
+            <div style="color:var(--apple-orange); font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px;">
+              Sonntag, 06. Dezember 2026 · Aegidienberg
+            </div>
+            <h1 class="header-1-title">Siebengebirgs-Halbmarathon</h1>
+            <div class="header-1-sub">21,4 km · +360 Hm · Startgruppe 2</div>
+          </div>
+          <div class="header-1-actions">
+            <span class="outline-pill orange">Zielkorridor 2:28–2:33 h</span>
+            <a href="https://siebengebirgsmarathon.net/" target="_blank" class="outline-pill cyan">Ausschreibung ↗</a>
+            <a href="https://www.komoot.com/de-de/tour/3389646526" target="_blank" class="outline-pill cyan">Komoot ↗</a>
+          </div>
+        </div>
+
+        <div class="bento-grid-2x2">
+          <!-- Kachel 1: Eckdaten & Logistik -->
+          <div class="bento-card">
+            <div class="card-label">📍 Eckdaten & Logistik</div>
+            <div class="metric-mini-grid">
+              <div class="metric-box">
+                <div class="metric-box-lbl">Startzeit</div>
+                <div class="metric-box-val" style="color:var(--apple-cyan);">09:50 Uhr</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-box-lbl">Startgruppe</div>
+                <div class="metric-box-val">Gruppe 2 (&gt; 2h)</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-box-lbl">Startort</div>
+                <div class="metric-box-val">Bürgerhaus Aegidienberg</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-box-lbl">Untergrund</div>
+                <div class="metric-box-val">Rollende Waldwege</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kachel 2: Wetter & Witterungs-Setup -->
+          <div class="bento-card">
+            <div class="card-label">🌦 3 °C & Sonne · Ausrüstung</div>
+            <ul class="check-list">
+              <li><span class="check-bullet">•</span> <b>Klima:</b> Trocken, ca. 3 °C mit Sonne (physiologische Bestbedingungen, kaum Schweißverlust).</li>
+              <li><span class="check-bullet">•</span> <b>Oberkörper:</b> Dünnes Longsleeve + Windweste (keine dicke Jacke, Hitzestau vermeiden).</li>
+              <li><span class="check-bullet">•</span> <b>Peripherie (erste 20 min):</b> Dünnhandschuhe &amp; Buff. Nach 4 km bei Betriebstemperatur in die Westentasche stecken.</li>
+            </ul>
+          </div>
+
+          <!-- Kachel 3: Pacing & Renntaktik -->
+          <div class="bento-card">
+            <div class="card-label" style="color:var(--apple-orange);">⏱ Pacing &amp; Renntaktik</div>
+            <ul class="check-list">
+              <li><span class="check-bullet" style="color:var(--apple-orange);">•</span> <b>Ziel-Pace:</b> Schnitt <b>6:55 – 7:10 min/km</b> (Zielkorridor 2:28 – 2:33 h).</li>
+              <li><span class="check-bullet" style="color:var(--apple-orange);">•</span> <b>Steigungen:</b> Konsequentes Power-Hiking bei steilen Rampen. HF-Peaks unter Kontrolle halten (keine Laktat-Azidose).</li>
+              <li><span class="check-bullet" style="color:var(--apple-orange);">•</span> <b>Downhills &amp; Flach:</b> Rhythmisches Rollenlassen auf breiten Forstwegen bei Ø 125–130 bpm.</li>
+            </ul>
+          </div>
+
+          <!-- Kachel 4: Verpflegung & VPs -->
+          <div class="bento-card">
+            <div class="card-label">⚡️ Ladestationen &amp; Grab &amp; Go</div>
+            <ul class="check-list" style="margin-bottom:12px;">
+              <li><span class="check-bullet">•</span> <b>Treibstoff:</b> Genau <b>1× 500 ml Softflask Malto</b> körpernah in der Weste (kühlt nicht aus).</li>
+              <li><span class="check-bullet">•</span> <b>Taktik:</b> Keine Stehpausen. An den 4 Stationen nur im Gehen warmen Tee greifen (10–15 s).</li>
+            </ul>
+            <table class="vp-table-mini">
+              <thead><tr><th>Station</th><th>Angebot</th></tr></thead>
+              <tbody>
+                <tr><td>KM 4,5</td><td>Wasser, warmer Tee</td></tr>
+                <tr><td>KM 9,0 &amp; 12,0</td><td>Wasser, Tee, Cola, Bananen</td></tr>
+                <tr><td>KM 16,0</td><td>Letzte Station vor dem Ziel</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================================
+         LAYOUT 2: MARSCHTABELLE & FLOW (840px)
+         ========================================================================= -->
+    <div id="layout-2" class="layout-view">
+      <div class="concept-meta">
+        <span class="concept-tag">Layout 2 · Prozess- &amp; Streckenorientiert</span>
+        <h2 class="concept-title">Die Chronologische Marschtabelle (840 px)</h2>
+        <p class="concept-desc">Führt den Athleten Schritt für Schritt von KM 0 bis KM 21,4 durch den Rennverlauf mit visueller Zeitachse.</p>
+      </div>
+
+      <div class="sheet-wrapper-2">
+        <div class="header-1" style="margin-bottom:10px;">
+          <div>
+            <h1 class="header-1-title">Siebengebirgs-Halbmarathon · Roadbook</h1>
+            <div class="header-1-sub">Sonntag 06.12. · Zielkorridor 2:28–2:33 h · Aegidienberg</div>
+          </div>
+          <div class="header-1-actions">
+            <a href="https://siebengebirgsmarathon.net/" target="_blank" class="outline-pill orange">Ausschreibung ↗</a>
+            <a href="https://www.komoot.com/de-de/tour/3389646526" target="_blank" class="outline-pill cyan">Komoot ↗</a>
+          </div>
+        </div>
+
+        <!-- Flow Bar -->
+        <div class="flow-bar">
+          <div class="flow-track"></div>
+          <div class="flow-step">
+            <div class="flow-node">09:50</div>
+            <div class="flow-title">Start</div>
+            <div class="flow-sub">Gruppe 2 · Bürgerhaus</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-node">4,5k</div>
+            <div class="flow-title">Ladestation 1</div>
+            <div class="flow-sub">Tee im Gehen · Handschuhe weg</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-node">9,0k</div>
+            <div class="flow-title">Ladestation 2</div>
+            <div class="flow-sub">Cola &amp; Wasser · Malto-Depot</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-node">12,0k</div>
+            <div class="flow-title">Ladestation 3</div>
+            <div class="flow-sub">Hälfte geschafft · Banane</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-node">16,0k</div>
+            <div class="flow-title">Ladestation 4</div>
+            <div class="flow-sub">Finaler Becher Tee</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-node finish">Ziel</div>
+            <div class="flow-title" style="color:var(--apple-orange);">21,4 km</div>
+            <div class="flow-sub">2:28 – 2:33 h</div>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+          <div class="bento-card">
+            <div class="card-label">🌦 3 °C &amp; Sonne · Vorstart-Setup</div>
+            <p style="font-size:13px; line-height:1.5; color:rgba(255,255,255,0.85);">
+              Beste Witterung: Trocken, sonnig, 3 °C. Dünnes Longsleeve + Windweste. Hände &amp; Ohren über Dünnhandschuhe und Buff warmhalten. Keine dicke Winterjacke.
+            </p>
+          </div>
+          <div class="bento-card">
+            <div class="card-label" style="color:var(--apple-orange);">⏱ Pacing-Direktive</div>
+            <p style="font-size:13px; line-height:1.5; color:rgba(255,255,255,0.85);">
+              Schnitt 6:55–7:10 min/km. Steigungen konsequent im Power-Hiking. 1x 500ml Malto-Flask autark nutzen. Keine Stehpausen an den VPs (max. 15 s).
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================================
+         LAYOUT 3: SEGMENTED TABS (740px)
+         ========================================================================= -->
+    <div id="layout-3" class="layout-view">
+      <div class="concept-meta">
+        <span class="concept-tag">Layout 3 · Zero-Scroll Apple Segmented Control</span>
+        <h2 class="concept-title">Das Segmented Cockpit mit Reiter-Tabs (740 px)</h2>
+        <p class="concept-desc">Null Scrollen. Teilt das Briefing sauber in drei Reiter: Pacing, Wetter &amp; Ausrüstung sowie Ladestationen.</p>
+      </div>
+
+      <div class="sheet-wrapper-3">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+          <div>
+            <h1 style="font-size:22px; font-weight:800;">Siebengebirgs-Halbmarathon</h1>
+            <div style="font-size:12px; color:rgba(255,255,255,0.5);">Sonntag, 06. Dezember 2026 · Aegidienberg</div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <a href="https://siebengebirgsmarathon.net/" target="_blank" class="outline-pill orange">Ausschreibung ↗</a>
+            <a href="https://www.komoot.com/de-de/tour/3389646526" target="_blank" class="outline-pill cyan">Komoot ↗</a>
+          </div>
+        </div>
+
+        <div class="tab-pills-bar">
+          <button class="tab-pill-btn active" onclick="switchTab(this, 'tab3-pacing')">⏱ Renn-Taktik &amp; Pacing</button>
+          <button class="tab-pill-btn" onclick="switchTab(this, 'tab3-wetter')">🌦 Wetter &amp; Ausrüstung (3 °C)</button>
+          <button class="tab-pill-btn" onclick="switchTab(this, 'tab3-vp')">⚡️ Ladestationen &amp; VPs</button>
+        </div>
+
+        <!-- Tab Pane 1: Pacing -->
+        <div id="tab3-pacing" class="tab-pane-view active">
+          <div class="bento-card" style="border-color:rgba(255,149,0,0.25);">
+            <div class="card-label" style="color:var(--apple-orange);">Zielkorridor: 2:28 – 2:33 h (Schnitt ~6:55–7:10 min/km)</div>
+            <ul class="check-list" style="font-size:14px; gap:12px;">
+              <li><span class="check-bullet" style="color:var(--apple-orange);">1.</span> <b>Flach- &amp; Rollpassagen:</b> Entspannt rollen lassen bei Ø 125–130 bpm auf den Forstwegen.</li>
+              <li><span class="check-bullet" style="color:var(--apple-orange);">2.</span> <b>Steigungen:</b> Konsequentes Power-Hiking (wie gestern 24 min erfolgreich im Key Longrun praktiziert). Hält Laktat unten.</li>
+              <li><span class="check-bullet" style="color:var(--apple-orange);">3.</span> <b>Höhenmeter-Entlastung:</b> Mit 360 Hm ist der HM spürbar flacher und rollender als Erkrath (372 Hm).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Tab Pane 2: Wetter -->
+        <div id="tab3-wetter" class="tab-pane-view">
+          <div class="bento-card">
+            <div class="card-label">3 °C &amp; Sonne · Thermoregulation</div>
+            <ul class="check-list" style="font-size:14px; gap:12px;">
+              <li><span class="check-bullet">•</span> <b>Startzeit 09:50 Uhr (Gruppe 2):</b> Anfangs frostig, nach 3 km Betriebstemperatur.</li>
+              <li><span class="check-bullet">•</span> <b>Keine Winterjacke:</b> Longsleeve + Windweste verhindert Hitzestau und nasses Durchschwitzen.</li>
+              <li><span class="check-bullet">•</span> <b>Peripherie-Schutz:</b> Dünne Handschuhe &amp; Buff für die ersten 20 min (danach Westentasche).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Tab Pane 3: VPs -->
+        <div id="tab3-vp" class="tab-pane-view">
+          <div class="bento-card">
+            <div class="card-label">1x 500 ml Malto + 4 dichte Ladestationen</div>
+            <ul class="check-list" style="font-size:14px; gap:10px; margin-bottom:14px;">
+              <li><span class="check-bullet">•</span> 1x 500ml Softflask Malto körpernah in der Weste (Grundversorgung).</li>
+              <li><span class="check-bullet">•</span> Max. 10–15 s Verweildauer an Stationen. Im Gehen warmen Tee greifen, sofort weiterlaufen.</li>
+            </ul>
+            <table class="vp-table-mini">
+              <thead><tr><th>Distanz</th><th>Intervall</th><th>Angebot</th></tr></thead>
+              <tbody>
+                <tr><td><b>KM 4,5</b></td><td>+4,5 km</td><td>Wasser, warmer Tee</td></tr>
+                <tr><td><b>KM 9,0</b></td><td>+4,5 km</td><td>Tee, Cola, Bananen</td></tr>
+                <tr><td><b>KM 12,0</b></td><td>+3,0 km</td><td>Tee, Cola, Bananen</td></tr>
+                <tr><td><b>KM 16,0</b></td><td>+4,0 km</td><td>Letzter Becher vor dem Ziel</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================================
+         LAYOUT 4: SPLIT-VIEW COCKPIT (920px 40:60)
+         ========================================================================= -->
+    <div id="layout-4" class="layout-view">
+      <div class="concept-meta">
+        <span class="concept-tag">Layout 4 · Pro-Cockpit &amp; Profil-Sidebar</span>
+        <h2 class="concept-title">Das Split-View Race Cockpit (920 px)</h2>
+        <p class="concept-desc">Trennt die statischen Strecken- &amp; Höhendaten (links) glasklar von der operativen Renntaktik und Ausrüstung (rechts).</p>
+      </div>
+
+      <div class="sheet-wrapper-4">
+        <div class="split-layout-4">
+          <!-- Linke Spalte (Statisch / Strecke) -->
+          <div class="profile-sidebar">
+            <div>
+              <div style="color:var(--apple-orange); font-size:11px; font-weight:800; text-transform:uppercase;">06. Dez 2026</div>
+              <h2 style="font-size:20px; font-weight:800; margin-top:2px;">7G-Halbmarathon</h2>
+              <div style="font-size:12px; color:rgba(255,255,255,0.5);">Aegidienberg</div>
+            </div>
+
+            <div style="background:rgba(0,0,0,0.4); border-radius:12px; padding:14px; border:1px solid rgba(255,255,255,0.06);">
+              <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                <span style="font-size:12px; color:rgba(255,255,255,0.5);">Distanz</span>
+                <span style="font-size:14px; font-weight:800;">21,4 km</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                <span style="font-size:12px; color:rgba(255,255,255,0.5);">Höhenmeter</span>
+                <span style="font-size:14px; font-weight:800; color:var(--apple-orange);">+360 Hm</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                <span style="font-size:12px; color:rgba(255,255,255,0.5);">Startzeit</span>
+                <span style="font-size:14px; font-weight:800; color:var(--apple-cyan);">09:50 Uhr</span>
+              </div>
+              <div style="display:flex; justify-content:space-between;">
+                <span style="font-size:12px; color:rgba(255,255,255,0.5);">Zielzeit</span>
+                <span style="font-size:14px; font-weight:800; color:var(--apple-orange);">2:28 – 2:33 h</span>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <a href="https://siebengebirgsmarathon.net/" target="_blank" class="outline-pill orange" style="justify-content:center;">Ausschreibung ↗</a>
+              <a href="https://www.komoot.com/de-de/tour/3389646526" target="_blank" class="outline-pill cyan" style="justify-content:center;">Komoot Streckentrack ↗</a>
+            </div>
+          </div>
+
+          <!-- Rechte Spalte (Operatives Handbuch) -->
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div class="bento-card">
+              <div class="card-label">🌦 3 °C &amp; Sonne · Setup</div>
+              <div style="font-size:13px; color:rgba(255,255,255,0.85); line-height:1.45;">
+                Ideales Rennwetter. Dünnes Longsleeve + Weste. Dünnhandschuhe und Buff für die ersten 20 min. Keine dicke Jacke.
+              </div>
+            </div>
+
+            <div class="bento-card">
+              <div class="card-label" style="color:var(--apple-orange);">⏱ Pacing-Korridor (6:55–7:10 min/km)</div>
+              <div style="font-size:13px; color:rgba(255,255,255,0.85); line-height:1.45;">
+                Steigungen im Power-Hiking nehmen (keine Azidose). Forstwege rollend nutzen bei Ø 125–130 bpm.
+              </div>
+            </div>
+
+            <div class="bento-card">
+              <div class="card-label">⚡️ Ladestationen (Grab &amp; Go)</div>
+              <div style="font-size:13px; color:rgba(255,255,255,0.85); line-height:1.45;">
+                1x 500ml Malto-Flask in der Weste. An den 4 Stationen (KM 4,5 / 9 / 12 / 16) nur im Gehen warmen Tee greifen. Keine Stehpausen.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================================
+         LAYOUT 5: MINIMALIST HUD (700px)
+         ========================================================================= -->
+    <div id="layout-5" class="layout-view">
+      <div class="concept-meta">
+        <span class="concept-tag">Layout 5 · Typografisch &amp; Puristisch</span>
+        <h2 class="concept-title">Das Minimalist Race HUD (700 px)</h2>
+        <p class="concept-desc">Maximale Reduktion. Große Display-Typografie für Kern-Metriken, darunter strukturierte Datenzeilen ohne Boxen-Deko.</p>
+      </div>
+
+      <div class="sheet-wrapper-5">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+          <div style="font-size:12px; font-weight:800; color:rgba(255,255,255,0.4); text-transform:uppercase; letter-spacing:0.8px;">RACE BRIEFING 2026</div>
+          <div style="display:flex; gap:10px;">
+            <a href="https://siebengebirgsmarathon.net/" target="_blank" class="outline-pill orange">Ausschreibung ↗</a>
+            <a href="https://www.komoot.com/de-de/tour/3389646526" target="_blank" class="outline-pill cyan">Komoot ↗</a>
+          </div>
+        </div>
+
+        <div style="font-size:26px; font-weight:900; margin-bottom:24px;">Siebengebirgs-Halbmarathon</div>
+
+        <div class="hud-hero-strip">
+          <div class="hud-stat">
+            <div class="hud-stat-num" style="color:#FFF;">21.4</div>
+            <div class="hud-stat-lbl">Distanz (km)</div>
+          </div>
+          <div class="hud-stat">
+            <div class="hud-stat-num" style="color:var(--apple-orange);">+360</div>
+            <div class="hud-stat-lbl">Höhenmeter</div>
+          </div>
+          <div class="hud-stat">
+            <div class="hud-stat-num" style="color:var(--apple-cyan);">09:50</div>
+            <div class="hud-stat-lbl">Start (Gruppe 2)</div>
+          </div>
+          <div class="hud-stat">
+            <div class="hud-stat-num" style="color:var(--apple-orange);">2:28-33</div>
+            <div class="hud-stat-lbl">Zielkorridor (h)</div>
+          </div>
+          <div class="hud-stat">
+            <div class="hud-stat-num" style="color:var(--apple-yellow, #FFD60A);">3°C</div>
+            <div class="hud-stat-lbl">Wetter / Sonne</div>
+          </div>
+        </div>
+
+        <div class="hud-row">
+          <div class="hud-row-lbl">Ausrüstung</div>
+          <div class="hud-row-val">Dünnes Longsleeve + Windweste (keine dicke Winterjacke). Dünnhandschuhe und Buff für die ersten 20 min.</div>
+        </div>
+
+        <div class="hud-row">
+          <div class="hud-row-lbl" style="color:var(--apple-orange);">Renntaktik</div>
+          <div class="hud-row-val">Pace-Schnitt 6:55 – 7:10 min/km. Steigungen konsequent im Power-Hiking nehmen (keine Laktat-Azidose). Rollende Forstwege ökonomisch laufen.</div>
+        </div>
+
+        <div class="hud-row">
+          <div class="hud-row-lbl">Verpflegung</div>
+          <div class="hud-row-val">1x 500 ml Softflask Malto körpernah in der Weste. An den 4 Stationen (KM 4,5 / 9 / 12 / 16) im Gehen warmen Tee greifen. Grab &amp; Go, keine Stehpausen.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function showLayout(num) {
+      document.querySelectorAll('.layout-btn').forEach((btn, idx) => {
+        btn.classList.toggle('active', (idx + 1) === num);
+      });
+      document.querySelectorAll('.layout-view').forEach((view, idx) => {
+        view.classList.toggle('active', (idx + 1) === num);
+      });
+    }
+
+    function switchTab(btn, paneId) {
+      const parent = btn.closest('.sheet-wrapper-3');
+      parent.querySelectorAll('.tab-pill-btn').forEach(b => b.classList.remove('active'));
+      parent.querySelectorAll('.tab-pane-view').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const pane = document.getElementById(paneId);
+      if (pane) pane.classList.add('active');
+    }
+  </script>
+</body>
+</html>
