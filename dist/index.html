@@ -16,8 +16,8 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="tokens.css?v=12.22">
-  <link rel="stylesheet" href="styles.css?v=12.21">
+  <link rel="stylesheet" href="tokens.css?v=12.23">
+  <link rel="stylesheet" href="styles.css?v=12.23">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -4157,33 +4157,58 @@
       ret22: {
         title: 'Rureifel Trail RET22',
         subtitle: 'Samstag, 17. April 2027 · Nideggen / Rurtal',
-        targetPill: 'Wettkampf: 22,8 km · 851 Hm D+',
+        targetPill: '[HYPOTHESE – Abstimmung offen] · 851 Hm D+',
         organizerUrl: 'https://www.rureifel-trail.com/',
         organizerLabel: 'Offizielle Website ↗',
         routeUrl: 'https://tracedetrail.fr/fr/trace/275720',
-        routeLabel: 'Strecken-Track (Trace de Trail) ↗',
-        sections: [
+        routeLabel: 'Trace de Trail Track ↗',
+        useCockpit: true,
+        metrics: [
+          { val: '22.8', lbl: 'Kilometer' },
+          { val: '+851', lbl: 'Höhenmeter D+' },
+          { val: '10:30', lbl: 'Start Nideggen' },
+          { val: '2:45', lbl: 'Zielzeit (h) [Hyp.]' },
+          { val: '12°C', lbl: 'Frühling' }
+        ],
+        mapImg: 'assets/ret22_route_map.jpg',
+        komootUrl: 'https://tracedetrail.fr/fr/trace/275720',
+        roadbook: [
           {
-            title: 'Eckdaten & Logistik',
-            type: 'grid',
-            items: [
-              { label: 'Start / Ziel', val: 'Burg Nideggen' },
-              { label: 'Distanz / Hm', val: '22,8 km · 851 Hm D+' },
-              { label: 'Profil', val: 'Buntsandstein-Singletrails' },
-              { label: 'Status', val: 'Fest angemeldet am 11.11.2026' }
-            ]
+            km: 'KM 0 – 6,0',
+            tactic: 'Start Burg Nideggen, Downhill nach Brück, Anstieg Bergstein. Steile Schieferpfade im Power-Hiking.',
+            vp: 'VP 1 (KM 6,0): Rurtal-Tee'
           },
           {
-            title: 'Strecke, Highlights & Track',
-            type: 'text',
-            text: 'Steile Singletrails im Rurtal, Burgberg (Bergstein), Stausee Obermaubach und knackiger Uphill zur Waldkapelle. Steigungsdichte 36–45 Hm/km.<br><a href="https://tracedetrail.fr/fr/trace/275720" target="_blank" rel="noopener noreferrer" style="color:var(--apple-cyan); font-weight:700; text-decoration:underline; display:inline-block; margin-top:6px;">Offizieller Strecken-Track auf Trace de Trail (Trace #275720) ↗</a>'
+            km: 'KM 6,0 – 14,0',
+            tactic: 'Bergstein, Singletrail-Abstieg zum Staubecken Obermaubach. Rhythmisches Rollenlassen am Seeufer.',
+            vp: 'VP 2 (KM 14,0): Malto & Wasser'
           },
           {
-            title: 'Pflichtausrüstung',
-            type: 'text',
-            text: 'Profilierte Trailschuhe, Faltbecher oder Trinkflasche, Mobiltelefon, Trailweste mit Eigenverpflegung.'
+            km: 'KM 14,0 – 18,5',
+            tactic: 'Knackige Uphills Hürtgenwald (Eugenienstein & Kickley, > 20 % Steigung). Diszipliniert gehen, Laktat schonen.',
+            vp: 'VP 3 (KM 18,5): Cola & Banane'
+          },
+          {
+            km: 'KM 18,5 – 22,8',
+            tactic: 'Finaler Buntsandstein-Uphill zurück zur Burg Nideggen. Alle Reserven mobilisieren, Finish im Schlosshof.',
+            vp: 'Ziel Burg Nideggen',
+            isFinish: true
           }
-        ]
+        ],
+        weatherSetup: {
+          title: 'WETTER-SETUP · FRÜHLING IM RURTAL (CA. 12 °C)',
+          bullets: [
+            { label: 'Kleidung', text: 'Kurzarm-Shirt + Armlinge oder leichtes Longsleeve (geschützte Bachtäler, windige Höhenzüge).' },
+            { label: 'Peripherie', text: 'Dünne Trailhandschuhe für Felskanten auf den Buntsandstein-Passagen.' }
+          ]
+        },
+        nutritionSetup: {
+          title: 'VERPFLEGUNG · GRAB & GO (22,8 KM)',
+          bullets: [
+            { label: 'Treibstoff', text: '2× 500 ml Softflasks mit Malto-Lösung körpernah in der Weste.' },
+            { label: 'Stationen', text: 'An allen 3 Verpflegungspunkten (KM 6 / 14 / 18,5) im Gehen zugreifen (max. 10–15 s). Keine Stehpausen.' }
+          ]
+        }
       },
       ts16: {
         title: 'Tschirgant Sky Run TS16',
