@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Race Briefing — 5 Marschtabelle Varianten (Apple Minimal)</title>
+  <title>Race Briefing — Marschtabelle ohne Pace-Spalte (Apple Minimal)</title>
   <link rel="stylesheet" href="tokens.css?v=12.21">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -19,7 +19,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Top Switcher: 5 Marschtabelle Varianten */
+    /* Switcher Nav */
     .variant-nav {
       position: sticky;
       top: 16px;
@@ -58,7 +58,7 @@
       box-shadow: 0 2px 10px rgba(255, 255, 255, 0.25);
     }
 
-    /* Outer Cockpit Container */
+    /* Main Container */
     .cockpit-box {
       width: 100%;
       max-width: 980px;
@@ -70,7 +70,7 @@
       position: relative;
     }
 
-    /* Header: Minimal */
+    /* Title Row */
     .cockpit-title-row {
       display: flex;
       justify-content: space-between;
@@ -200,7 +200,7 @@
       text-transform: none;
     }
 
-    /* Marschtabelle Slots (Switched dynamically) */
+    /* Slots */
     .marsch-slot {
       display: none;
       animation: fadeIn 0.18s ease-out;
@@ -214,154 +214,7 @@
     }
 
     /* -------------------------------------------------------------
-       VARIANTE 1A: PRO ROADBOOK TABLE (CLASSIC MINIMAL LINES)
-       ------------------------------------------------------------- */
-    .table-pro {
-      width: 100%;
-      border-collapse: separate;
-      border-spacing: 0;
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 18px;
-      overflow: hidden;
-      margin-bottom: 24px;
-    }
-    .table-pro th {
-      background: rgba(255, 255, 255, 0.04);
-      padding: 13px 18px;
-      font-size: 10.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.9px;
-      color: rgba(255, 255, 255, 0.45);
-      text-align: left;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-    }
-    .table-pro td {
-      padding: 16px 18px;
-      font-size: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      vertical-align: middle;
-    }
-    .table-pro tr:last-child td {
-      border-bottom: none;
-    }
-    .table-pro tr:hover td {
-      background: rgba(255, 255, 255, 0.02);
-    }
-    .col-km-large {
-      font-size: 16px;
-      font-weight: 900;
-      color: #FFFFFF;
-      letter-spacing: -0.4px;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-    .col-pace-large {
-      font-size: 14.5px;
-      font-weight: 800;
-      color: rgba(255, 255, 255, 0.95);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    /* -------------------------------------------------------------
-       VARIANTE 1B: CARD-STRIP MATRIX (FLOATING ROW CARDS)
-       ------------------------------------------------------------- */
-    .strip-matrix {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-    .strip-card {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      padding: 15px 20px;
-      display: grid;
-      grid-template-columns: 140px 120px 1fr 190px;
-      align-items: center;
-      gap: 16px;
-      position: relative;
-      transition: all 0.15s ease;
-    }
-    .strip-card:hover {
-      background: rgba(255, 255, 255, 0.05);
-      border-color: rgba(255, 255, 255, 0.14);
-    }
-    .strip-km {
-      font-size: 17px;
-      font-weight: 900;
-      color: #FFFFFF;
-      letter-spacing: -0.4px;
-    }
-    .strip-pace {
-      font-size: 14.5px;
-      font-weight: 800;
-      color: rgba(255, 255, 255, 0.95);
-    }
-    .strip-tactic {
-      font-size: 12px;
-      line-height: 1.45;
-      color: rgba(255, 255, 255, 0.7);
-    }
-    .strip-vp {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: rgba(255, 255, 255, 0.5);
-      text-align: right;
-    }
-
-    /* -------------------------------------------------------------
-       VARIANTE 1C: PROFILE MATRIX (MIT +/- HÖHENMETER)
-       ------------------------------------------------------------- */
-    .table-profile {
-      width: 100%;
-      border-collapse: separate;
-      border-spacing: 0;
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 18px;
-      overflow: hidden;
-      margin-bottom: 24px;
-    }
-    .table-profile th {
-      background: rgba(255, 255, 255, 0.04);
-      padding: 13px 18px;
-      font-size: 10.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.9px;
-      color: rgba(255, 255, 255, 0.45);
-      text-align: left;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-    }
-    .table-profile td {
-      padding: 16px 18px;
-      font-size: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      vertical-align: middle;
-    }
-    .table-profile tr:last-child td {
-      border-bottom: none;
-    }
-    .table-profile tr:hover td {
-      background: rgba(255, 255, 255, 0.02);
-    }
-    .hm-pill {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 800;
-      color: rgba(255, 255, 255, 0.8);
-      background: rgba(255, 255, 255, 0.06);
-      padding: 4px 8px;
-      border-radius: 6px;
-      white-space: nowrap;
-    }
-
-    /* -------------------------------------------------------------
-       VARIANTE 1D: CONNECTED TIMELINE ROADBOOK
+       VARIANTE 1: TIMELINE ROADBOOK (OHNE PACE) — DAS USER-SCREENSHOT REFINED
        ------------------------------------------------------------- */
     .timeline-marsch {
       display: flex;
@@ -373,97 +226,220 @@
     .timeline-marsch::before {
       content: "";
       position: absolute;
-      top: 18px;
-      bottom: 24px;
+      top: 20px;
+      bottom: 26px;
       left: 7px;
       width: 2px;
       background: rgba(255, 255, 255, 0.12);
     }
     .timeline-row {
       position: relative;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .timeline-row:last-child {
       margin-bottom: 0;
     }
     .timeline-dot {
       position: absolute;
-      top: 20px;
+      top: 22px;
       left: -28px;
       width: 16px;
       height: 16px;
       border-radius: 50%;
       background: #111218;
-      border: 3px solid rgba(255, 255, 255, 0.6);
+      border: 3px solid rgba(255, 255, 255, 0.55);
       z-index: 2;
     }
     .timeline-row:last-child .timeline-dot {
       border-color: #FFFFFF;
       background: #FFFFFF;
     }
-    .timeline-box {
+    .timeline-box-3col {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 18px 22px;
+      display: grid;
+      grid-template-columns: 160px 1fr 200px;
+      align-items: center;
+      gap: 20px;
+      transition: background 0.15s ease;
+    }
+    .timeline-box-3col:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .t-km {
+      font-size: 18px;
+      font-weight: 900;
+      color: #FFFFFF;
+      letter-spacing: -0.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    .t-tactic {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .t-vp {
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.55);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* -------------------------------------------------------------
+       VARIANTE 2: MINIMAL LINES TABLE (3 SPALTEN)
+       ------------------------------------------------------------- */
+    .table-3col {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .table-3col th {
+      background: rgba(255, 255, 255, 0.04);
+      padding: 13px 20px;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: rgba(255, 255, 255, 0.45);
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .table-3col td {
+      padding: 18px 20px;
+      font-size: 12.5px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      vertical-align: middle;
+    }
+    .table-3col tr:last-child td {
+      border-bottom: none;
+    }
+    .table-3col tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    /* -------------------------------------------------------------
+       VARIANTE 3: FLOATING CARD-STRIPS (3 SPALTEN)
+       ------------------------------------------------------------- */
+    .strip-matrix-3col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .strip-card-3col {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 18px 22px;
+      display: grid;
+      grid-template-columns: 160px 1fr 200px;
+      align-items: center;
+      gap: 20px;
+      transition: all 0.15s ease;
+    }
+    .strip-card-3col:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    /* -------------------------------------------------------------
+       VARIANTE 4: GELÄNDE & HÖHENPROFIL MATRIX (HM STATT PACE)
+       ------------------------------------------------------------- */
+    .table-terrain {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .table-terrain th {
+      background: rgba(255, 255, 255, 0.04);
+      padding: 13px 20px;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: rgba(255, 255, 255, 0.45);
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .table-terrain td {
+      padding: 18px 20px;
+      font-size: 12.5px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      vertical-align: middle;
+    }
+    .table-terrain tr:last-child td {
+      border-bottom: none;
+    }
+    .hm-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 4px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    /* -------------------------------------------------------------
+       VARIANTE 5: APPLE SPLIT-ROWS MIT VP-PILL
+       ------------------------------------------------------------- */
+    .split-pill-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .split-pill-card {
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 16px;
       padding: 16px 20px;
-      display: grid;
-      grid-template-columns: 130px 110px 1fr 180px;
+      display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      gap: 20px;
+      transition: all 0.15s;
     }
-
-    /* -------------------------------------------------------------
-       VARIANTE 1E: HIGH-DENSITY COCKPIT CELL MATRIX
-       ------------------------------------------------------------- */
-    .density-matrix {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 24px;
+    .split-pill-card:hover {
+      background: rgba(255, 255, 255, 0.05);
     }
-    .density-card {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 130px;
+    .spc-left {
+      width: 150px;
+      flex-shrink: 0;
     }
-    .density-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 8px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      padding-bottom: 8px;
-    }
-    .density-km {
-      font-size: 18px;
-      font-weight: 900;
-      color: #FFFFFF;
-      letter-spacing: -0.4px;
-    }
-    .density-pace {
-      font-size: 15px;
-      font-weight: 800;
-      color: rgba(255, 255, 255, 0.95);
-    }
-    .density-tactic {
-      font-size: 11.5px;
+    .spc-center {
+      flex: 1;
+      font-size: 12.5px;
       line-height: 1.45;
-      color: rgba(255, 255, 255, 0.65);
-      margin-bottom: 8px;
+      color: rgba(255, 255, 255, 0.75);
     }
-    .density-vp {
-      font-size: 11px;
+    .spc-vp-pill {
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 11.5px;
       font-weight: 700;
-      color: rgba(255, 255, 255, 0.45);
-      margin-top: auto;
+      color: rgba(255, 255, 255, 0.7);
+      white-space: nowrap;
     }
 
-    /* Common Bottom Setup Cards (Wetter & Verpflegung) */
+    /* Common Setup Bullets (Wetter & Verpflegung) */
     .setup-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -511,16 +487,16 @@
 </head>
 <body>
 
-  <!-- Top Interactive Switcher: 5 Marschtabelle Varianten -->
+  <!-- Switcher: 5 Varianten ohne Pace-Spalte -->
   <nav class="variant-nav">
-    <button class="variant-btn active" onclick="switchMarsch('m1')">1. Minimal Lines Table</button>
-    <button class="variant-btn" onclick="switchMarsch('m2')">2. Floating Card-Strips</button>
-    <button class="variant-btn" onclick="switchMarsch('m3')">3. Profile Matrix (+/- Hm)</button>
-    <button class="variant-btn" onclick="switchMarsch('m4')">4. Timeline Roadbook</button>
-    <button class="variant-btn" onclick="switchMarsch('m5')">5. 2x2 Density Matrix</button>
+    <button class="variant-btn active" onclick="switchMarsch('v1')">1. Timeline Roadbook</button>
+    <button class="variant-btn" onclick="switchMarsch('v2')">2. Minimal Lines Table</button>
+    <button class="variant-btn" onclick="switchMarsch('v3')">3. Floating Card-Strips</button>
+    <button class="variant-btn" onclick="switchMarsch('v4')">4. Gelände &amp; Höhenprofil</button>
+    <button class="variant-btn" onclick="switchMarsch('v5')">5. Split-Row mit VP-Pills</button>
   </nav>
 
-  <!-- DAS MASTER-LAYOUT 1 (Desktop Apple Minimal) -->
+  <!-- DAS MASTER-LAYOUT 1 -->
   <div class="cockpit-box">
 
     <!-- Header -->
@@ -529,7 +505,7 @@
       <a href="https://siebengebirgsmarathon.net/" target="_blank" class="minimal-link">Ausschreibung ↗</a>
     </div>
 
-    <!-- 5 Huge Numbers (Monochrome Apple Typography) -->
+    <!-- 5 Huge Numbers (Apple Typography) -->
     <div class="metrics-bar-5">
       <div class="metric-cell">
         <div class="metric-num">21.4</div>
@@ -553,7 +529,7 @@
       </div>
     </div>
 
-    <!-- Key Visual Map mit dezentem Komoot Overlay oben rechts -->
+    <!-- Key Visual Map mit Komoot-Overlay oben rechts -->
     <div class="map-frame">
       <a href="https://www.komoot.com/de-de/tour/3389646526" target="_blank" class="map-komoot-overlay">
         Komoot Tour <span class="arrow">↗</span>
@@ -561,243 +537,233 @@
       <img src="assets/7ghm_route_map.jpg" alt="7G-HM Streckenkarte &amp; Höhenprofil" class="map-img">
     </div>
 
-    <!-- HIER WECHSELN DIE 5 VARIANTEN DER MARSCHTABELLE -->
+    <!-- HIER WECHSELN DIE 5 MARSCHTABELLE-VARIANTEN (OHNE PACE-SPALTE) -->
 
     <!-- ========================================================
-         VARIANTE 1A: PRO ROADBOOK TABLE (MINIMAL DIVIDER LINES)
+         VARIANTE 1: TIMELINE ROADBOOK (OHNE PACE) — SCREENSHOT REFINED
          ======================================================== -->
-    <div id="m1" class="marsch-slot active">
+    <div id="v1" class="marsch-slot active">
       <div class="section-label">
-        <span>RACEPLAN · MARSCHTABELLE</span>
-        <span class="section-badge">Variante 1: Klassische Apple Roadbook-Linien</span>
-      </div>
-      <table class="table-pro">
-        <thead>
-          <tr>
-            <th>Abschnitt</th>
-            <th>Soll-Pace</th>
-            <th>Taktik &amp; HF-Deckel</th>
-            <th>Verpflegung (Grab &amp; Go)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="col-km-large">KM 0 – 4,5</td>
-            <td class="col-pace-large">6:55 – 7:05 /km</td>
-            <td style="color:rgba(255,255,255,0.7); line-height:1.45;">Rhythmus finden. Kältephase mit Handschuhen/Buff. Diszipliniert unter 122 bpm bleiben.</td>
-            <td style="color:rgba(255,255,255,0.55); font-weight:700; white-space:nowrap;">KM 4,5: Tee im Gehen</td>
-          </tr>
-          <tr>
-            <td class="col-km-large">KM 4,5 – 12,0</td>
-            <td class="col-pace-large">Power-Hiking</td>
-            <td style="color:rgba(255,255,255,0.7); line-height:1.45;">Broderkonsberg &amp; Asberg. Steile Rampen zügig gehen (Azidose vermeiden!). Eigene Malto-Flask.</td>
-            <td style="color:rgba(255,255,255,0.55); font-weight:700; white-space:nowrap;">KM 9 &amp; 12: Cola &amp; Banane</td>
-          </tr>
-          <tr>
-            <td class="col-km-large">KM 12,0 – 16,0</td>
-            <td class="col-pace-large">6:45 – 6:55 /km</td>
-            <td style="color:rgba(255,255,255,0.7); line-height:1.45;">Breite Waldautobahnen. Rhythmisches Rollenlassen bei Ø 126–130 bpm. Kompakter Schritt.</td>
-            <td style="color:rgba(255,255,255,0.55); font-weight:700; white-space:nowrap;">KM 16,0: Letzter Tee</td>
-          </tr>
-          <tr>
-            <td class="col-km-large">KM 16,0 – 21,4</td>
-            <td class="col-pace-large">6:35 – 6:45 /km</td>
-            <td style="color:rgba(255,255,255,0.7); line-height:1.45;">Rollender Auslauf nach Aegidienberg. Alle Reserven mobilisieren. Ziel 2:28 h finishen.</td>
-            <td style="color:#FFFFFF; font-weight:700; white-space:nowrap;">Ziel Bürgerhaus</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <!-- ========================================================
-         VARIANTE 1B: FLOATING CARD-STRIPS (SEPARATE ZEILEN-KARTEN)
-         ======================================================== -->
-    <div id="m2" class="marsch-slot">
-      <div class="section-label">
-        <span>RACEPLAN · MARSCHTABELLE</span>
-        <span class="section-badge">Variante 2: Gestapelte Apple Floating Strips</span>
-      </div>
-      <div class="strip-matrix">
-        <div class="strip-card">
-          <div class="strip-km">KM 0 – 4,5</div>
-          <div class="strip-pace">6:55 – 7:05</div>
-          <div class="strip-tactic">Rhythmus finden. Kältephase (Handschuhe/Buff an). Diszipliniert unter 122 bpm bleiben.</div>
-          <div class="strip-vp">KM 4,5: Tee im Gehen</div>
-        </div>
-
-        <div class="strip-card">
-          <div class="strip-km">KM 4,5 – 12,0</div>
-          <div class="strip-pace">Power-Hiking</div>
-          <div class="strip-tactic">Broderkonsberg &amp; Asberg. Steile Rampen zügig gehen (Azidose vermeiden!). Eigene Malto-Flask.</div>
-          <div class="strip-vp">KM 9 &amp; 12: Cola &amp; Banane</div>
-        </div>
-
-        <div class="strip-card">
-          <div class="strip-km">KM 12,0 – 16,0</div>
-          <div class="strip-pace">6:45 – 6:55</div>
-          <div class="strip-tactic">Breite Waldautobahnen. Rhythmisches Rollenlassen bei Ø 126–130 bpm. Kompakter Schritt.</div>
-          <div class="strip-vp">KM 16,0: Letzter Tee</div>
-        </div>
-
-        <div class="strip-card">
-          <div class="strip-km">KM 16,0 – 21,4</div>
-          <div class="strip-pace">6:35 – 6:45</div>
-          <div class="strip-tactic">Rollender Auslauf nach Aegidienberg. Alle Reserven mobilisieren. Ziel 2:28 h finishen.</div>
-          <div class="strip-vp" style="color:#FFF;">Ziel Bürgerhaus</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ========================================================
-         VARIANTE 1C: PROFILE MATRIX (MIT +/- HÖHENMETER JE SPLIT)
-         ======================================================== -->
-    <div id="m3" class="marsch-slot">
-      <div class="section-label">
-        <span>RACEPLAN · MARSCHTABELLE</span>
-        <span class="section-badge">Variante 3: Synchronisiert mit Höhenmeter-Bilanz</span>
-      </div>
-      <table class="table-profile">
-        <thead>
-          <tr>
-            <th>Abschnitt</th>
-            <th>Hm Profil</th>
-            <th>Soll-Pace</th>
-            <th>Taktik &amp; HF-Deckel</th>
-            <th>Verpflegung (Grab &amp; Go)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="col-km-large">KM 0 – 4,5</td>
-            <td><span class="hm-pill">+40 / -80 Hm</span></td>
-            <td class="col-pace-large">6:55 – 7:05</td>
-            <td style="color:rgba(255,255,255,0.7); line-height:1.45;">Rhythmus finden. Kältephase (Handschuhe/Buff). Diszipliniert unter 122 bpm bleiben.</td>
-            <td style="color:rgba(255,255,255,0.55); font-weight:700; white-space:nowrap;">KM 4,5: Tee im Gehen</td>
-          </tr>
-          <tr>
-            <td class="col-km-large">KM 4,5 – 12,0</td>
-            <td><span class="hm-pill" style="color:#FFF; background:rgba(255,255,255,0.12);">+210 / -60 Hm</span></td>
-            <td class="col-pace-large">Power-Hiking</td>
-            <td style="color:rgba(255,255,255,0.7); line-height:1.45;">Broderkonsberg &amp; Asberg. Steile Rampen zügig gehen (Azidose vermeiden!). Eigene Malto-Flask.</td>
-            <td style="color:rgba(255,255,255,0.55); font-weight:700; white-space:nowrap;">KM 9 &amp; 12: Cola &amp; Banane</td>
-          </tr>
-          <tr>
-            <td class="col-km-large">KM 12,0 – 16,0</td>
-            <td><span class="hm-pill">+30 / -120 Hm</span></td>
-            <td class="col-pace-large">6:45 – 6:55</td>
-            <td style="color:rgba(255,255,255,0.7); line-height:1.45;">Breite Waldautobahnen. Rhythmisches Rollenlassen bei Ø 126–130 bpm. Kompakter Schritt.</td>
-            <td style="color:rgba(255,255,255,0.55); font-weight:700; white-space:nowrap;">KM 16,0: Letzter Tee</td>
-          </tr>
-          <tr>
-            <td class="col-km-large">KM 16,0 – 21,4</td>
-            <td><span class="hm-pill">+80 / -90 Hm</span></td>
-            <td class="col-pace-large">6:35 – 6:45</td>
-            <td style="color:rgba(255,255,255,0.7); line-height:1.45;">Rollender Auslauf nach Aegidienberg. Alle Reserven mobilisieren. Ziel 2:28 h finishen.</td>
-            <td style="color:#FFFFFF; font-weight:700; white-space:nowrap;">Ziel Bürgerhaus</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <!-- ========================================================
-         VARIANTE 1D: CONNECTED TIMELINE ROADBOOK
-         ======================================================== -->
-    <div id="m4" class="marsch-slot">
-      <div class="section-label">
-        <span>RACEPLAN · MARSCHTABELLE</span>
-        <span class="section-badge">Variante 4: Vertikaler Meilenstein-Zeitstrahl</span>
+        <span>RACEPLAN · ROADBOOK</span>
+        <span class="section-badge">Variante 1: Timeline mit verbundenen Meilensteinen</span>
       </div>
       <div class="timeline-marsch">
         <div class="timeline-row">
           <div class="timeline-dot"></div>
-          <div class="timeline-box">
-            <div class="strip-km">KM 0 – 4,5</div>
-            <div class="strip-pace">6:55 – 7:05</div>
-            <div class="strip-tactic">Rhythmus finden. Kältephase mit Handschuhen/Buff. Diszipliniert unter 122 bpm bleiben.</div>
-            <div class="strip-vp">KM 4,5: Tee im Gehen</div>
+          <div class="timeline-box-3col">
+            <div class="t-km">KM 0 – 4,5</div>
+            <div class="t-tactic">Rhythmus finden. Kältephase mit Handschuhen/Buff. Diszipliniert unter 122 bpm bleiben.</div>
+            <div class="t-vp">KM 4,5: Tee im Gehen</div>
           </div>
         </div>
 
         <div class="timeline-row">
           <div class="timeline-dot"></div>
-          <div class="timeline-box">
-            <div class="strip-km">KM 4,5 – 12,0</div>
-            <div class="strip-pace">Power-Hiking</div>
-            <div class="strip-tactic">Broderkonsberg &amp; Asberg. Steile Rampen zügig gehen (Azidose vermeiden!). Eigene Malto-Flask.</div>
-            <div class="strip-vp">KM 9 &amp; 12: Cola &amp; Banane</div>
+          <div class="timeline-box-3col">
+            <div class="t-km">KM 4,5 – 12,0</div>
+            <div class="t-tactic">Broderkonsberg &amp; Asberg. Steile Rampen zügig im Power-Hiking gehen (Azidose vermeiden!). Eigene Malto-Flask trinken.</div>
+            <div class="t-vp">KM 9 &amp; 12: Cola &amp; Banane</div>
           </div>
         </div>
 
         <div class="timeline-row">
           <div class="timeline-dot"></div>
-          <div class="timeline-box">
-            <div class="strip-km">KM 12,0 – 16,0</div>
-            <div class="strip-pace">6:45 – 6:55</div>
-            <div class="strip-tactic">Breite Waldautobahnen. Rhythmisches Rollenlassen bei Ø 126–130 bpm. Kompakter Schritt.</div>
-            <div class="strip-vp">KM 16,0: Letzter Tee</div>
+          <div class="timeline-box-3col">
+            <div class="t-km">KM 12,0 – 16,0</div>
+            <div class="t-tactic">Breite Waldautobahnen. Rhythmisches Rollenlassen bei Ø 126–130 bpm. Kompakter Schritt.</div>
+            <div class="t-vp">KM 16,0: Letzter Tee</div>
           </div>
         </div>
 
         <div class="timeline-row">
           <div class="timeline-dot"></div>
-          <div class="timeline-box">
-            <div class="strip-km">KM 16,0 – 21,4</div>
-            <div class="strip-pace">6:35 – 6:45</div>
-            <div class="strip-tactic">Rollender Auslauf nach Aegidienberg. Alle Reserven mobilisieren. Ziel 2:28 h finishen.</div>
-            <div class="strip-vp" style="color:#FFF;">Ziel Bürgerhaus</div>
+          <div class="timeline-box-3col">
+            <div class="t-km">KM 16,0 – 21,4</div>
+            <div class="t-tactic">Rollender Auslauf nach Aegidienberg. Alle Reserven mobilisieren. Zielkorridor 2:28 – 2:33 h finishen.</div>
+            <div class="t-vp" style="color:#FFFFFF;">Ziel Bürgerhaus</div>
           </div>
         </div>
       </div>
     </div>
 
     <!-- ========================================================
-         VARIANTE 1E: 2x2 DENSITY MATRIX (KOMPAKTES COCKPIT)
+         VARIANTE 2: MINIMAL LINES TABLE (3 SPALTEN OHNE PACE)
          ======================================================== -->
-    <div id="m5" class="marsch-slot">
+    <div id="v2" class="marsch-slot">
       <div class="section-label">
-        <span>RACEPLAN · MARSCHTABELLE</span>
-        <span class="section-badge">Variante 5: 2x2 High-Density Kachel-Matrix</span>
+        <span>RACEPLAN · ROADBOOK</span>
+        <span class="section-badge">Variante 2: Minimal Divider Lines (3 Spalten)</span>
       </div>
-      <div class="density-matrix">
-        <div class="density-card">
-          <div class="density-top">
-            <div class="density-km">KM 0 – 4,5</div>
-            <div class="density-pace">6:55 – 7:05 /km</div>
-          </div>
-          <div class="density-tactic">Rhythmus finden. Kältephase mit Handschuhen/Buff. Diszipliniert unter 122 bpm bleiben.</div>
-          <div class="density-vp">⚡️ KM 4,5: Tee im Gehen</div>
+      <table class="table-3col">
+        <thead>
+          <tr>
+            <th style="width: 170px;">Abschnitt</th>
+            <th>Taktik, Gelände &amp; Puls-Deckel</th>
+            <th style="width: 220px; text-align: right;">Verpflegung (Grab &amp; Go)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-size:17px; font-weight:900; color:#FFF;">KM 0 – 4,5</td>
+            <td style="color:rgba(255,255,255,0.72); line-height:1.45;">Rhythmus finden. Kältephase mit Handschuhen/Buff. Diszipliniert unter 122 bpm bleiben.</td>
+            <td style="text-align: right; color:rgba(255,255,255,0.55); font-weight:700;">KM 4,5: Tee im Gehen</td>
+          </tr>
+          <tr>
+            <td style="font-size:17px; font-weight:900; color:#FFF;">KM 4,5 – 12,0</td>
+            <td style="color:rgba(255,255,255,0.72); line-height:1.45;">Broderkonsberg &amp; Asberg. Steile Rampen zügig im Power-Hiking gehen (Azidose vermeiden!). Eigene Malto-Flask.</td>
+            <td style="text-align: right; color:rgba(255,255,255,0.55); font-weight:700;">KM 9 &amp; 12: Cola &amp; Banane</td>
+          </tr>
+          <tr>
+            <td style="font-size:17px; font-weight:900; color:#FFF;">KM 12,0 – 16,0</td>
+            <td style="color:rgba(255,255,255,0.72); line-height:1.45;">Breite Waldautobahnen. Rhythmisches Rollenlassen bei Ø 126–130 bpm. Kompakter Schritt.</td>
+            <td style="text-align: right; color:rgba(255,255,255,0.55); font-weight:700;">KM 16,0: Letzter Tee</td>
+          </tr>
+          <tr>
+            <td style="font-size:17px; font-weight:900; color:#FFF;">KM 16,0 – 21,4</td>
+            <td style="color:rgba(255,255,255,0.72); line-height:1.45;">Rollender Auslauf nach Aegidienberg. Alle Reserven mobilisieren. Zielkorridor 2:28 – 2:33 h finishen.</td>
+            <td style="text-align: right; color:#FFF; font-weight:700;">Ziel Bürgerhaus</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ========================================================
+         VARIANTE 3: FLOATING CARD-STRIPS (3 SPALTEN)
+         ======================================================== -->
+    <div id="v3" class="marsch-slot">
+      <div class="section-label">
+        <span>RACEPLAN · ROADBOOK</span>
+        <span class="section-badge">Variante 3: Gestapelte Apple Glass Strips</span>
+      </div>
+      <div class="strip-matrix-3col">
+        <div class="strip-card-3col">
+          <div class="t-km">KM 0 – 4,5</div>
+          <div class="t-tactic">Rhythmus finden. Kältephase (Handschuhe/Buff an). Diszipliniert unter 122 bpm bleiben.</div>
+          <div class="t-vp">KM 4,5: Tee im Gehen</div>
         </div>
 
-        <div class="density-card">
-          <div class="density-top">
-            <div class="density-km">KM 4,5 – 12,0</div>
-            <div class="density-pace">Power-Hiking</div>
-          </div>
-          <div class="density-tactic">Broderkonsberg &amp; Asberg. Steile Rampen zügig gehen (Azidose vermeiden!). Eigene Malto-Flask.</div>
-          <div class="density-vp">⚡️ KM 9 &amp; 12: Cola &amp; Banane</div>
+        <div class="strip-card-3col">
+          <div class="t-km">KM 4,5 – 12,0</div>
+          <div class="t-tactic">Broderkonsberg &amp; Asberg. Steile Rampen zügig im Power-Hiking gehen (Azidose vermeiden!). Eigene Malto-Flask.</div>
+          <div class="t-vp">KM 9 &amp; 12: Cola &amp; Banane</div>
         </div>
 
-        <div class="density-card">
-          <div class="density-top">
-            <div class="density-km">KM 12,0 – 16,0</div>
-            <div class="density-pace">6:45 – 6:55 /km</div>
-          </div>
-          <div class="density-tactic">Breite Waldautobahnen. Rollenlassen bei Ø 126–130 bpm. Kompakter Schritt.</div>
-          <div class="density-vp">⚡️ KM 16,0: Letzter Tee</div>
+        <div class="strip-card-3col">
+          <div class="t-km">KM 12,0 – 16,0</div>
+          <div class="t-tactic">Breite Waldautobahnen. Rhythmisches Rollenlassen bei Ø 126–130 bpm. Kompakter Schritt.</div>
+          <div class="t-vp">KM 16,0: Letzter Tee</div>
         </div>
 
-        <div class="density-card">
-          <div class="density-top">
-            <div class="density-km">KM 16,0 – 21,4</div>
-            <div class="density-pace">6:35 – 6:45 /km</div>
-          </div>
-          <div class="density-tactic">Rollender Auslauf nach Aegidienberg. Alle Reserven mobilisieren. 2:28 h finishen.</div>
-          <div class="density-vp" style="color:#FFF;">🏁 Ziel Bürgerhaus</div>
+        <div class="strip-card-3col">
+          <div class="t-km">KM 16,0 – 21,4</div>
+          <div class="t-tactic">Rollender Auslauf nach Aegidienberg. Alle Reserven mobilisieren. Ziel 2:28 h finishen.</div>
+          <div class="t-vp" style="color:#FFF;">Ziel Bürgerhaus</div>
         </div>
       </div>
     </div>
 
-    <!-- Wetter-Setup & Verpflegung als saubere Bullets (Kein Fließtext, kein Farb-Zirkus) -->
+    <!-- ========================================================
+         VARIANTE 4: GELÄNDE & HÖHENPROFIL (HM STATT PACE)
+         ======================================================== -->
+    <div id="v4" class="marsch-slot">
+      <div class="section-label">
+        <span>RACEPLAN · ROADBOOK</span>
+        <span class="section-badge">Variante 4: Gelände &amp; Höhenmeter-Bilanz</span>
+      </div>
+      <table class="table-terrain">
+        <thead>
+          <tr>
+            <th style="width: 150px;">Abschnitt</th>
+            <th style="width: 140px;">Gelände / Hm</th>
+            <th>Taktik &amp; HF-Deckel</th>
+            <th style="width: 200px; text-align: right;">Verpflegung</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-size:16px; font-weight:900; color:#FFF;">KM 0 – 4,5</td>
+            <td><span class="hm-tag">+40 / -80 Hm</span></td>
+            <td style="color:rgba(255,255,255,0.72); line-height:1.45;">Rhythmus finden. Kältephase (Handschuhe/Buff). Diszipliniert unter 122 bpm bleiben.</td>
+            <td style="text-align: right; color:rgba(255,255,255,0.55); font-weight:700;">KM 4,5: Tee im Gehen</td>
+          </tr>
+          <tr>
+            <td style="font-size:16px; font-weight:900; color:#FFF;">KM 4,5 – 12,0</td>
+            <td><span class="hm-tag" style="color:#FFF; background:rgba(255,255,255,0.12);">+210 / -60 Hm</span></td>
+            <td style="color:rgba(255,255,255,0.72); line-height:1.45;">Broderkonsberg &amp; Asberg. Steile Rampen zügig im Power-Hiking gehen (Azidose vermeiden!).</td>
+            <td style="text-align: right; color:rgba(255,255,255,0.55); font-weight:700;">KM 9 &amp; 12: Cola &amp; Banane</td>
+          </tr>
+          <tr>
+            <td style="font-size:16px; font-weight:900; color:#FFF;">KM 12,0 – 16,0</td>
+            <td><span class="hm-tag">+30 / -120 Hm</span></td>
+            <td style="color:rgba(255,255,255,0.72); line-height:1.45;">Breite Waldautobahnen. Rhythmisches Rollenlassen bei Ø 126–130 bpm. Kompakter Schritt.</td>
+            <td style="text-align: right; color:rgba(255,255,255,0.55); font-weight:700;">KM 16,0: Letzter Tee</td>
+          </tr>
+          <tr>
+            <td style="font-size:16px; font-weight:900; color:#FFF;">KM 16,0 – 21,4</td>
+            <td><span class="hm-tag">+80 / -90 Hm</span></td>
+            <td style="color:rgba(255,255,255,0.72); line-height:1.45;">Rollender Auslauf nach Aegidienberg. Alle Reserven mobilisieren. Ziel 2:28 h finishen.</td>
+            <td style="text-align: right; color:#FFF; font-weight:700;">Ziel Bürgerhaus</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ========================================================
+         VARIANTE 5: SPLIT-ROWS MIT VP-PILL (KOMPAKT & MINIMAL)
+         ======================================================== -->
+    <div id="v5" class="marsch-slot">
+      <div class="section-label">
+        <span>RACEPLAN · ROADBOOK</span>
+        <span class="section-badge">Variante 5: Apple Split-Rows mit dezenten VP-Pills</span>
+      </div>
+      <div class="split-pill-list">
+        <div class="split-pill-card">
+          <div class="spc-left">
+            <div style="font-size:17px; font-weight:900; color:#FFF;">KM 0 – 4,5</div>
+            <div style="font-size:10.5px; color:rgba(255,255,255,0.4); text-transform:uppercase; margin-top:2px;">Einrollen</div>
+          </div>
+          <div class="spc-center">
+            Rhythmus finden. Kältephase mit Handschuhen und Buff. Puls diszipliniert unter 122 bpm halten.
+          </div>
+          <div class="spc-vp-pill">KM 4,5: Tee im Gehen</div>
+        </div>
+
+        <div class="split-pill-card">
+          <div class="spc-left">
+            <div style="font-size:17px; font-weight:900; color:#FFF;">KM 4,5 – 12,0</div>
+            <div style="font-size:10.5px; color:rgba(255,255,255,0.4); text-transform:uppercase; margin-top:2px;">Klettern</div>
+          </div>
+          <div class="spc-center">
+            Broderkonsberg &amp; Asberg. Steile Rampen zügig im Power-Hiking gehen (Azidose vermeiden!). Eigene Malto-Flask.
+          </div>
+          <div class="spc-vp-pill">KM 9 &amp; 12: Cola &amp; Banane</div>
+        </div>
+
+        <div class="split-pill-card">
+          <div class="spc-left">
+            <div style="font-size:17px; font-weight:900; color:#FFF;">KM 12,0 – 16,0</div>
+            <div style="font-size:10.5px; color:rgba(255,255,255,0.4); text-transform:uppercase; margin-top:2px;">Waldwege</div>
+          </div>
+          <div class="spc-center">
+            Breite Waldautobahnen. Rhythmisches Rollenlassen bei Ø 126–130 bpm. Kompakter Schritt.
+          </div>
+          <div class="spc-vp-pill">KM 16,0: Letzter Tee</div>
+        </div>
+
+        <div class="split-pill-card">
+          <div class="spc-left">
+            <div style="font-size:17px; font-weight:900; color:#FFF;">KM 16,0 – 21,4</div>
+            <div style="font-size:10.5px; color:rgba(255,255,255,0.4); text-transform:uppercase; margin-top:2px;">Finale</div>
+          </div>
+          <div class="spc-center">
+            Rollender Auslauf nach Aegidienberg. Alle Reserven mobilisieren. Zielkorridor 2:28 – 2:33 h finishen.
+          </div>
+          <div class="spc-vp-pill" style="color:#FFF; border-color:rgba(255,255,255,0.25);">Ziel Bürgerhaus</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Setup Bullets (Wetter & Verpflegung) -->
     <div class="setup-grid">
       <div class="setup-card">
         <div class="setup-header">WETTER-SETUP · 3 °C &amp; SONNE</div>
