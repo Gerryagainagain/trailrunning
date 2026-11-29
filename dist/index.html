@@ -4109,8 +4109,8 @@
           { val: '3:45', lbl: 'Zielzeit (h) [Hyp.]' },
           { val: '6°C', lbl: 'Bewölkt' }
         ],
-        mapImg: 'assets/belgenbach_cover.jpg',
-        komootUrl: 'https://www.komoot.com/de-de/tour/belgenbachtrail',
+        mapImg: 'assets/belgenbach_route_map.jpg',
+        komootUrl: 'https://www.peak-flow.app/?rennen=79ad147d-c935-4c51-a356-6efd4af7edff',
         roadbook: [
           {
             km: 'KM 0 – 6,5',
@@ -4373,7 +4373,7 @@
             <div class="map-frame">
               ${b.komootUrl ? `
                 <a href="${b.komootUrl}" target="_blank" rel="noopener noreferrer" class="map-komoot-overlay">
-                  Komoot Tour <span class="arrow">↗</span>
+                  ${b.routeLabel || 'Strecken-Route ↗'}
                 </a>
               ` : ''}
               <img src="${b.mapImg}" alt="${b.title} Streckenkarte" class="map-img">
