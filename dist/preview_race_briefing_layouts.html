@@ -593,7 +593,7 @@
     .macos-tab-view {
       display: none;
       animation: macosViewIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-      padding: 18px 22px;
+      padding: 20px 24px;
       height: calc(100% - 44px);
       box-sizing: border-box;
       overflow-y: auto;
@@ -605,33 +605,86 @@
     .macos-tab-view.view-map.active {
       display: flex;
       flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
       overflow: hidden;
+      padding: 16px 20px 18px;
     }
     .macos-tab-view.view-map .metrics-bar-5 {
-      margin-bottom: 12px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      margin-bottom: 8px;
+      padding: 0;
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
       flex-shrink: 0;
     }
     .macos-tab-view.view-map .metric-cell {
-      padding: 10px 8px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 4px 6px;
+      text-align: center;
+    }
+    .macos-tab-view.view-map .metric-num {
+      font-size: 24px;
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+    .macos-tab-view.view-map .metric-sub {
+      font-size: 9px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.45);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 3px;
     }
     .macos-tab-view.view-map .map-frame {
-      flex: 1;
-      min-height: 0;
-      margin-bottom: 0;
-      display: flex;
+      position: relative;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: #000000;
-      border-radius: 14px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      max-width: 100%;
+      flex: 1;
+      min-height: 0;
+      margin: 0 auto;
       overflow: hidden;
-      position: relative;
     }
     .macos-tab-view.view-map .map-img {
-      width: 100%;
+      max-width: 100%;
+      max-height: 100%;
       height: 100%;
-      max-height: none;
+      width: auto;
       object-fit: contain;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
       display: block;
+    }
+    .macos-tab-view.view-map .map-komoot-overlay {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(15, 17, 24, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #FFFFFF;
+      text-decoration: none;
+      z-index: 5;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
     }
     .macos-tab-view.view-roadbook.active,
     .macos-tab-view.view-gear.active {
@@ -640,8 +693,20 @@
     .macos-tab-view .timeline-marsch {
       margin-bottom: 0;
     }
+    .macos-tab-view .timeline-box-3col {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
     .macos-tab-view .setup-grid {
       margin-bottom: 0;
+    }
+    .macos-tab-view .setup-card {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
+      padding: 20px 22px;
     }
     @keyframes macosViewIn {
       from { opacity: 0; transform: translateY(3px); }
@@ -1144,7 +1209,7 @@
                 <span class="macos-dot yellow"></span>
                 <span class="macos-dot green"></span>
               </div>
-              <div class="macos-window-title">Siebengebirgs-Halbmarathon 2026 — Master Cockpit</div>
+              <div class="macos-window-title">Siebengebirgs-Halbmarathon 2026 · 21,4 km</div>
               <div class="macos-actions">
                 <a href="https://siebengebirgsmarathon.net/" target="_blank" class="macos-pill-action">Ausschreibung ↗</a>
               </div>
@@ -1241,10 +1306,6 @@
                       <span class="dot">•</span>
                       <div><strong>Peripherie:</strong> Dünnhandschuhe und Buff für die ersten 20 min, danach bei Betriebstemperatur in die Westentasche stecken.</div>
                     </li>
-                    <li class="bullet-item">
-                      <span class="dot">•</span>
-                      <div><strong>Schuhwerk:</strong> Leichter Trailschuh mit moderatem Profil für befestigte Waldwege und feuchten Schotter.</div>
-                    </li>
                   </ul>
                 </div>
 
@@ -1258,10 +1319,6 @@
                     <li class="bullet-item">
                       <span class="dot">•</span>
                       <div><strong>Stationen:</strong> An allen 4 Ladestationen nur im Gehen warmen Tee/Cola greifen (max. 10–15 s). Keine Stehpausen.</div>
-                    </li>
-                    <li class="bullet-item">
-                      <span class="dot">•</span>
-                      <div><strong>Recovery:</strong> Nach dem Sonntags-Wettkampf sind Montag und Dienstag zwingend 2 volle Tage vollständige Erholung (Ruhetag / CHILL / passiv).</div>
                     </li>
                   </ul>
                 </div>
@@ -1557,7 +1614,7 @@
                 <span class="macos-dot yellow"></span>
                 <span class="macos-dot green"></span>
               </div>
-              <div class="macos-window-title">Belgenbachtrail 2027 — Master Cockpit</div>
+              <div class="macos-window-title">Belgenbachtrail 2027 · 30,7 km</div>
               <div class="macos-actions">
                 <a href="https://belgenbachtrail.de/" target="_blank" class="macos-pill-action">Ausschreibung ↗</a>
               </div>
@@ -2019,7 +2076,7 @@
                 <span class="macos-dot yellow"></span>
                 <span class="macos-dot green"></span>
               </div>
-              <div class="macos-window-title">Rureifel Trail RET22 — Master Cockpit</div>
+              <div class="macos-window-title">Rureifel Trail RET22 · 22,8 km</div>
               <div class="macos-actions">
                 <a href="https://tracedetrail.fr/fr/trace/275720" target="_blank" class="macos-pill-action">Track ↗</a>
               </div>
@@ -2476,7 +2533,7 @@
                 <span class="macos-dot yellow"></span>
                 <span class="macos-dot green"></span>
               </div>
-              <div class="macos-window-title">Tschirgant Sky Run TS16 — Master Cockpit</div>
+              <div class="macos-window-title">Tschirgant Sky Run TS16 · 16,9 km</div>
               <div class="macos-actions">
                 <a href="https://tracedetrail.fr/en/trace/224096" target="_blank" class="macos-pill-action">Track ↗</a>
               </div>
@@ -2827,7 +2884,7 @@
                 <span class="macos-dot yellow"></span>
                 <span class="macos-dot green"></span>
               </div>
-              <div class="macos-window-title">Drachenlauf Königswinter — Master Cockpit</div>
+              <div class="macos-window-title">Drachenlauf Königswinter · 26,0 km</div>
               <div class="macos-actions">
                 <a href="https://drachenlauf.net/" target="_blank" class="macos-pill-action">Ausschreibung ↗</a>
               </div>
