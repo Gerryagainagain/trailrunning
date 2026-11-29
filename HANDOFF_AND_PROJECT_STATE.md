@@ -1,6 +1,6 @@
 # 🏃‍♂️ RUNNING GUIDE – HANDOFF & PROJECT STATE DOCUMENT
 
-**Document Version:** 12.19 (Realdaten Key Longrun Erkrath 29.11. 15,27k / 372 Hm eingepflegt & 7G-HM Prognose-Check · v12.19)  
+**Document Version:** 12.20 (Wetter- & Ausrüstungs-Briefing 7G-HM auf 3 °C & Sonne kalibriert · v12.20)  
 **Last Updated:** November 29, 2026  
 **Repository:** `https://github.com/Gerryagainagain/trailrunning.git`  
 **Live Application URLs:**
@@ -19,7 +19,11 @@
 
 ---
 
-## 📌 1. Project Overview & Release Freeze State (v12.19)
+## 📌 1. Project Overview & Release Freeze State (v12.20)
+
+- **7G-HM Briefing an Witterung angepasst (v12.20):**
+  - Startzeit auf **09:50 Uhr (Startgruppe 2)** synchronisiert.
+  - Witterungs-Setup für **3 °C & Sonne**: Dünnes Longsleeve + Wind-/Laufweste; Dünnhandschuhe und Buff für die ersten 20 min; Allround-Trailschuhe für feste, griffige Forstwege; 1x 500ml Malto-Flask körpernah.
 
 - **Reallauf Sonntag 29.11.2026 (Key Longrun Erkrath) fest verankert (v12.19):**
   - **Realdaten (Garmin Connect):**
