@@ -1,7 +1,7 @@
 # 🏃‍♂️ RUNNING GUIDE – HANDOFF & PROJECT STATE DOCUMENT
 
-**Document Version:** 12.34 (Apple HIG 3-Reiter Briefing-Modal global ausgerollt · v12.34)  
-**Last Updated:** November 29, 2026  
+**Document Version:** 12.35 (Multi-Map Pills & Alpenvereinaktiv für TS16 · v12.35)  
+**Last Updated:** November 30, 2026  
 **Repository:** `https://github.com/Gerryagainagain/trailrunning.git`  
 **Live Application URLs:**
 - **Eigene Domain (Produktiv):** [https://gerhardschmal.de/trail/](https://gerhardschmal.de/trail/) (DomainFactory cPanel: `/public_html/gerhardschmal_de/page/trail/`)
@@ -19,7 +19,13 @@
 
 ---
 
-## 📌 1. Project Overview & Release Freeze State (v12.34)
+## 📌 1. Project Overview & Release Freeze State (v12.35)
+
+- **Multi-Map Pills & Alpenvereinaktiv Integration für TS16 (v12.35):**
+  - **Zweite Karten-Pill im Modal:** Für den Tschirgant Sky Run TS16 (`ts16`) wurde neben dem bisherigen Track auf Trace de Trail eine zweite Pill für die offizielle Alpenvereinaktiv-Tour (`https://www.alpenvereinaktiv.com/de/tour/tschirgantskyrun-ts16/207466148/#caml=a14,1s2n7d,7t8fm9,0,0&dm=1`) integriert.
+  - **Flexible Container-Architektur (`.map-overlays-container`):** Überlagert die Streckenkarte oben rechts mit konsistentem Apple-HIG-Styling (`gap: 8px`, flex-wrap, max-width Begrenzung gegen Überlappung auf Mobilgeräten).
+  - **Single-Source-of-Truth:** Beide Links sind nun sowohl im Modal (`routeLinks`) als auch im interaktiven Kalender (Klick auf 12.06.2027) nahtlos erreichbar.
+  - **Synchronisation:** `styles.css` auf v12.35 angehoben, nach `dist/` repliziert.
 
 - **Apple HIG 3-Reiter Briefing-Modal global ausgerollt (v12.34):**
   - **Native Modal-Architektur:** Einzige, native Hülle (`.race-drawer`) ohne künstliche macOS-Window-Ampeln oder doppelte Rahmen.

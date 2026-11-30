@@ -1379,6 +1379,23 @@
       border: 1px solid rgba(255, 255, 255, 0.15);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
     }
+    .map-overlays-container {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 10;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      max-width: calc(100% - 20px);
+    }
+    .map-overlays-container .map-komoot-overlay {
+      position: static;
+      top: auto;
+      right: auto;
+    }
     .map-komoot-overlay {
       position: absolute;
       top: 10px;
@@ -3394,6 +3411,10 @@
         organizerLabel: 'Offizielle Ausschreibung ↗',
         routeUrl: 'https://tracedetrail.fr/en/trace/224096',
         routeLabel: 'Trace de Trail Track ↗',
+        routeLinks: [
+          { url: 'https://tracedetrail.fr/en/trace/224096', label: 'Trace de Trail ↗' },
+          { url: 'https://www.alpenvereinaktiv.com/de/tour/tschirgantskyrun-ts16/207466148/#caml=a14,1s2n7d,7t8fm9,0,0&dm=1', label: 'Alpenvereinaktiv ↗' }
+        ],
         useCockpit: true,
         metrics: [
           { val: '16.9', lbl: 'Kilometer' },
@@ -3550,11 +3571,21 @@
 
               ${b.mapImg ? `
                 <div class="map-frame" style="margin-bottom:0;">
-                  ${(b.komootUrl || b.routeUrl) ? `
-                    <a href="${b.komootUrl || b.routeUrl}" target="_blank" rel="noopener noreferrer" class="map-komoot-overlay">
-                      ${b.routeLabel || 'Komoot Tour ↗'}
-                    </a>
-                  ` : ''}
+                  ${(() => {
+                    const links = (b.routeLinks && b.routeLinks.length)
+                      ? b.routeLinks
+                      : ((b.komootUrl || b.routeUrl) ? [{ url: b.komootUrl || b.routeUrl, label: b.routeLabel || 'Komoot Tour ↗' }] : []);
+                    if (!links.length) return '';
+                    return `
+                      <div class="map-overlays-container">
+                        ${links.map(l => `
+                          <a href="${l.url}" target="_blank" rel="noopener noreferrer" class="map-komoot-overlay">
+                            ${l.label}
+                          </a>
+                        `).join('')}
+                      </div>
+                    `;
+                  })()}
                   <img src="${b.mapImg}" alt="${b.title} Streckenkarte &amp; Höhenprofil" class="map-img">
                 </div>
               ` : ''}

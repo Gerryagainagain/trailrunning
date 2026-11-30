@@ -2415,6 +2415,25 @@ body, body.clean-theme {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
 
+.briefing-tab-view.view-map .map-overlays-container {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 10;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: calc(100% - 20px);
+}
+
+.briefing-tab-view.view-map .map-overlays-container .map-komoot-overlay {
+  position: static;
+  top: auto;
+  right: auto;
+}
+
 .briefing-tab-view.view-map .map-komoot-overlay {
   position: absolute;
   top: 10px;
