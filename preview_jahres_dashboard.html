@@ -2777,7 +2777,7 @@
       }
       if (mIdx === 8) { // Sep
         if (d <= 5) return 'build-light'; // KW 35 (01.–05. Sep): Ausklang Re-Aktivierung
-        if (d === 11) return 'option'; // Option: Ultra Trail Müllerthal 21 km (~600 Hm)
+        if (d === 11) return 'option'; // Option: Ultra Trail Müllerthal Shorty 20,9 km (677 Hm)
         return 'build'; // KW 36–39 (06.–30. Sep): Spezifischer Drachenlauf-Aufbau
       }
 
@@ -3050,7 +3050,8 @@
         return;
       }
       if (mIdx === 8 && day === 11) {
-        keyEl.innerHTML = 'Option: 11. September 2027 · Ultra Trail Müllerthal (21 km · ~600 Hm) · <a href="https://www.utml.lu/" target="_blank" rel="noopener noreferrer" class="option-reg-link">Zur Anmeldung / Infos ↗</a>';
+        keyEl.innerHTML = 'Option: 11. September 2027 · Ultra Trail Müllerthal Shorty (20,9 km · 677 Hm · Heringer Millen) · <a href="https://www.utml.lu/" target="_blank" rel="noopener noreferrer" class="option-reg-link">Infos ↗</a> · <a href="https://tracedetrail.fr/fr/trace/284388" target="_blank" rel="noopener noreferrer" class="option-reg-link">Trace de Trail ↗</a>';
+        openRaceDrawer('muellerthal');
         return;
       }
       if (mIdx === 10 && day === 7) {
@@ -3570,6 +3571,62 @@
           bullets: [
             { label: 'Treibstoff', text: '1× 500 ml Softflask mit Malto-Lösung körpernah (bei Temperaturen > 24 °C zweite 500 ml Flask mit Wasser einplanen).' },
             { label: 'Station R1', text: 'Einzige Strecken-VP R1 bei ca. KM 9,0 (~435 m) direkt vor dem langen Rückanstieg aufs Plateau – im Gehen trinken und bei Bedarf nachfüllen.' }
+          ]
+        }
+      },
+      muellerthal: {
+        title: 'Ultra Trail Müllerthal [OPTION]',
+        subtitle: 'Samstag, 11. September 2027 · Heringer Millen / Luxemburg',
+        targetPill: '[OPTION] · UTML Shorty · 20,9 km · 677 Hm D+',
+        organizerUrl: 'https://www.utml.lu/',
+        organizerLabel: 'Offizielle Website ↗',
+        routeUrl: 'https://tracedetrail.fr/fr/trace/284388',
+        routeLabel: 'Trace de Trail Track ↗',
+        useCockpit: true,
+        metrics: [
+          { val: '20.9', lbl: 'Kilometer' },
+          { val: '+677', lbl: 'Höhenmeter D+' },
+          { val: '13:30', lbl: 'Start Millen' },
+          { val: '32.4', lbl: 'Hm/km Dichte' },
+          { val: '370m', lbl: 'Max. Höhe [Opt.]' }
+        ],
+        mapImg: 'assets/muellerthal_route_map.jpg',
+        mapFit: 'contain',
+        roadbook: [
+          {
+            km: 'KM 0 – 4,5',
+            tactic: 'Start Heringer Millen (~200 m), direkt steiler Auftakt-Anstieg (> 20–30 %) aufs Hochplateau (~320 m). Ruhiges Power-Hiking, Laktat vermeiden, Puls sauber deckeln.',
+            vp: 'Richtung Consdorf'
+          },
+          {
+            km: 'KM 4,5 – 10,0',
+            tactic: 'Typisches Müllerthal-Sägezahnprofil über Sandsteinfelsen und Wurzelpfade (Consdorf → Scheidgen). Kurze, steile Stiche (> 20 %) konsequent gehen.',
+            vp: 'Schleife Scheidgen (KM 8–10)'
+          },
+          {
+            km: 'KM 10,0 – 16,0',
+            tactic: 'Wellige Passagen auf Höhenniveau (~300–370 m) über Bech zurück Richtung Consdorf. Gleichmäßigen Rhythmus halten und regelmäßig aus der Malto-Flask trinken.',
+            vp: 'Strecken-VP & Malto-Flask'
+          },
+          {
+            km: 'KM 16,0 – 20,9',
+            tactic: 'Technischer Abstieg zurück ins Tal (~200 m) mit kurzer, giftiger Schlussrampe kurz vor dem Ziel. Trittsicherheit auf Fels und Wurzeln wahren.',
+            vp: 'Ziel Heringer Millen',
+            isFinish: true
+          }
+        ],
+        weatherSetup: {
+          title: 'WETTER & TERRAIN · SPÄTSOMMER LUXEMBURG',
+          bullets: [
+            { label: 'Kleidung', text: 'Spätsommer-Setup (Kurzarm-Shirt/Singlet). In den engen Sandsteinschluchten bleibt es auch bei Sonne schattig und teils feucht.' },
+            { label: 'Terrain-Hinweis', text: 'Viele kurze, sehr steile Fels- und Treppenstiche (> 20–30 % im Profil). Bei Einbindung im Drachenlauf-Block kontrolliert laufen, nicht am Limit.' }
+          ]
+        },
+        nutritionSetup: {
+          title: 'VERPFLEGUNG · GRAB & GO (20,9 KM)',
+          bullets: [
+            { label: 'Treibstoff', text: '2× 500 ml Softflasks (1× Malto-Lösung körpernah, 1× Wasser) – wichtig bei warmem Nachmittagsstart.' },
+            { label: 'Stationen', text: 'An den Strecken-VPs zügig im Gehen Wasser/Cola/Banane greifen und Flasks bei Bedarf nachfüllen.' }
           ]
         }
       },

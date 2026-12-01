@@ -1,6 +1,6 @@
 # 🏃‍♂️ RUNNING GUIDE – HANDOFF & PROJECT STATE DOCUMENT
 
-**Document Version:** 12.45 (Müllerthal Q3-Card auf Option + Direktlink angeglichen · v12.45)  
+**Document Version:** 12.46 (Ultra Trail Müllerthal [OPTION] Briefing-Modal, Track #284388 & Karte · v12.46)  
 **Last Updated:** December 01, 2026  
 **Repository:** `https://github.com/Gerryagainagain/trailrunning.git`  
 **Live Application URLs:**
@@ -19,7 +19,12 @@
 
 ---
 
-## 📌 1. Project Overview & Release Freeze State (v12.45)
+## 📌 1. Project Overview & Release Freeze State (v12.46)
+
+- **Ultra Trail Müllerthal [OPTION] Briefing-Modal & Trace-de-Trail-Karte hinterlegt (v12.46):**
+  - **Realdaten (Trace de Trail #284388 · UTML Shorty):** Auf die exakten Track-Werte **20,9 km / +677 Hm D+ (32,4 Hm/km)** ab/an Heringer Millen aktualisiert (bisher `21,0 km / ~600 Hm`).
+  - **Streckenkarte & Profil:** Hochgeladenes Karten-/Höhenprofil-Bild (`1024×588`) als `assets/muellerthal_route_map.jpg` (und `dist/assets/`) gespeichert und unbeschnitten via `mapFit: 'contain'` integriert.
+  - **3-Reiter-Modal (`raceBriefings.muellerthal`):** V1-Telemetrie-Kacheln ohne geratene Zielzeit (§ 8), 4-Stufen-Roadbook entlang des Sägezahn-Sandsteinprofils (Consdorf, Scheidgen, Bech, Heringer Millen), Malto-Softflask-Verpflegung (§ 9) sowie Direktlink-Pill zu `https://tracedetrail.fr/fr/trace/284388`. Öffnet sich per Klick auf Q3-Karte `Müllerthal (Option)` und Tag `11.09.2027`.
 
 - **Q3-Option Müllerthal konsistent angeglichen (v12.45):**
   - `muellerthal` in `seasonCardsData[2]` ([index.html](file:///Users/Gerhard/Desktop/running_guide/index.html)) um `Müllerthal (Option)` und `externalUrl: 'https://www.utml.lu/'` ergänzt → erhält damit automatisch dieselbe neutrale Apple-Glass-Pfeil-Pill wie `UTHA (Option)` und `Fantômes (Option)`.
