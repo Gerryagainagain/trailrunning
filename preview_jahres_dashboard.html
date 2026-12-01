@@ -1379,6 +1379,11 @@
       border: 1px solid rgba(255, 255, 255, 0.15);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
     }
+    .map-img.map-fit-contain {
+      object-fit: contain;
+      object-position: center center;
+      background: var(--color-bg-node-dark);
+    }
     .map-overlays-container {
       position: absolute;
       top: 10px;
@@ -2998,6 +3003,7 @@
       // 2. OPTIONALE LÄUFE (LILA GESTRICHELT MIT KLICKBAREN ANMELDELINKS)
       if (mIdx === 7 && day === 1) {
         keyEl.innerHTML = 'Option: 01. August 2027 · UTHA 15KM (15,0 km · 503 Hm · Rundkurs Baraque de Fraiture · Start 10:00 · Camper vor Ort) · <a href="https://utha.be/de/epreuves/15km" target="_blank" rel="noopener noreferrer" class="option-reg-link">Zur Ausschreibung / Infos ↗</a>';
+        openRaceDrawer('utha15');
         return;
       }
       if (mIdx === 8 && day === 11) {
@@ -3468,6 +3474,62 @@
           ]
         }
       },
+      utha15: {
+        title: 'UTHA 15KM [OPTION]',
+        subtitle: 'Sonntag, 01. August 2027 · Baraque de Fraiture / Hochardennen',
+        targetPill: '[OPTION] · 15,0 km · 503 Hm D+ · Rundkurs ab Basecamp',
+        organizerUrl: 'https://utha.be/de/epreuves/15km',
+        organizerLabel: 'Offizielle Ausschreibung ↗',
+        routeUrl: 'https://utha.be/de/epreuves/15km',
+        routeLabel: 'UTHA 15KM Profil ↗',
+        useCockpit: true,
+        metrics: [
+          { val: '15.0', lbl: 'Kilometer' },
+          { val: '+503', lbl: 'Höhenmeter D+' },
+          { val: '10:00', lbl: 'Start Fraiture' },
+          { val: '33.5', lbl: 'Hm/km Dichte' },
+          { val: '652m', lbl: 'Plateau [Opt.]' }
+        ],
+        mapImg: 'assets/utha15_route_map.png',
+        mapFit: 'contain',
+        roadbook: [
+          {
+            km: 'KM 0 – 4,8',
+            tactic: 'Start Baraque de Fraiture (~620 m). Langer Auftakt-Downhill (-200 Hm bis ~420 m). Defensiv anrollen, Quadrizeps schonen, Puls unter VT1 (< 118 bpm) halten.',
+            vp: 'Startplateau (620 m)'
+          },
+          {
+            km: 'KM 4,8 – 8,5',
+            tactic: 'Erster Steilstich (+140 Hm auf ~560 m) im zügigen Power-Hiking, danach zweiter langer Abstieg zum Tiefpunkt (~390 m) und Gegenanstieg zur VP.',
+            vp: 'R1 (KM 9,0): Wasser & VP'
+          },
+          {
+            km: 'KM 8,5 – 14,0',
+            tactic: 'Der eigentliche Rückanstieg aufs Plateau (~435 m → ~545 m in zwei Wellen). Gleichmäßiger Rhythmus, Körner für den Schlusskilometer aufheben.',
+            vp: 'Malto-Softflask nutzen'
+          },
+          {
+            km: 'KM 14,0 – 15,0',
+            tactic: 'Finaler Steil-Kick (+75 Hm direkt vor dem Ziel auf ~620 m). Saubere Schrittfrequenz bis ins Basecamp durchziehen.',
+            vp: 'Ziel Baraque de Fraiture',
+            isFinish: true
+          }
+        ],
+        weatherSetup: {
+          title: 'WETTER & LOGISTIK · HOCHPLATEAU (652 M)',
+          bullets: [
+            { label: 'Klima & Kleidung', text: 'Hochsommer auf 652 m (oft 3–4 °C kühler und luftiger als im Tal). Leichtes Laufshirt/Singlet & luftige Cap gegen Sonne.' },
+            { label: 'Camper & Start', text: 'Basecamp direkt an der Skistation Baraque de Fraiture (Start 10:00 Uhr, Rundkurs ohne Shuttle). Stellplatz-Regelung vorab auf utha.be prüfen.' }
+          ]
+        },
+        nutritionSetup: {
+          title: 'VERPFLEGUNG · GRAB & GO (15,0 KM)',
+          bullets: [
+            { label: 'Treibstoff', text: '1× 500 ml Softflask mit Malto-Lösung körpernah (bei Temperaturen > 24 °C zweite 500 ml Flask mit Wasser einplanen).' },
+            { label: 'Station R1', text: 'Einzige Strecken-VP R1 bei ca. KM 9,0 (~435 m) direkt vor dem langen Rückanstieg aufs Plateau – im Gehen trinken und bei Bedarf nachfüllen.' }
+          ]
+        }
+      },
       drachenlauf: {
         title: 'Drachenlauf Königswinter',
         subtitle: 'Sonntag, 24. Oktober 2027 · Königswinter / Thomasberg',
@@ -3591,7 +3653,7 @@
                       </div>
                     `;
                   })()}
-                  <img src="${b.mapImg}" alt="${b.title} Streckenkarte &amp; Höhenprofil" class="map-img">
+                  <img src="${b.mapImg}" alt="${b.title} Streckenkarte &amp; Höhenprofil" class="map-img${b.mapFit === 'contain' ? ' map-fit-contain' : ''}">
                 </div>
               ` : ''}
             </div>

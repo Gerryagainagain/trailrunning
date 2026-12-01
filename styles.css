@@ -2415,6 +2415,12 @@ body, body.clean-theme {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
 
+.briefing-tab-view.view-map .map-img.map-fit-contain {
+  object-fit: contain !important;
+  object-position: center center !important;
+  background: var(--color-bg-node-dark);
+}
+
 .briefing-tab-view.view-map .map-overlays-container {
   position: absolute;
   top: 10px;

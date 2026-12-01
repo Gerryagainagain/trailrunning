@@ -1,6 +1,6 @@
 # 🏃‍♂️ RUNNING GUIDE – HANDOFF & PROJECT STATE DOCUMENT
 
-**Document Version:** 12.36 (Sommer-Option UTHA 15KM in Q3 integriert · v12.36)  
+**Document Version:** 12.37 (UTHA 15KM [OPTION] 3-Reiter Briefing-Modal & Höhenprofil · v12.37)  
 **Last Updated:** December 01, 2026  
 **Repository:** `https://github.com/Gerryagainagain/trailrunning.git`  
 **Live Application URLs:**
@@ -19,7 +19,13 @@
 
 ---
 
-## 📌 1. Project Overview & Release Freeze State (v12.36)
+## 📌 1. Project Overview & Release Freeze State (v12.37)
+
+- **UTHA 15KM [OPTION] Briefing-Modal & Höhenprofil hinterlegt (v12.37):**
+  - **Asset:** Offizielles Höhenprofil (15,019 km / 503 m D+) bereinigt (fremder Close-Button oben rechts entfernt) und als `assets/utha15_route_map.png` (sowie `dist/assets/utha15_route_map.png`) gespeichert.
+  - **3-Reiter-Modal (`raceBriefings.utha15`):** Vollwertiges Briefing mit Status `[OPTION]` (keine geschätzte Zielzeit gem. § 8, stattdessen echte Steigungsdichte `33.5 Hm/km` & Plateauhöhe `652m`), 4-Stufen-Roadbook für das invertierte Plateau-Profil (Auftakt-Downhill -200 Hm, VP `R1` bei KM 9,0, Schluss-Kick +75 Hm) sowie Malto-Softflask-Verpflegung (§ 9) und Camper-Basecamp-Infos.
+  - **Darstellung (`.map-fit-contain`):** Unbeschnittene Anzeige des 1024×483-Breitformat-Höhenprofils auf Token-Basis (`var(--color-bg-node-dark)`).
+  - **Trigger:** Öffnet sich direkt per Klick auf die Q3-Shelf-Karte `UTHA (Option)` sowie auf den `01.08.2027` im Jahreskalender.
 
 - **Sommer-Option UTHA 15KM (01.08.2027) in Q3 integriert (v12.36):**
   - **Kalender-Markierung:** Sonntag, 01.08.2027 (`mIdx === 7, d === 1`) im Jahreskalender als lila gestrichelte Option (`.phase-option`) hinterlegt.
