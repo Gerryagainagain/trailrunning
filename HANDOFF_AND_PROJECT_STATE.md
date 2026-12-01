@@ -1,6 +1,6 @@
 # 🏃‍♂️ RUNNING GUIDE – HANDOFF & PROJECT STATE DOCUMENT
 
-**Document Version:** 12.39 (Lokales Cover-Bild utha_cover.webp für beide August-Optionen · v12.39)  
+**Document Version:** 12.40 (7G-HM Briefing an Frost-Wettervorhersage -1 bis +2 °C angepasst · v12.40)  
 **Last Updated:** December 01, 2026  
 **Repository:** `https://github.com/Gerryagainagain/trailrunning.git`  
 **Live Application URLs:**
@@ -19,7 +19,11 @@
 
 ---
 
-## 📌 1. Project Overview & Release Freeze State (v12.39)
+## 📌 1. Project Overview & Release Freeze State (v12.40)
+
+- **7G-HM Briefing an Frost-Wettervorhersage angepasst (v12.40):**
+  - **Wetterdaten Sonntag 06.12.2026:** `-1 bis 0 °C` am Start (09:50 Uhr), `+2 °C` um 13:00 Uhr, durchgehend sonnig, `10 km/h` Mittelwind, kein Regen.
+  - **Modal-Update (`raceBriefings['7ghm']`):** Metric auf `0–2°C · Sonne · 10 km/h`, Kleidung auf Funktions-Longsleeve/Merino + Windweste + lange Lauf-Tight + Handschuhe/Buff/Stirnband (keine Schuhe, keine Gels) sowie Hinweis auf Reifglätte im Schatten und lauwarm angemischte Malto-Softflask körpernah in der Weste.
 
 - **Cover-Bild für beide August-Optionen hinterlegt (v12.39):**
   - Offizielles UTHA-Steilhang-Foto (`1920×1280` WebP) lokal als `assets/utha_cover.webp` (und `dist/assets/utha_cover.webp`) gespeichert.
