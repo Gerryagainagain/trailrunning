@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="tokens.css?v=12.29">
-  <link rel="stylesheet" href="styles.css?v=12.35">
+  <link rel="stylesheet" href="styles.css?v=12.36">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -3237,7 +3237,7 @@
       },
       2: {
         heading: 'Juli – Sept 2027',
-        keyEvent: 'Drachenlauf-Aufbau & Option: Trail Müllerthal',
+        keyEvent: 'Optionen: UTHA 15KM (01.08.) & Trail Müllerthal (11.09.) · Drachenlauf-Aufbau',
         months: [
           { name: 'Juli', mIdx: 6, days: 31, startOffset: 3, trips: [] },
           { name: 'August', mIdx: 7, days: 31, startOffset: 6, trips: [] },
@@ -3381,6 +3381,19 @@
       ],
       2: [ // Q3
         {
+          id: 'utha15',
+          isTrip: false,
+          externalUrl: 'https://utha.be/de/epreuves/15km',
+          title: 'UTHA 15KM (Option)',
+          shortTitle: 'UTHA (Option)',
+          date: '01.08.',
+          km: '15,0',
+          hm: '503',
+          imageUrl: 'assets/ardennen_cover.jpg',
+          bgPosition: 'center center',
+          bg: 'linear-gradient(135deg, #201a2b, #100d18)'
+        },
+        {
           id: 'muellerthal',
           isTrip: false,
           title: 'Ultra Trail Müllerthal',
@@ -3484,8 +3497,9 @@
         return ''; // Sommerpause & freie Grundlagenerhaltung
       }
       if (mIdx === 7) { // Aug
+        if (d === 1) return 'option'; // Option: UTHA 15KM (15,0 km · 503 Hm · Baraque de Fraiture)
         if (d >= 23) return 'build-light'; // Ab KW 34 (23.–31. Aug): Einstieg Höhenmeteraufbau Drachenlauf
-        return ''; // 01.–22. Aug (KW 31–33): Reiner Grundlagenerhalt & Sommer (neutral)
+        return ''; // 02.–22. Aug (KW 31–33): Reiner Grundlagenerhalt & Sommer (neutral)
       }
       if (mIdx === 8) { // Sep
         if (d <= 5) return 'build-light'; // KW 35 (01.–05. Sep): Ausklang Re-Aktivierung
@@ -3632,7 +3646,11 @@
 
       let html = '';
       visibleCards.forEach(c => {
-        const clickHandler = c.raceKey ? `onclick="openRaceDrawer('${c.raceKey}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openRaceDrawer('${c.raceKey}');}" role="button" tabindex="0" aria-label="${c.title} Briefing öffnen"` : '';
+        const clickHandler = c.raceKey
+          ? `onclick="openRaceDrawer('${c.raceKey}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openRaceDrawer('${c.raceKey}');}" role="button" tabindex="0" aria-label="${c.title} Briefing öffnen"`
+          : (c.externalUrl
+            ? `onclick="window.open('${c.externalUrl}', '_blank', 'noopener,noreferrer')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.open('${c.externalUrl}', '_blank', 'noopener,noreferrer');}" role="button" tabindex="0" aria-label="${c.title} Infos öffnen"`
+            : '');
         const bgImg = c.imageUrl ? `background-image: url('${c.imageUrl}');` : '';
         const bgPos = c.bgPosition ? `background-position: ${c.bgPosition};` : '';
         const badgeHtml = (c.isTrip && c.badge) ? `<div class="shelf-card-badge ${c.badgeClass}">${c.badge}</div>` : '';
@@ -3899,6 +3917,10 @@
       }
 
       // 2. OPTIONALE LÄUFE (LILA GESTRICHELT MIT KLICKBAREN ANMELDELINKS)
+      if (mIdx === 7 && day === 1) {
+        keyEl.innerHTML = 'Option: 01. August 2027 · UTHA 15KM (15,0 km · 503 Hm · Rundkurs Baraque de Fraiture · Start 10:00 · Camper vor Ort) · <a href="https://utha.be/de/epreuves/15km" target="_blank" rel="noopener noreferrer" class="option-reg-link">Zur Ausschreibung / Infos ↗</a>';
+        return;
+      }
       if (mIdx === 8 && day === 11) {
         keyEl.innerHTML = 'Option: 11. September 2027 · Ultra Trail Müllerthal (21 km · ~600 Hm) · <a href="https://www.utml.lu/" target="_blank" rel="noopener noreferrer" class="option-reg-link">Zur Anmeldung / Infos ↗</a>';
         return;

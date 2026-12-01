@@ -1,7 +1,7 @@
 # 🏃‍♂️ RUNNING GUIDE – HANDOFF & PROJECT STATE DOCUMENT
 
-**Document Version:** 12.35 (Multi-Map Pills & Alpenvereinaktiv für TS16 · v12.35)  
-**Last Updated:** November 30, 2026  
+**Document Version:** 12.36 (Sommer-Option UTHA 15KM in Q3 integriert · v12.36)  
+**Last Updated:** December 01, 2026  
 **Repository:** `https://github.com/Gerryagainagain/trailrunning.git`  
 **Live Application URLs:**
 - **Eigene Domain (Produktiv):** [https://gerhardschmal.de/trail/](https://gerhardschmal.de/trail/) (DomainFactory cPanel: `/public_html/gerhardschmal_de/page/trail/`)
@@ -19,7 +19,13 @@
 
 ---
 
-## 📌 1. Project Overview & Release Freeze State (v12.35)
+## 📌 1. Project Overview & Release Freeze State (v12.36)
+
+- **Sommer-Option UTHA 15KM (01.08.2027) in Q3 integriert (v12.36):**
+  - **Kalender-Markierung:** Sonntag, 01.08.2027 (`mIdx === 7, d === 1`) im Jahreskalender als lila gestrichelte Option (`.phase-option`) hinterlegt.
+  - **Interaktive Info & Direktlink:** Klick auf den 01.08.2027 zeigt Eckdaten (15,0 km · 503 Hm · Rundkurs Baraque de Fraiture · Start 10:00 · Camper vor Ort) samt Link zu `https://utha.be/de/epreuves/15km`.
+  - **Q3-Regal (Shelf):** Neue klickbare Option-Karte `UTHA (Option) · 15k / +503M` chronologisch vor Müllerthal eingepflegt (`externalUrl`-Support in `renderSeasonShelf`).
+  - **Synchronisation:** [index.html](file:///Users/Gerhard/Desktop/running_guide/index.html) (`styles.css?v=12.36`), [preview_jahres_dashboard.html](file:///Users/Gerhard/Desktop/running_guide/preview_jahres_dashboard.html) und `dist/` abgeglichen.
 
 - **Multi-Map Pills & Alpenvereinaktiv Integration für TS16 (v12.35):**
   - **Zweite Karten-Pill im Modal:** Für den Tschirgant Sky Run TS16 (`ts16`) wurde neben dem bisherigen Track auf Trace de Trail eine zweite Pill für die offizielle Alpenvereinaktiv-Tour (`https://www.alpenvereinaktiv.com/de/tour/tschirgantskyrun-ts16/207466148/#caml=a14,1s2n7d,7t8fm9,0,0&dm=1`) integriert.
