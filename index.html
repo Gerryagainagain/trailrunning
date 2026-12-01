@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="tokens.css?v=12.29">
-  <link rel="stylesheet" href="styles.css?v=12.46">
+  <link rel="stylesheet" href="styles.css?v=12.47">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -164,6 +164,21 @@
 
     .brand-title:active {
       opacity: 0.6;
+    }
+
+    .brand-version {
+      margin-left: 7px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: none;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.24;
+      transition: opacity var(--transition-fast, 0.15s ease);
+    }
+
+    .brand-title:hover .brand-version {
+      opacity: 0.55;
     }
 
     .master-segmented-control {
@@ -3027,7 +3042,7 @@
 
     <!-- MASTER HEADER MIT SEGMENTED CONTROL & SYNC -->
     <header>
-      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027</div>
+      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.47</span></div>
       
       <!-- NAV-PAGER: Integriert in Kopfzeile (Variante 2) -->
       <div class="season-nav-pager" id="seasonNavPager">
@@ -3249,6 +3264,15 @@
 
   <script>
     // Hard Reload Funktion: Leert Cache Storage und erzwingt frisches Laden via Cache-Buster Timestamp
+    (function syncAppVersionTag() {
+      const tag = document.getElementById('appVersionTag');
+      const cssLink = document.querySelector('link[href*="styles.css?v="]');
+      if (tag && cssLink) {
+        const m = cssLink.getAttribute('href').match(/[?&]v=([^&]+)/);
+        if (m && m[1]) tag.textContent = 'v' + m[1];
+      }
+    })();
+
     async function forceHardReload() {
       try {
         if ('caches' in window) {

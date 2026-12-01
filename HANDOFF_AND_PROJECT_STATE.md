@@ -1,6 +1,6 @@
 # 🏃‍♂️ RUNNING GUIDE – HANDOFF & PROJECT STATE DOCUMENT
 
-**Document Version:** 12.46 (Ultra Trail Müllerthal [OPTION] Briefing-Modal, Track #284388 & Karte · v12.46)  
+**Document Version:** 12.47 (Blasse Versionsanzeige im Header mit SSOT-Sync · v12.47)  
 **Last Updated:** December 01, 2026  
 **Repository:** `https://github.com/Gerryagainagain/trailrunning.git`  
 **Live Application URLs:**
@@ -19,7 +19,11 @@
 
 ---
 
-## 📌 1. Project Overview & Release Freeze State (v12.46)
+## 📌 1. Project Overview & Release Freeze State (v12.47)
+
+- **Blasse Versionsanzeige im Header integriert (v12.47):**
+  - Direkt hinter `Trailrunning 2027` erscheint ein unauffälliges `v12.47` (`.brand-version`, `0.65rem`, `opacity: 0.24`, hellt beim Hover auf `0.55` auf).
+  - **Auto-SSOT:** Liest die Versionsnummer beim Laden automatisch aus `<link href="styles.css?v=...">` aus, sodass sie künftig nie veraltet.
 
 - **Ultra Trail Müllerthal [OPTION] Briefing-Modal & Trace-de-Trail-Karte hinterlegt (v12.46):**
   - **Realdaten (Trace de Trail #284388 · UTML Shorty):** Auf die exakten Track-Werte **20,9 km / +677 Hm D+ (32,4 Hm/km)** ab/an Heringer Millen aktualisiert (bisher `21,0 km / ~600 Hm`).
