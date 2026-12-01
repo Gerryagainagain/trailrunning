@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="tokens.css?v=12.29">
-  <link rel="stylesheet" href="styles.css?v=12.41">
+  <link rel="stylesheet" href="styles.css?v=12.42">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -1376,6 +1376,10 @@
       transform: translateY(-3px) scale(1.015);
       border-color: rgba(255, 255, 255, 0.28);
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+    }
+    .shelf-card.is-interactive.is-confirmed-race:hover {
+      border-color: var(--color-brand-orange);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6), 0 0 22px var(--phase-race-glow), inset 0 0 0 1px var(--color-tint-orange-border);
     }
     .shelf-card-bg {
       position: absolute;
@@ -3280,6 +3284,7 @@
         {
           id: 'belgenbach',
           isTrip: false,
+          isConfirmed: true,
           raceKey: 'belgenbach',
           title: 'Belgenbachtrail',
           shortTitle: 'Belgenbach',
@@ -3329,6 +3334,7 @@
         {
           id: 'ret22',
           isTrip: false,
+          isConfirmed: true,
           raceKey: 'ret22',
           title: 'Rureifel Trail RET22',
           shortTitle: 'Rureifel Trail',
@@ -3365,6 +3371,7 @@
         {
           id: 'ts16',
           isTrip: false,
+          isConfirmed: true,
           raceKey: 'ts16',
           title: 'Tschirgant Sky Run TS16',
           shortTitle: 'Tschirgant Sky Run',
@@ -3430,6 +3437,7 @@
         {
           id: 'drachenlauf',
           isTrip: false,
+          isConfirmed: true,
           raceKey: 'drachenlauf',
           title: 'Drachenlauf Königswinter',
           shortTitle: 'Drachenlauf',
@@ -3669,6 +3677,10 @@
       let html = '';
       visibleCards.forEach(c => {
         const isInteractive = Boolean(c.raceKey || c.externalUrl);
+        const isConfirmedRace = Boolean(c.isConfirmed && !c.isTrip);
+        const cardClasses = ['shelf-card'];
+        if (isInteractive) cardClasses.push('is-interactive');
+        if (isConfirmedRace) cardClasses.push('is-confirmed-race');
         const clickHandler = c.raceKey
           ? `onclick="openRaceDrawer('${c.raceKey}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openRaceDrawer('${c.raceKey}');}" role="button" tabindex="0" aria-label="${c.title} Briefing öffnen"`
           : (c.externalUrl
@@ -3703,7 +3715,7 @@
         }
 
         html += `
-          <div class="shelf-card${isInteractive ? ' is-interactive' : ''}" style="background: ${c.bg};" ${clickHandler}>
+          <div class="${cardClasses.join(' ')}" style="background: ${c.bg};" ${clickHandler}>
             <div class="shelf-card-bg" style="${bgImg} ${bgPos}"></div>
             <div class="shelf-card-gradient"></div>
             ${badgeHtml}

@@ -1,6 +1,6 @@
 # 🏃‍♂️ RUNNING GUIDE – HANDOFF & PROJECT STATE DOCUMENT
 
-**Document Version:** 12.41 (Hover-Effekt nur auf klickbaren Shelf-Cards · v12.41)  
+**Document Version:** 12.42 (Oranger Hover-Glow für bestätigte Läufe im Shelf · v12.42)  
 **Last Updated:** December 01, 2026  
 **Repository:** `https://github.com/Gerryagainagain/trailrunning.git`  
 **Live Application URLs:**
@@ -19,7 +19,11 @@
 
 ---
 
-## 📌 1. Project Overview & Release Freeze State (v12.41)
+## 📌 1. Project Overview & Release Freeze State (v12.42)
+
+- **Oranger Hover-Glow für bestätigte Läufe (v12.42):**
+  - Bestätigte Saison-2027-Läufe (`belgenbach`, `ret22`, `ts16`, `drachenlauf`) erhalten via `isConfirmed: true` die Klasse `.is-confirmed-race` mit zusätzlichem orangenem Rahmen & Glow beim Mouseover (`--color-brand-orange`, `--phase-race-glow`, `--color-tint-orange-border`).
+  - Klare 3-stufige UX-Hierarchie im Shelf: statische Reise-Cards (kein Hover) vs. klickbare Optionen (neutraler Hover) vs. bestätigte Hauptläufe (Hover + oranger Glow).
 
 - **Hover & Pointer nur auf interaktiven Shelf-Cards (v12.41):**
   - `.shelf-card` nutzt standardmäßig `cursor: default;` ohne Hover-Anhebung.
