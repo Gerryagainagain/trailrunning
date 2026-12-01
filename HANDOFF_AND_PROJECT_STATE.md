@@ -1,6 +1,6 @@
 # 🏃‍♂️ RUNNING GUIDE – HANDOFF & PROJECT STATE DOCUMENT
 
-**Document Version:** 12.37 (UTHA 15KM [OPTION] 3-Reiter Briefing-Modal & Höhenprofil · v12.37)  
+**Document Version:** 12.38 (Beide August-Optionen in Q3: UTHA 15KM & Trail des Fantômes 15KM · v12.38)  
 **Last Updated:** December 01, 2026  
 **Repository:** `https://github.com/Gerryagainagain/trailrunning.git`  
 **Live Application URLs:**
@@ -19,7 +19,12 @@
 
 ---
 
-## 📌 1. Project Overview & Release Freeze State (v12.37)
+## 📌 1. Project Overview & Release Freeze State (v12.38)
+
+- **Beide August-Optionen in Q3 integriert (v12.38):**
+  - **Option 1 (So 01.08.2027):** UTHA 15KM (`15,0 km · 503 Hm · Baraque de Fraiture`, mit eigenem 3-Reiter-Modal & Höhenprofil).
+  - **Option 2 (So 08.08.2027):** Trail des Fantômes 15KM (`15,0 km · ~600–740 Hm · > 90 % Singletrails · La Roche / Nisramont · ~280–380 Starter`) als lila gestrichelte Kalender-Option (`mIdx === 7, d === 8`) und klickbare Q3-Shelf-Karte (`https://www.trailrun.be/`).
+  - **Chronologie in Q3:** `01.08. UTHA (Option)` → `08.08. Fantômes (Option)` → `11.09. Müllerthal` (Entweder-Oder-Auswahl für August, beide mit 2–3 Wochen Puffer vor dem Drachenlauf-Block ab `23.08.`).
 
 - **UTHA 15KM [OPTION] Briefing-Modal & Höhenprofil hinterlegt (v12.37):**
   - **Asset:** Offizielles Höhenprofil (15,019 km / 503 m D+) bereinigt (fremder Close-Button oben rechts entfernt) und als `assets/utha15_route_map.png` (sowie `dist/assets/utha15_route_map.png`) gespeichert.

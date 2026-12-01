@@ -2654,7 +2654,7 @@
       },
       2: {
         heading: 'Juli – Sept 2027',
-        keyEvent: 'Optionen: UTHA 15KM (01.08.) & Trail Müllerthal (11.09.) · Drachenlauf-Aufbau',
+        keyEvent: 'Optionen: UTHA 15k (01.08.), Fantômes 15k (08.08.) & Müllerthal (11.09.) · Drachenlauf-Aufbau',
         months: [
           { name: 'Juli', mIdx: 6, days: 31, startOffset: 3, trips: [] },
           { name: 'August', mIdx: 7, days: 31, startOffset: 6, trips: [] },
@@ -2733,6 +2733,7 @@
       }
       if (mIdx === 7) { // Aug
         if (d === 1) return 'option'; // Option: UTHA 15KM (15,0 km · 503 Hm · Baraque de Fraiture)
+        if (d === 8) return 'option'; // Option: Trail des Fantômes 15KM (15,0 km · ~600–740 Hm · La Roche-en-Ardenne)
         if (d >= 23) return 'build-light'; // Ab KW 34 (23.–31. Aug): Einstieg Höhenmeteraufbau Drachenlauf
         return ''; // 02.–22. Aug (KW 31–33): Reiner Grundlagenerhalt & Sommer (neutral)
       }
@@ -3004,6 +3005,10 @@
       if (mIdx === 7 && day === 1) {
         keyEl.innerHTML = 'Option: 01. August 2027 · UTHA 15KM (15,0 km · 503 Hm · Rundkurs Baraque de Fraiture · Start 10:00 · Camper vor Ort) · <a href="https://utha.be/de/epreuves/15km" target="_blank" rel="noopener noreferrer" class="option-reg-link">Zur Ausschreibung / Infos ↗</a>';
         openRaceDrawer('utha15');
+        return;
+      }
+      if (mIdx === 7 && day === 8) {
+        keyEl.innerHTML = 'Option: 08. August 2027 · Trail des Fantômes 15KM (15,0 km · ~600–740 Hm · > 90 % Singletrails · La Roche / Nisramont · ~280–380 Starter · Früh buchen) · <a href="https://www.trailrun.be/" target="_blank" rel="noopener noreferrer" class="option-reg-link">Zur Anmeldung / Infos ↗</a>';
         return;
       }
       if (mIdx === 8 && day === 11) {
