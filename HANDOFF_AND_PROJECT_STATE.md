@@ -1,6 +1,6 @@
 # 🏃‍♂️ RUNNING GUIDE – HANDOFF & PROJECT STATE DOCUMENT
 
-**Document Version:** 12.43 (Juni-Urlaub 21.–24.06. auf Bergurlaub Österreich korrigiert · v12.43)  
+**Document Version:** 12.44 (Race-Card Apple-Glass Pfeil-Pill A & Modal V1 Compact Telemetry · v12.44)  
 **Last Updated:** December 01, 2026  
 **Repository:** `https://github.com/Gerryagainagain/trailrunning.git`  
 **Live Application URLs:**
@@ -19,7 +19,11 @@
 
 ---
 
-## 📌 1. Project Overview & Release Freeze State (v12.43)
+## 📌 1. Project Overview & Release Freeze State (v12.44)
+
+- **Race-Card Pfeil-Pill (Variante A) & Modal-Typografie (V1 Compact Telemetry) ausgerollt (v12.44):**
+  - **Shelf-Cards (Variante A · Apple Glass → Orange):** Alle klickbaren Karten (`.is-interactive`) zeigen unten rechts eine abgerundete Glas-Pill mit `→` Pfeil (`backdrop-filter: blur(10px)`). Beim Mouseover dreht der Pfeil smooth um `-45°` auf `↗`; bei bestätigten Hauptläufen (`.is-confirmed-race`) wechselt die Pill auf `var(--color-brand-orange)` mit dunklem Pfeil und orangenem Glow, bei klickbaren Optionen bleibt sie neutral hellglasig. Nicht-klickbare Reise-Cards bleiben ohne Pfeil.
+  - **Modal-Metriken (V1 Compact 5er Telemetry):** `.metrics-bar-5` in allen 6 Renn-Briefings (`7ghm`, `belgenbach`, `ret22`, `ts16`, `utha15`, `drachenlauf`) auf 5 einzelne dunkle Telemetrie-Kacheln umgestellt: gesperrtes Uppercase-Micro-Label + orangenes Outline-SVG-Icon oben, ultrabreckige Display-Zahl (`900`, `tabular-nums`) + abgetrennte orangene Einheit (`km`, `m`, `Uhr`, `h`, `°C`, `m/km`) darunter. 0 px Höhenverlust für die Streckenkarte; responsives 2+2+1-Raster auf Mobilgeräten (`<= 600px`).
 
 - **Juni-Urlaub 21.–24.06. korrigiert (v12.43):**
   - Tage `21.–24. Juni 2027` in [index.html](file:///Users/Gerhard/Desktop/running_guide/index.html) und [preview_jahres_dashboard.html](file:///Users/Gerhard/Desktop/running_guide/preview_jahres_dashboard.html) von „Camping Kaub am Rhein“ auf **Bergurlaub Österreich · Aktive Erholung & Ausklang** korrigiert.

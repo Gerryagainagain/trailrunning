@@ -1308,27 +1308,65 @@
       box-sizing: border-box;
     }
 
-    /* Cockpit Components inside Race Drawer */
+    /* Cockpit Components inside Race Drawer (V1 Compact 5er Telemetry) */
     .metrics-bar-5 {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 8px;
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 14px;
-      padding: 10px 14px;
+      background: transparent;
+      border: none;
+      padding: 0;
       margin-bottom: 0;
     }
     .metric-cell {
+      background: linear-gradient(160deg, rgba(28, 30, 42, 0.92), rgba(16, 18, 26, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      padding: 10px 12px;
       text-align: left;
+      min-width: 0;
+    }
+    .metric-label-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.56);
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .metric-icon {
+      width: 12px;
+      height: 12px;
+      color: var(--color-brand-orange);
+      flex-shrink: 0;
+    }
+    .metric-value-row {
+      margin-top: 6px;
+      display: flex;
+      align-items: baseline;
+      gap: 3px;
+      line-height: 1;
     }
     .metric-num {
-      font-size: 28px;
+      font-size: 25px;
       font-weight: 900;
       line-height: 1;
-      letter-spacing: -1px;
+      letter-spacing: -0.035em;
       font-variant-numeric: tabular-nums;
       color: #FFFFFF;
+    }
+    .metric-unit {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--color-brand-orange);
+      letter-spacing: -0.01em;
+      line-height: 1;
     }
     .metric-sub {
       font-size: 9px;
@@ -3632,12 +3670,59 @@
             <div class="briefing-tab-view view-map active">
               ${b.metrics ? `
                 <div class="metrics-bar-5">
-                  ${b.metrics.map(m => `
-                    <div class="metric-cell">
-                      <div class="metric-num">${m.val}</div>
-                      <div class="metric-sub">${m.lbl}</div>
-                    </div>
-                  `).join('')}
+                  ${b.metrics.map((m, idx) => {
+                    const icons = {
+                      dist: '<svg class="metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/></svg>',
+                      elev: '<svg class="metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l7-12 4 6 3-4 4 10H3z"/></svg>',
+                      clock: '<svg class="metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+                      flag: '<svg class="metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>',
+                      sun: '<svg class="metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>'
+                    };
+                    let num = String(m.val || '');
+                    let unit = m.unit || '';
+                    let lbl = String(m.lbl || '');
+                    let icon = icons.dist;
+
+                    if (idx === 0 || /kilometer/i.test(lbl)) {
+                      icon = icons.dist;
+                      lbl = 'Distanz';
+                      unit = unit || 'km';
+                    } else if (idx === 1 || /höhenmeter/i.test(lbl)) {
+                      icon = icons.elev;
+                      lbl = /d\+/i.test(lbl) ? 'Anstieg D+' : 'Anstieg';
+                      unit = unit || 'm';
+                    } else if (idx === 2 || /start/i.test(lbl)) {
+                      icon = icons.clock;
+                      unit = unit || 'Uhr';
+                    } else if (/hm\/km/i.test(lbl)) {
+                      icon = icons.elev;
+                      lbl = 'Dichte';
+                      unit = unit || 'm/km';
+                    } else if (/zielzeit/i.test(lbl)) {
+                      icon = icons.flag;
+                      lbl = lbl.replace(/\s*\(h\)\s*/i, ' ').trim();
+                      unit = unit || 'h';
+                    } else if (/°c$/i.test(num)) {
+                      icon = icons.sun;
+                      num = num.replace(/°c$/i, '').trim();
+                      unit = '°C';
+                    } else if (/m$/i.test(num)) {
+                      icon = icons.elev;
+                      num = num.replace(/m$/i, '').trim();
+                      unit = 'm';
+                    } else {
+                      icon = icons.sun;
+                    }
+
+                    return `
+                      <div class="metric-cell">
+                        <div class="metric-label-row">${icon}<span>${lbl}</span></div>
+                        <div class="metric-value-row">
+                          <span class="metric-num">${num}</span>${unit ? `<span class="metric-unit">${unit}</span>` : ''}
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
                 </div>
               ` : ''}
 

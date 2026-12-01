@@ -2383,6 +2383,81 @@ body, body.clean-theme {
   width: 100%;
   margin-bottom: 12px;
   flex-shrink: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.briefing-tab-view.view-map .metric-cell {
+  background: linear-gradient(160deg, rgba(28, 30, 42, 0.92), rgba(16, 18, 26, 0.96));
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  padding: 10px 12px;
+  text-align: left;
+  min-width: 0;
+}
+
+.briefing-tab-view.view-map .metric-label-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.56);
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.briefing-tab-view.view-map .metric-icon {
+  width: 12px;
+  height: 12px;
+  color: var(--color-brand-orange);
+  flex-shrink: 0;
+}
+
+.briefing-tab-view.view-map .metric-value-row {
+  margin-top: 6px;
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  line-height: 1;
+}
+
+.briefing-tab-view.view-map .metric-num {
+  font-size: 25px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  color: #FFFFFF;
+}
+
+.briefing-tab-view.view-map .metric-unit {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--color-brand-orange);
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+@media (max-width: 600px) {
+  .briefing-tab-view.view-map .metrics-bar-5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .briefing-tab-view.view-map .metric-cell:nth-child(5) {
+    grid-column: span 2;
+  }
+  .briefing-tab-view.view-map .metric-num {
+    font-size: 22px;
+  }
 }
 
 .briefing-tab-view.view-map .map-frame {
