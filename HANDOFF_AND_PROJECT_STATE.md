@@ -1,6 +1,6 @@
 # 🏃‍♂️ RUNNING GUIDE – HANDOFF & PROJECT STATE DOCUMENT
 
-**Document Version:** 12.40 (7G-HM Briefing an Frost-Wettervorhersage -1 bis +2 °C angepasst · v12.40)  
+**Document Version:** 12.41 (Hover-Effekt nur auf klickbaren Shelf-Cards · v12.41)  
 **Last Updated:** December 01, 2026  
 **Repository:** `https://github.com/Gerryagainagain/trailrunning.git`  
 **Live Application URLs:**
@@ -19,7 +19,11 @@
 
 ---
 
-## 📌 1. Project Overview & Release Freeze State (v12.40)
+## 📌 1. Project Overview & Release Freeze State (v12.41)
+
+- **Hover & Pointer nur auf interaktiven Shelf-Cards (v12.41):**
+  - `.shelf-card` nutzt standardmäßig `cursor: default;` ohne Hover-Anhebung.
+  - Ausschließlich Karten mit hinterlegter Aktion (`raceKey` oder `externalUrl`) erhalten die Klasse `.is-interactive` mit `cursor: pointer;` und Hover-Effekt; nicht-klickbare Reise-Cards (z. B. Holland, Ardennen, Tirol, Kaub) bleiben statisch.
 
 - **7G-HM Briefing an Frost-Wettervorhersage angepasst (v12.40):**
   - **Wetterdaten Sonntag 06.12.2026:** `-1 bis 0 °C` am Start (09:50 Uhr), `+2 °C` um 13:00 Uhr, durchgehend sonnig, `10 km/h` Mittelwind, kein Regen.

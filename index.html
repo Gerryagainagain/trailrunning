@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="tokens.css?v=12.29">
-  <link rel="stylesheet" href="styles.css?v=12.40">
+  <link rel="stylesheet" href="styles.css?v=12.41">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -1361,7 +1361,7 @@
       background: rgba(22, 22, 30, 0.85);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-top: 1px solid rgba(255, 255, 255, 0.18);
-      cursor: pointer;
+      cursor: default;
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
       display: flex;
       flex-direction: column;
@@ -1369,7 +1369,10 @@
       padding: 1rem;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
     }
-    .shelf-card:hover {
+    .shelf-card.is-interactive {
+      cursor: pointer;
+    }
+    .shelf-card.is-interactive:hover {
       transform: translateY(-3px) scale(1.015);
       border-color: rgba(255, 255, 255, 0.28);
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
@@ -1382,7 +1385,7 @@
       opacity: 0.75;
       transition: opacity 0.2s ease;
     }
-    .shelf-card:hover .shelf-card-bg { opacity: 0.88; }
+    .shelf-card.is-interactive:hover .shelf-card-bg { opacity: 0.88; }
     .shelf-card-gradient {
       position: absolute;
       inset: 0;
@@ -3665,6 +3668,7 @@
 
       let html = '';
       visibleCards.forEach(c => {
+        const isInteractive = Boolean(c.raceKey || c.externalUrl);
         const clickHandler = c.raceKey
           ? `onclick="openRaceDrawer('${c.raceKey}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openRaceDrawer('${c.raceKey}');}" role="button" tabindex="0" aria-label="${c.title} Briefing öffnen"`
           : (c.externalUrl
@@ -3699,7 +3703,7 @@
         }
 
         html += `
-          <div class="shelf-card" style="background: ${c.bg};" ${clickHandler}>
+          <div class="shelf-card${isInteractive ? ' is-interactive' : ''}" style="background: ${c.bg};" ${clickHandler}>
             <div class="shelf-card-bg" style="${bgImg} ${bgPos}"></div>
             <div class="shelf-card-gradient"></div>
             ${badgeHtml}
