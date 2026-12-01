@@ -1765,6 +1765,8 @@ If the user logs a run or workout via Chrome browser that needs to be permanentl
   - *Basis-Modus (Sommer/Winter):* 14-tägiger Erkrath-Rhythmus schont Familienzeit, führt jedoch zu schrittweisem Abbau der exzentrischen Bergab-Härte (>800 Hm).
   - *Peak-Modus (6–8 Wochen vor Belgenbach & Drachenlauf):* Erkrath wird wöchentlich gelaufen und auf 14–18 km mit 350–450 Hm gesteigert, um die nötige muskuläre Bremskraft und Sehnensteifigkeit rechtzeitig aufzubauen.
   - *KT-Timing-Regel:* Wenn der Longrun samstags stattfindet, freitags kein schweres Bein-KT (nur Rumpf/Oberkörper) oder KT auf Mittwoch vorziehen.
+- **Sommerpausen-Format (vorgemerkt für Juli – Mitte August):**
+  - *Lockeres „Swim & Run“:* 5–6 km locker zum See traben (z. B. Unterbacher See, strikt GA1 < 118 bpm), 15–20 Min. ins Wasser zur Abkühlung und Gelenkentlastung (Zero Impact), danach entspannt zurück oder am See ausklingen lassen. Dient dem Motivationserhalt und der aktiven Regeneration ohne Trainingsdruck (ersetzt keine exzentrische Trail-Belastung).
 
 ---
 
