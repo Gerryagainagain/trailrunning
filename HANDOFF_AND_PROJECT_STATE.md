@@ -1,6 +1,6 @@
 # 🏃‍♂️ RUNNING GUIDE – HANDOFF & PROJECT STATE DOCUMENT
 
-**Document Version:** 12.42 (Oranger Hover-Glow für bestätigte Läufe im Shelf · v12.42)  
+**Document Version:** 12.43 (Juni-Urlaub 21.–24.06. auf Bergurlaub Österreich korrigiert · v12.43)  
 **Last Updated:** December 01, 2026  
 **Repository:** `https://github.com/Gerryagainagain/trailrunning.git`  
 **Live Application URLs:**
@@ -19,7 +19,11 @@
 
 ---
 
-## 📌 1. Project Overview & Release Freeze State (v12.42)
+## 📌 1. Project Overview & Release Freeze State (v12.43)
+
+- **Juni-Urlaub 21.–24.06. korrigiert (v12.43):**
+  - Tage `21.–24. Juni 2027` in [index.html](file:///Users/Gerhard/Desktop/running_guide/index.html) und [preview_jahres_dashboard.html](file:///Users/Gerhard/Desktop/running_guide/preview_jahres_dashboard.html) von „Camping Kaub am Rhein“ auf **Bergurlaub Österreich · Aktive Erholung & Ausklang** korrigiert.
+  - Kaub am Rhein (`Geschwistertreff Kaub`) bleibt sauber auf `25.–27.06.2027`.
 
 - **Oranger Hover-Glow für bestätigte Läufe (v12.42):**
   - Bestätigte Saison-2027-Läufe (`belgenbach`, `ret22`, `ts16`, `drachenlauf`) erhalten via `isConfirmed: true` die Klasse `.is-confirmed-race` mit zusätzlichem orangenem Rahmen & Glow beim Mouseover (`--color-brand-orange`, `--phase-race-glow`, `--color-tint-orange-border`).

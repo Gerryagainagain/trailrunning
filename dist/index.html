@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="tokens.css?v=12.29">
-  <link rel="stylesheet" href="styles.css?v=12.42">
+  <link rel="stylesheet" href="styles.css?v=12.43">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -3241,7 +3241,7 @@
           { 
             name: 'Juni', mIdx: 5, days: 30, startOffset: 1,
             trips: [
-              { id: 'vacation', label: 'Urlaub Bergfrühsommer Imst (05.–24.06.)', startDay: 5, endDay: 24, details: '05.–24. Juni 2027: Bergurlaub Tirol & Mittelrhein (Standlager Camping FiNK Imst · Sa 12.06: TS16)' },
+              { id: 'vacation', label: 'Urlaub Bergfrühsommer Österreich (05.–24.06.)', startDay: 5, endDay: 24, details: '05.–24. Juni 2027: Bergurlaub Österreich / Tirol (Standlager Camping FiNK Imst · Sa 12.06: TS16)' },
               { id: 'kaub', label: 'Geschwistertreff Kaub (25.–27.06.)', startDay: 25, endDay: 27, details: '25.–27. Juni 2027: Geschwistertreff Kaub am Rhein' }
             ]
           }
@@ -3517,7 +3517,7 @@
         if (d < 12) return 'taper'; // KW 22–23: Tapering vor TS16 (inkl. Standlager Imst)
         if (d === 12) return 'race'; // Tschirgant Sky Run TS16 (16,9 km · ~850 Hm)
         if (d >= 13 && d <= 20) return 'rekom-acute'; // Post-Race W1: Akute alpine Erholung Camping FiNK
-        if (d >= 21 && d <= 27) return 'rekom-light'; // Post-Race W2: Aktive Erholung Kaub am Rhein
+        if (d >= 21 && d <= 27) return 'rekom-light'; // Post-Race W2: Aktive Erholung (21.–24.06. Österreich · 25.–27.06. Kaub)
         return '';
       }
 
@@ -3910,7 +3910,7 @@
             return;
           }
           if (day >= 21 && day <= 24) {
-            keyEl.innerHTML = `${day}. Juni 2027: Camping Kaub am Rhein (Mittelrhein-Ausklang)`;
+            keyEl.innerHTML = `${day}. Juni 2027: Bergurlaub Österreich · Aktive Erholung & Ausklang`;
             return;
           }
         } else if (tripOnDay.details) {
@@ -4095,7 +4095,7 @@
           return;
         }
         if (mIdx === 5) {
-          keyEl.innerHTML = 'Post-Race Woche 2 (21.–27. Juni) · Aktive Erholung Kaub am Rhein · Kurze GA1-Lockertrabs im Flachen';
+          keyEl.innerHTML = 'Post-Race Woche 2 (21.–27. Juni) · Aktive Erholung (21.–24.06. Bergurlaub Österreich · 25.–27.06. Kaub) · Kurze GA1-Lockertrabs';
           return;
         }
         if (mIdx === 10) {
