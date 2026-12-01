@@ -1,6 +1,6 @@
 # 🏃‍♂️ RUNNING GUIDE – HANDOFF & PROJECT STATE DOCUMENT
 
-**Document Version:** 12.38 (Beide August-Optionen in Q3: UTHA 15KM & Trail des Fantômes 15KM · v12.38)  
+**Document Version:** 12.39 (Lokales Cover-Bild utha_cover.webp für beide August-Optionen · v12.39)  
 **Last Updated:** December 01, 2026  
 **Repository:** `https://github.com/Gerryagainagain/trailrunning.git`  
 **Live Application URLs:**
@@ -19,7 +19,11 @@
 
 ---
 
-## 📌 1. Project Overview & Release Freeze State (v12.38)
+## 📌 1. Project Overview & Release Freeze State (v12.39)
+
+- **Cover-Bild für beide August-Optionen hinterlegt (v12.39):**
+  - Offizielles UTHA-Steilhang-Foto (`1920×1280` WebP) lokal als `assets/utha_cover.webp` (und `dist/assets/utha_cover.webp`) gespeichert.
+  - In `seasonCardsData[2]` ([index.html](file:///Users/Gerhard/Desktop/running_guide/index.html)) für beide August-Optionen (`utha15` am 01.08. & `fantomes15` am 08.08.) mit `bgPosition: 'center 60%'` eingebunden.
 
 - **Beide August-Optionen in Q3 integriert (v12.38):**
   - **Option 1 (So 01.08.2027):** UTHA 15KM (`15,0 km · 503 Hm · Baraque de Fraiture`, mit eigenem 3-Reiter-Modal & Höhenprofil).
