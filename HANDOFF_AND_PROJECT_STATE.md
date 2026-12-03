@@ -1,6 +1,6 @@
 # 🏃‍♂️ RUNNING GUIDE – HANDOFF & PROJECT STATE DOCUMENT
 
-**Document Version:** 12.49 (KW 49 Tapering-Läufe 01.12. & 03.12.2026 fest verankert · v12.49)  
+**Document Version:** 12.50 (Chalet du Tchession Cover-Bild ersetzt · v12.50)  
 **Last Updated:** December 03, 2026  
 **Repository:** `https://github.com/Gerryagainagain/trailrunning.git`  
 **Live Application URLs:**
@@ -19,7 +19,11 @@
 
 ---
 
-## 📌 1. Project Overview & Release Freeze State (v12.49)
+## 📌 1. Project Overview & Release Freeze State (v12.50)
+
+- **Chalet du Tchession Cover-Bild ersetzt (v12.50):**
+  - Bestehendes `assets/ardennen_cover.jpg` (und `dist/assets/ardennen_cover.jpg`) durch das Originalfoto des Chalets (`1920×1271`) ersetzt.
+  - Ausschnitt in `seasonCardsData[0]` ([index.html](file:///Users/Gerhard/Desktop/running_guide/index.html)) auf `bgPosition: 'center 65%'` mit Cache-Buster `?v=12.50` justiert.
 
 - **Realläufe KW 49 (Tapering 7G-HM) fest verankert (v12.49):**
   - **Dienstag, 01.12.2026 (`Locker GA1`):** **6,2 km** · **46:50 min** (Ø Pace **7:33 min/km**) · **28 Hm** · **Ø 116 bpm** (stabil im VT1-Basisfenster 105–118 bpm).
