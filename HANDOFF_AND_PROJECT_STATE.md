@@ -1,6 +1,6 @@
 # 🏃‍♂️ RUNNING GUIDE – HANDOFF & PROJECT STATE DOCUMENT
 
-**Document Version:** 12.48 (Osterreise Chalet du Tchession 26.–30.03.2027 bestätigt · v12.48)  
+**Document Version:** 12.49 (KW 49 Tapering-Läufe 01.12. & 03.12.2026 fest verankert · v12.49)  
 **Last Updated:** December 03, 2026  
 **Repository:** `https://github.com/Gerryagainagain/trailrunning.git`  
 **Live Application URLs:**
@@ -19,7 +19,12 @@
 
 ---
 
-## 📌 1. Project Overview & Release Freeze State (v12.48)
+## 📌 1. Project Overview & Release Freeze State (v12.49)
+
+- **Realläufe KW 49 (Tapering 7G-HM) fest verankert (v12.49):**
+  - **Dienstag, 01.12.2026 (`Locker GA1`):** **6,2 km** · **46:50 min** (Ø Pace **7:33 min/km**) · **28 Hm** · **Ø 116 bpm** (stabil im VT1-Basisfenster 105–118 bpm).
+  - **Donnerstag, 03.12.2026 (`Aktivierung`):** **5,0 km** · **41:00 min** (Ø Pace **8:12 min/km**) · **29 Hm** · **Ø 119 bpm**.
+  - **Globale Verankerung:** Fest in `defaultInitialRuns` ([app.js](file:///Users/Gerhard/Desktop/running_guide/app.js)), `seedDefaultRuns` & `weeksData[49]` ([index.html](file:///Users/Gerhard/Desktop/running_guide/index.html) und [preview_jahres_dashboard.html](file:///Users/Gerhard/Desktop/running_guide/preview_jahres_dashboard.html)). KW-49-Zielumfang auf `32,6 km` synchronisiert.
 
 - **Osterreise 2027 bestätigt: Chalet du Tchession (26.–30.03.2027, v12.48):**
   - Die beiden bisherigen März-Optionen (`12.–14.03.` und `26.–29.03.`) wurden durch die bestätigte Osterreise **26.–30. März 2027** ersetzt.

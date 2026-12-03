@@ -87,6 +87,40 @@ const kwMap = {
 };
 
 const defaultInitialRuns = [
+  // KW 49 (Aktivierung vor 7G-HM)
+  {
+    id: 1796286486000,
+    kw: 49,
+    date: '03.12.2026',
+    dayDate: '03.12',
+    dist: 5.0,
+    distMeters: 5000,
+    hm: 29,
+    duration: '00:41:00',
+    hr: 119,
+    pace: '8:12',
+    type: 'laufen',
+    isErsatz: false,
+    tag: 'Aktivierung',
+    notes: 'Geloggt: 5.0 km in 41:00 min · Pace 8:12 min/km · Ø 119 bpm · 29 Hm (Aktivierung vor 7G-HM)'
+  },
+  // KW 49 (Locker GA1 Tapering)
+  {
+    id: 1796115000000,
+    kw: 49,
+    date: '01.12.2026',
+    dayDate: '01.12',
+    dist: 6.2,
+    distMeters: 6200,
+    hm: 28,
+    duration: '00:46:50',
+    hr: 116,
+    pace: '7:33',
+    type: 'laufen',
+    isErsatz: false,
+    tag: 'Locker GA1',
+    notes: 'Geloggt: 6.2 km in 46:50 min · Pace 7:33 min/km · Ø 116 bpm · 28 Hm (Locker GA1 Tapering)'
+  },
   // KW 48 (Key Longrun Erkrath)
   {
     id: 1795951214000,

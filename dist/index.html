@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="tokens.css?v=12.29">
-  <link rel="stylesheet" href="styles.css?v=12.48">
+  <link rel="stylesheet" href="styles.css?v=12.49">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -3042,7 +3042,7 @@
 
     <!-- MASTER HEADER MIT SEGMENTED CONTROL & SYNC -->
     <header>
-      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.48</span></div>
+      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.49</span></div>
       
       <!-- NAV-PAGER: Integriert in Kopfzeile (Variante 2) -->
       <div class="season-nav-pager" id="seasonNavPager">
@@ -5160,14 +5160,14 @@
         title: 'KW 49 • Siebengebirgs-HM Rennwoche',
         shortTitle: '7G-HM Rennwoche',
         dates: '30. November – 06. Dezember 2026',
-        benchmark: '31,4 km',
+        benchmark: '32,6 km',
         benchmarkType: 'race',
-        summary: 'Tapering & Wettkampf · Di 6k locker, Do 4,5k Aktivierung · So 21,4 km / 360 Hm Siebengebirgs-HM (Zielkorridor 2:28–2:33 h).',
+        summary: 'Tapering & Wettkampf · Di 6,2k GA1 (116 bpm) ✓, Do 5,0k Aktivierung (119 bpm) ✓ · So 21,4 km / 360 Hm Siebengebirgs-HM (Zielkorridor 2:28–2:33 h).',
         days: [
           { d: 'MON 30.11', val: '—', tag: 'Ruhe', sub: 'Tapering Beginn' },
-          { d: 'DIE 01.12', val: '6.0', unit: 'KM', tag: 'Locker GA1', sub: '< 115 bpm flach' },
+          { d: 'DIE 01.12', val: '6.2', unit: 'KM', tag: '✓ Locker GA1', sub: '46:50 · 28 Hm · 116 bpm' },
           { d: 'MIT 02.12', val: '—', tag: 'Ruhe', sub: 'Passiv' },
-          { d: 'DON 03.12', val: '4.5', unit: 'KM', tag: 'Aktivierung', sub: '3 kurze Steigerungen' },
+          { d: 'DON 03.12', val: '5.0', unit: 'KM', tag: '✓ Aktivierung', sub: '41:00 · 29 Hm · 119 bpm' },
           { d: 'FRE 04.12', val: '—', tag: 'Ruhe', sub: 'Speicher füllen' },
           { d: 'SAM 05.12', val: '—', tag: 'Pre-Race', sub: 'Frische wahren' },
           { d: 'SON 06.12', val: '21.4', unit: 'KM', tag: '7G-HM', sub: '360 Hm · 2:28–2:33 h', isRace: true, main: true, raceKey: '7ghm' }
@@ -5502,6 +5502,38 @@
     const SEASON_YEAR = 2026;
 
     const seedDefaultRuns = [
+      {
+        id: 1796286486000,
+        kw: 49,
+        date: "03.12.2026",
+        dayDate: "03.12",
+        dist: 5.0,
+        distMeters: 5000,
+        hm: 29,
+        duration: "00:41:00",
+        hr: 119,
+        pace: "8:12",
+        type: "laufen",
+        isErsatz: false,
+        tag: "Aktivierung",
+        notes: "Geloggt: 5.0 km in 41:00 min · Pace 8:12 min/km · Ø 119 bpm · 29 Hm (Aktivierung vor 7G-HM)"
+      },
+      {
+        id: 1796115000000,
+        kw: 49,
+        date: "01.12.2026",
+        dayDate: "01.12",
+        dist: 6.2,
+        distMeters: 6200,
+        hm: 28,
+        duration: "00:46:50",
+        hr: 116,
+        pace: "7:33",
+        type: "laufen",
+        isErsatz: false,
+        tag: "Locker GA1",
+        notes: "Geloggt: 6.2 km in 46:50 min · Pace 7:33 min/km · Ø 116 bpm · 28 Hm (Locker GA1 Tapering)"
+      },
       {
         id: 1795951214000,
         kw: 48,
