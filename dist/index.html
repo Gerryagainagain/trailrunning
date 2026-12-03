@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="tokens.css?v=12.29">
-  <link rel="stylesheet" href="styles.css?v=12.47">
+  <link rel="stylesheet" href="styles.css?v=12.48">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -3042,7 +3042,7 @@
 
     <!-- MASTER HEADER MIT SEGMENTED CONTROL & SYNC -->
     <header>
-      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.47</span></div>
+      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.48</span></div>
       
       <!-- NAV-PAGER: Integriert in Kopfzeile (Variante 2) -->
       <div class="season-nav-pager" id="seasonNavPager">
@@ -3318,8 +3318,7 @@
           { 
             name: 'März', mIdx: 2, days: 31, startOffset: 0,
             trips: [
-              { id: 'ardennen_1', label: 'Wochenende in den Ardennen (12.–14.03.)', startDay: 12, endDay: 14, details: '12.–14. März 2027: Wochenende in den Ardennen (Option 1 · Post-Belgenbach Erholung)' },
-              { id: 'ardennen_2', label: 'Wochenende in den Ardennen (26.–29.03.)', startDay: 26, endDay: 29, details: '26.–29. März 2027: Wochenende in den Ardennen (Option 2)' }
+              { id: 'tchession', label: 'Chalet du Tchession (26.–30.03.)', startDay: 26, endDay: 30, details: '26.–30. März 2027: Ostern in den Ardennen · Chalet du Tchession (Bestätigt)' }
             ]
           }
         ]
@@ -3397,23 +3396,11 @@
           bg: 'linear-gradient(135deg, #2b1f1d, #1c130c)'
         },
         {
-          id: 'ardennen_1',
+          id: 'tchession',
           isTrip: true,
-          title: 'Ardennen',
-          shortTitle: 'Ardennen',
-          date: '12.–14.03.',
-          badge: 'REISE',
-          badgeClass: 'badge-yellow',
-          imageUrl: 'assets/ardennen_cover.jpg',
-          bgPosition: 'center center',
-          bg: 'linear-gradient(135deg, #18252a, #0c1417)'
-        },
-        {
-          id: 'ardennen_2',
-          isTrip: true,
-          title: 'Ardennen',
-          shortTitle: 'Ardennen',
-          date: '26.–29.03.',
+          title: 'Chalet du Tchession',
+          shortTitle: 'Chalet du Tchession',
+          date: '26.–30.03.',
           badge: 'REISE',
           badgeClass: 'badge-yellow',
           imageUrl: 'assets/ardennen_cover.jpg',

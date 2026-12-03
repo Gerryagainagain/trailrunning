@@ -1,7 +1,7 @@
 # 🏃‍♂️ RUNNING GUIDE – HANDOFF & PROJECT STATE DOCUMENT
 
-**Document Version:** 12.47 (Blasse Versionsanzeige im Header mit SSOT-Sync · v12.47)  
-**Last Updated:** December 01, 2026  
+**Document Version:** 12.48 (Osterreise Chalet du Tchession 26.–30.03.2027 bestätigt · v12.48)  
+**Last Updated:** December 03, 2026  
 **Repository:** `https://github.com/Gerryagainagain/trailrunning.git`  
 **Live Application URLs:**
 - **Eigene Domain (Produktiv):** [https://gerhardschmal.de/trail/](https://gerhardschmal.de/trail/) (DomainFactory cPanel: `/public_html/gerhardschmal_de/page/trail/`)
@@ -19,7 +19,11 @@
 
 ---
 
-## 📌 1. Project Overview & Release Freeze State (v12.47)
+## 📌 1. Project Overview & Release Freeze State (v12.48)
+
+- **Osterreise 2027 bestätigt: Chalet du Tchession (26.–30.03.2027, v12.48):**
+  - Die beiden bisherigen März-Optionen (`12.–14.03.` und `26.–29.03.`) wurden durch die bestätigte Osterreise **26.–30. März 2027** ersetzt.
+  - **Kalender & Q1-Shelf:** Neuer Trip `tchession` mit Titel **`Chalet du Tchession`**, Datum `26.–30.03.`, gelbem `REISE`-Badge und bestehendem Cover `assets/ardennen_cover.jpg`.
 
 - **Blasse Versionsanzeige im Header integriert (v12.47):**
   - Direkt hinter `Trailrunning 2027` erscheint ein unauffälliges `v12.47` (`.brand-version`, `0.65rem`, `opacity: 0.24`, hellt beim Hover auf `0.55` auf).
