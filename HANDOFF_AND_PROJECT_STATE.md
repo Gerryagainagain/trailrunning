@@ -1,6 +1,6 @@
 # 🏃‍♂️ RUNNING GUIDE – HANDOFF & PROJECT STATE DOCUMENT
 
-**Document Version:** 12.52 (Alle Race Briefings an 7G-HM Realdaten kalibriert · v12.52)  
+**Document Version:** 12.53 (Alle Hypothesen-Zielzeiten aus 2027er Briefings entfernt · Real-Fakten only · v12.53)  
 **Last Updated:** December 06, 2026  
 **Repository:** `https://github.com/Gerryagainagain/trailrunning.git`  
 **Live Application URLs:**
@@ -19,7 +19,12 @@
 
 ---
 
-## 📌 1. Project Overview & Release Freeze State (v12.52)
+## 📌 1. Project Overview & Release Freeze State (v12.53)
+
+- **Null-Hypothesen-Bereinigung aller 2027er Race Briefings (v12.53):**
+  - Auf ausdrückliche Vorgabe des Athleten wurden **alle geschätzten Zielzeiten (`[Hyp.]`)** aus den noch nicht gelaufenen 2027er Briefings (`belgenbach`, `ret22`, `ts16`, `drachenlauf`) vollständig entfernt.
+  - Kachel 4 zeigt nun einheitlich bei allen 6 kommenden 2027er Läufen die reine, faktische **Steigungsdichte (`Hm/km`)**: Belgenbach `30.7 m/km`, RET22 `37.3 m/km`, TS16 `50.3 m/km`, UTHA `33.5 m/km`, Müllerthal `32.4 m/km`, Drachenlauf `48.1 m/km`.
+  - Ausschließlich real absolvierte Läufe (wie `7ghm` mit `2:33:30 Finish [Real]`) tragen Zeitwerte im Briefing.
 
 - **Alle Race Briefings an Realdaten vom 06.12.2026 kalibriert (v12.52):**
   - **`7ghm` (Realdaten):** Auf `✓ FINISHED · 2:33:30 h · 21,14 km · +429 m · Start 09:51 · 0 °C bedeckt` umgestellt (Modal & Kalender-Klick).
