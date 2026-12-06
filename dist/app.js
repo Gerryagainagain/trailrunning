@@ -87,6 +87,23 @@ const kwMap = {
 };
 
 const defaultInitialRuns = [
+  // KW 49 (Wettkampf: Siebengebirgs-Halbmarathon)
+  {
+    id: 1796591204000,
+    kw: 49,
+    date: '06.12.2026',
+    dayDate: '06.12',
+    dist: 21.1,
+    distMeters: 21140,
+    hm: 429,
+    duration: '02:33:30',
+    hr: 138,
+    pace: '7:16',
+    type: 'laufen',
+    isErsatz: false,
+    tag: '7G-HM',
+    notes: 'Wettkampf 7G-HM: 21.14 km in 2:33:30 h · Pace 7:16 min/km (Beste 4:25 · GAP 8,5 km/h) · Ø 138 bpm (Max 157 · HRR 27) · 429 Hm D+ / 430 Hm D- · 2:18:32 Laufen / 13:45 Gehen / 1:13 Inaktiv · Ø 288 W (Max 469 W) · TE 5.0 Aerob / 0.2 Anaerob (Last 263) · 0 °C bedeckt'
+  },
   // KW 49 (Aktivierung vor 7G-HM)
   {
     id: 1796286486000,

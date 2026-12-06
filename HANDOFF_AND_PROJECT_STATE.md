@@ -1,7 +1,7 @@
 # 🏃‍♂️ RUNNING GUIDE – HANDOFF & PROJECT STATE DOCUMENT
 
-**Document Version:** 12.50 (Chalet du Tchession Cover-Bild ersetzt · v12.50)  
-**Last Updated:** December 03, 2026  
+**Document Version:** 12.51 (Wettkampf 7G-HM 06.12.2026 fest verankert & Impact-Check 2027 · v12.51)  
+**Last Updated:** December 06, 2026  
 **Repository:** `https://github.com/Gerryagainagain/trailrunning.git`  
 **Live Application URLs:**
 - **Eigene Domain (Produktiv):** [https://gerhardschmal.de/trail/](https://gerhardschmal.de/trail/) (DomainFactory cPanel: `/public_html/gerhardschmal_de/page/trail/`)
@@ -19,7 +19,22 @@
 
 ---
 
-## 📌 1. Project Overview & Release Freeze State (v12.50)
+## 📌 1. Project Overview & Release Freeze State (v12.51)
+
+- **Wettkampf Sonntag 06.12.2026 (Siebengebirgs-Halbmarathon) fest verankert (v12.51):**
+  - **Realdaten (Kategorie A · Garmin Connect · Start 09:51 Uhr):**
+    - Distanz: **21,14 km** (`21140` m)
+    - Gesamtzeit: **2:33:30 h** *(Bewegung: 2:31:49 h · Verstrichen: 2:33:34 h)*
+    - Pace: **Ø 7:16 min/km** *(Beste: 4:25 min/km · Ø GAP: 8,5 km/h ≈ 7:03 min/km)*
+    - Höhenmeter: **429 Hm D+ / 430 Hm D-** *(Min 207 m / Max 329 m · Dichte 20,3 Hm/km · +69 Hm über Ausschreibung)*
+    - Herzfrequenz: **Ø 138 bpm** · **Max 157 bpm** · **Erholungs-HF (HRR): 27 bpm**
+    - Laufen / Gehen: **2:18:32 h Laufen** / **13:45 min Gehen** / **1:13 min Inaktivität**
+    - Leistung & Effizienz: **Ø 288 W** (Max 469 W) · **Ø 148 spm** (Max 181 spm) · **Ø Schrittlänge 0,93 m**
+    - Training Effect: **5,0 Aerob (Pace / Hoch Aerob)** / **0,2 Anaerob** · **Belastungswert: 263**
+    - Energie / Wetter: **1.502 Aktiv-kcal** (1.718 gesamt) · Schweißverlust **2.174 ml** · **0 °C bedeckt, 4 km/h Wind**
+  - **Impact-Check Saison 2027 (§ 8 GEMINI.md):**
+    - Ausgehend von `25,43 E-km` in `153,5 min` (`6:02 min/E-km` bei voller Ausbelastung TE 5,0) weichen alle 4 bisherigen `[Hyp.]`-Zielzeiten im Code (`Belgenbach 3:45`, `RET22 2:45`, `TS16 2:15`, `Drachenlauf 3:15`) um **> 11–20 %** nach unten ab. Realistische Korridore zur Freigabe durch den Athleten vorgelegt (`Belgenbach 4:10–4:25 h`, `RET22 3:10–3:25 h`, `TS16 2:35–2:50 h`, `Drachenlauf 3:55–4:15 h`).
+  - **Globale Verankerung:** Fest in `defaultInitialRuns` ([app.js](file:///Users/Gerhard/Desktop/running_guide/app.js)), `seedDefaultRuns` & `weeksData[49]` ([index.html](file:///Users/Gerhard/Desktop/running_guide/index.html) und [preview_jahres_dashboard.html](file:///Users/Gerhard/Desktop/running_guide/preview_jahres_dashboard.html)).
 
 - **Chalet du Tchession Cover-Bild ersetzt (v12.50):**
   - Bestehendes `assets/ardennen_cover.jpg` (und `dist/assets/ardennen_cover.jpg`) durch das Originalfoto des Chalets (`1920×1271`) ersetzt.
