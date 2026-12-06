@@ -1,6 +1,6 @@
 # 🏃‍♂️ RUNNING GUIDE – HANDOFF & PROJECT STATE DOCUMENT
 
-**Document Version:** 12.51 (Wettkampf 7G-HM 06.12.2026 fest verankert & Impact-Check 2027 · v12.51)  
+**Document Version:** 12.52 (Alle Race Briefings an 7G-HM Realdaten kalibriert · v12.52)  
 **Last Updated:** December 06, 2026  
 **Repository:** `https://github.com/Gerryagainagain/trailrunning.git`  
 **Live Application URLs:**
@@ -19,7 +19,16 @@
 
 ---
 
-## 📌 1. Project Overview & Release Freeze State (v12.51)
+## 📌 1. Project Overview & Release Freeze State (v12.52)
+
+- **Alle Race Briefings an Realdaten vom 06.12.2026 kalibriert (v12.52):**
+  - **`7ghm` (Realdaten):** Auf `✓ FINISHED · 2:33:30 h · 21,14 km · +429 m · Start 09:51 · 0 °C bedeckt` umgestellt (Modal & Kalender-Klick).
+  - **2027er Korridore (`[HYPOTHESE · Basis 7G-HM]` nach Freigabe durch Athleten aktualisiert):**
+    - `belgenbach`: `3:45 h` → **`4:15 h` (`4:10–4:25 [Hyp.]`)**
+    - `ret22`: `2:45 h` → **`3:15 h` (`3:10–3:25 [Hyp.]`)**
+    - `ts16`: `2:15 h` → **`2:40 h` (`2:35–2:50 [Hyp.]`)**
+    - `drachenlauf`: `3:15 h` / `+1050 m` → **`4:05 h` (`3:55–4:15 [Hyp.]`) / `+1250 m`**
+  - **V1-Telemetrie-Parser:** Erweitert auf `finish` / `[hyp.]` mit sauberem Flag-Icon und automatischer `HH:MM:SS`-Formatierung ohne doppelte `h`-Einheit.
 
 - **Wettkampf Sonntag 06.12.2026 (Siebengebirgs-Halbmarathon) fest verankert (v12.51):**
   - **Realdaten (Kategorie A · Garmin Connect · Start 09:51 Uhr):**

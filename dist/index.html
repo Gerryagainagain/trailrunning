@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="tokens.css?v=12.29">
-  <link rel="stylesheet" href="styles.css?v=12.51">
+  <link rel="stylesheet" href="styles.css?v=12.52">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -3042,7 +3042,7 @@
 
     <!-- MASTER HEADER MIT SEGMENTED CONTROL & SYNC -->
     <header>
-      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.51</span></div>
+      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.52</span></div>
       
       <!-- NAV-PAGER: Integriert in Kopfzeile (Variante 2) -->
       <div class="season-nav-pager" id="seasonNavPager">
@@ -4021,7 +4021,7 @@
         return;
       }
       if (mIdx === 1126 && day === 6) {
-        keyEl.innerHTML = '06. Dezember 2026 · Siebengebirgs-HM (21,4 km · 360 Hm · Zielkorridor 2:28–2:33 h) · <a href="https://www.komoot.com/de-de/tour/3389646526" target="_blank" rel="noopener noreferrer" class="option-reg-link">Komoot-Route ↗</a>';
+        keyEl.innerHTML = '06. Dezember 2026 · Siebengebirgs-HM ✓ FINISHED: 2:33:30 h · 21,14 km · 429 Hm · Ø 138 bpm · <a href="https://www.komoot.com/de-de/tour/3389646526" target="_blank" rel="noopener noreferrer" class="option-reg-link">Komoot-Route ↗</a>';
         openRaceDrawer('7ghm');
         return;
       }
@@ -4294,18 +4294,18 @@
       '7ghm': {
         title: 'Siebengebirgs-Halbmarathon',
         subtitle: 'Sonntag, 06. Dezember 2026 · Aegidienberg',
-        targetPill: 'Zielkorridor 2:28–2:33 h · 360 Hm',
+        targetPill: '✓ FINISHED · 2:33:30 h · 21,14 km · 429 Hm · Ø 138 bpm',
         organizerUrl: 'https://siebengebirgsmarathon.net/',
         organizerLabel: 'Offizielle Ausschreibung ↗',
         routeUrl: 'https://www.komoot.com/de-de/tour/3389646526',
         routeLabel: 'Komoot Strecken-Route ↗',
         useCockpit: true,
         metrics: [
-          { val: '21.4', lbl: 'Kilometer' },
-          { val: '+360', lbl: 'Höhenmeter' },
-          { val: '09:50', lbl: 'Start Gruppe 2' },
-          { val: '2:28', lbl: 'Zielzeit (h)' },
-          { val: '0–2°C', lbl: 'Sonne · 10 km/h' }
+          { val: '21.14', lbl: 'Kilometer' },
+          { val: '+429', lbl: 'Höhenmeter D+' },
+          { val: '09:51', lbl: 'Start Gruppe 2' },
+          { val: '2:33:30', lbl: 'Finish [Real]' },
+          { val: '0°C', lbl: 'Bedeckt · 4 km/h' }
         ],
         mapImg: 'assets/7ghm_route_map.jpg',
         komootUrl: 'https://www.komoot.com/de-de/tour/3389646526',
@@ -4350,7 +4350,7 @@
       belgenbach: {
         title: 'Belgenbachtrail 2027',
         subtitle: 'Sonntag, 07. März 2027 · Monschau-Konzen · Nordeifel',
-        targetPill: '[HYPOTHESE – Abstimmung offen] · 941 Hm',
+        targetPill: '[HYPOTHESE · Basis 7G-HM] · Korridor 4:10–4:25 h · 941 Hm',
         organizerUrl: 'https://my.raceresult.com/417090/registration',
         organizerLabel: 'Offizielle Anmeldung ↗',
         routeUrl: 'https://belgenbachtrail.de/',
@@ -4360,7 +4360,7 @@
           { val: '30.7', lbl: 'Kilometer' },
           { val: '+941', lbl: 'Höhenmeter' },
           { val: '10:00', lbl: 'Start Konzen' },
-          { val: '3:45', lbl: 'Zielzeit (h) [Hyp.]' },
+          { val: '4:15', lbl: '4:10–4:25 [Hyp.]' },
           { val: '6°C', lbl: 'Bewölkt' }
         ],
         mapImg: 'assets/belgenbach_route_map.jpg',
@@ -4411,7 +4411,7 @@
       ret22: {
         title: 'Rureifel Trail RET22',
         subtitle: 'Samstag, 17. April 2027 · Nideggen / Rurtal',
-        targetPill: '[HYPOTHESE – Abstimmung offen] · 851 Hm D+',
+        targetPill: '[HYPOTHESE · Basis 7G-HM] · Korridor 3:10–3:25 h · 851 Hm D+',
         organizerUrl: 'https://www.rureifel-trail.com/',
         organizerLabel: 'Offizielle Website ↗',
         routeUrl: 'https://tracedetrail.fr/fr/trace/275720',
@@ -4421,7 +4421,7 @@
           { val: '22.8', lbl: 'Kilometer' },
           { val: '+851', lbl: 'Höhenmeter D+' },
           { val: '10:30', lbl: 'Start Nideggen' },
-          { val: '2:45', lbl: 'Zielzeit (h) [Hyp.]' },
+          { val: '3:15', lbl: '3:10–3:25 [Hyp.]' },
           { val: '12°C', lbl: 'Frühling' }
         ],
         mapImg: 'assets/ret22_route_map.jpg',
@@ -4467,7 +4467,7 @@
       ts16: {
         title: 'Tschirgant Sky Run TS16',
         subtitle: 'Samstag, 12. Juni 2027 · Imst / Tirol',
-        targetPill: '[HYPOTHESE – Abstimmung offen] · ~850 Hm Aufstieg',
+        targetPill: '[HYPOTHESE · Basis 7G-HM] · Korridor 2:35–2:50 h · ~850 Hm D+',
         organizerUrl: 'https://tschirgant-sky.run/trailrun-tirol-ts16-adventure/',
         organizerLabel: 'Offizielle Ausschreibung ↗',
         routeUrl: 'https://tracedetrail.fr/en/trace/224096',
@@ -4481,7 +4481,7 @@
           { val: '16.9', lbl: 'Kilometer' },
           { val: '+850', lbl: 'Höhenmeter D+' },
           { val: '09:30', lbl: 'Start Imst' },
-          { val: '2:15', lbl: 'Zielzeit (h) [Hyp.]' },
+          { val: '2:40', lbl: '2:35–2:50 [Hyp.]' },
           { val: '18°C', lbl: 'Alpin / Tal' }
         ],
         mapImg: 'assets/ts16_route_map.jpg',
@@ -4639,7 +4639,7 @@
       drachenlauf: {
         title: 'Drachenlauf Siebengebirge',
         subtitle: 'Sonntag, 24. Oktober 2027 · Königswinter / Thomasberg',
-        targetPill: '[HYPOTHESE – Abstimmung offen] · 1.050–1.250 Hm',
+        targetPill: '[HYPOTHESE · Basis 7G-HM] · Korridor 3:55–4:15 h · 1.250 Hm',
         organizerUrl: 'https://www.drachenlauf.net/',
         organizerLabel: 'Offizielle Website ↗',
         routeUrl: 'https://www.komoot.com/de-de/tour/1882550924?share_token=aKlmkGGP9QBKIGBYNofjmXhqYJ5YwPvvoWl2QgWkmoCSU36YTz&ref=wtd&t_s=referral&t_cid=route_share&t_ref_username=5238953605179',
@@ -4647,9 +4647,9 @@
         useCockpit: true,
         metrics: [
           { val: '26.0', lbl: 'Kilometer' },
-          { val: '+1050', lbl: 'Höhenmeter D+' },
+          { val: '+1250', lbl: 'Höhenmeter D+' },
           { val: '10:30', lbl: 'Start Thomasberg' },
-          { val: '3:15', lbl: 'Zielzeit (h) [Hyp.]' },
+          { val: '4:05', lbl: '3:55–4:15 [Hyp.]' },
           { val: '10°C', lbl: 'Herbst' }
         ],
         mapImg: 'assets/drachenlauf_route_map.jpg',
@@ -4829,10 +4829,10 @@
                       icon = icons.elev;
                       lbl = 'Dichte';
                       unit = unit || 'm/km';
-                    } else if (/zielzeit/i.test(lbl)) {
+                    } else if (/zielzeit|korridor|finish|\[hyp\.\]/i.test(lbl)) {
                       icon = icons.flag;
                       lbl = lbl.replace(/\s*\(h\)\s*/i, ' ').trim();
-                      unit = unit || 'h';
+                      unit = unit || (num.split(':').length === 3 ? '' : 'h');
                     } else if (/°c$/i.test(num)) {
                       icon = icons.sun;
                       num = num.replace(/°c$/i, '').trim();
