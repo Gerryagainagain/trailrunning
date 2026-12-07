@@ -1862,6 +1862,11 @@ If the user logs a run or workout via Chrome browser that needs to be permanentl
   - *KT-Timing-Regel:* Wenn der Longrun samstags stattfindet, freitags kein schweres Bein-KT (nur Rumpf/Oberkörper) oder KT auf Mittwoch vorziehen.
 - **Sommerpausen-Format (vorgemerkt für Juli – Mitte August):**
   - *Lockeres „Swim & Run“:* 5–6 km locker zum See traben (z. B. Unterbacher See, strikt GA1 < 118 bpm), 15–20 Min. ins Wasser zur Abkühlung und Gelenkentlastung (Zero Impact), danach entspannt zurück oder am See ausklingen lassen. Dient dem Motivationserhalt und der aktiven Regeneration ohne Trainingsdruck (ersetzt keine exzentrische Trail-Belastung).
+- **Verpflegungs-Basis 2027 (abgeleitet aus 7G-HM Realdaten 06.12.2026):**
+  - *Bewährte Mischung:* **70 g Maltodextrin auf 500 ml Softflask** (14%-Lösung; bei Ø 138 bpm magenverträglich getestet; Konzentration nicht weiter erhöhen). Realaufnahme 7G-HM: ~2/3 Flask (~330 ml / ~45 g KH) + 4× ~70 ml Tee + 4× ~30 g Banane + max. 2× 30 ml Cola ab VP 3 ≈ ~670 ml (~260 ml/h) und ~76 g KH (~30 g/h) bei 0 °C.
+  - *Trinkrhythmus:* **20-Minuten-Trinkalarm (Garmin Vibration)** mit 2–3 kräftigen Schlucken pro Signal, um die 500-ml-Flask zuverlässig in 1,5–2 h zu leeren.
+  - *2-Flask-Setup (ab ~30 km / Belgenbachtrail):* Flask 1 mit 500 ml / 70 g Malto + Flask 2 mit 500 ml klarem Wasser (zum Nachspülen der 14%-Lösung) + ab der 2. Stunde Ergänzung über **Marzipan/Feigen** bzw. VP-Banane/Tee/Cola auf Zielkorridor ~45–55 g KH/h und ~400–500 ml/h (temperaturabhängig).
+  - *Praxistest:* Ab Ende Januar bei 2 langen Einheiten (> 18 km) unter Belastung testen.
 
 ---
 
