@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="tokens.css?v=12.29">
-  <link rel="stylesheet" href="styles.css?v=12.59">
+  <link rel="stylesheet" href="styles.css?v=12.60">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -3077,7 +3077,7 @@
 
     <!-- MASTER HEADER MIT SEGMENTED CONTROL & SYNC -->
     <header>
-      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.59</span></div>
+      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.60</span></div>
       
       <!-- NAV-PAGER: Integriert in Kopfzeile (Variante 2) -->
       <div class="season-nav-pager" id="seasonNavPager">
@@ -3578,7 +3578,7 @@
         {
           id: 'martinslauf',
           isTrip: false,
-          raceKey: 'martinslauf',
+          raceKey: 'martinslauf27',
           title: 'Martinslauf U-See',
           shortTitle: 'Martinslauf',
           date: '07.11.',
@@ -4065,7 +4065,7 @@
         return;
       }
       if (mIdx === 2 && day === 7) {
-        keyEl.innerHTML = '07. März 2027 · Belgenbachtrail (30,7 km · 941 Hm · 137/300 gebucht) · <a href="https://my.raceresult.com/417090/registration" target="_blank" rel="noopener noreferrer" class="option-reg-link">Zur Anmeldung ↗</a>';
+        keyEl.innerHTML = '07. März 2027 · Belgenbachtrail (30,7 km · 941 Hm · 145/300 gebucht) · <a href="https://my.raceresult.com/417090/registration" target="_blank" rel="noopener noreferrer" class="option-reg-link">Zur Anmeldung ↗</a>';
         openRaceDrawer('belgenbach');
         return;
       }
@@ -4101,7 +4101,8 @@
         return;
       }
       if (mIdx === 10 && day === 7) {
-        keyEl.innerHTML = 'Option: 07. November 2027 · Martinslauf U-See (5,8 km Seerunde / Unterbacher See) · <a href="https://www.sfd.de/martinslauf/" target="_blank" rel="noopener noreferrer" class="option-reg-link">Zur Anmeldung / Infos ↗</a>';
+        keyEl.innerHTML = 'Option: 07. November 2027 · 49. SFD Martinslauf 10k (10,0 km · flach · Unterbacher See Düsseldorf) · <a href="https://www.sfd.de/martinslauf/" target="_blank" rel="noopener noreferrer" class="option-reg-link">Zur Anmeldung / Infos ↗</a>';
+        openRaceDrawer('martinslauf27');
         return;
       }
       if (phase === 'option') {
@@ -4407,7 +4408,7 @@
         roadbook: [
           {
             km: 'KM 0 – 6,5',
-            tactic: 'Start Konzen, Einrollen ins Belgenbachtal. Schieferpfade, Puls diszipliniert < 120 bpm halten.',
+            tactic: 'Start Konzen, Einrollen ins Belgenbachtal. Schieferpfade, kontrolliert aktiv im Wettkampf-Puls (~125–132 bpm, kein reines GA1-Bummeln wegen Cut-Off 2).',
             vp: 'VP 1 (KM 6,5): Warmer Tee'
           },
           {
@@ -4735,6 +4736,30 @@
           ]
         }
       },
+      martinslauf27: {
+        title: "49. SFD ’75 Martinslauf 10k",
+        subtitle: 'Sonntag, 07. November 2027 · Düsseldorf, Unterbacher See',
+        targetPill: '[OPTION] · 10,0 km · flach · 2026er Referenz: 58:25 min (Ø 151 bpm)',
+        organizerUrl: 'https://www.sfd.de/martinslauf/',
+        organizerLabel: 'Ausschreibung & Infos ↗',
+        sections: [
+          {
+            title: 'Strecke & Logistik',
+            type: 'logistics',
+            items: [
+              { label: 'Distanz / Höhenmeter', val: '10,0 km · flach · ca. 10 Hm' },
+              { label: 'Start', val: 'Strandbad Süd, Unterbacher See' },
+              { label: 'Adresse', val: 'Am Kleinforst 275, Düsseldorf' },
+              { label: 'Realdaten-Referenz 2026', val: '08.11.2026 · 58:25 min (5:50 min/km) · Ø 151 bpm' }
+            ]
+          },
+          {
+            title: 'Einordnung Saison 2027',
+            type: 'text',
+            text: 'Unverbindliche Herbst-Option 2 Wochen nach dem Drachenlauf (24.10.). Lockerer lokaler 10-km-Temporeiz aus dem Training heraus (2,5 h Gesamtabwesenheit) – nur bei vollständig erholten Beinen.'
+          }
+        ]
+      },
       season_all: {
         title: 'SAISON 2027',
         subtitle: '',
@@ -4779,6 +4804,24 @@
                   <div style="color:rgba(255,255,255,0.7); font-size:13px; font-weight:600;">16,9 km · ~850 Hm · Standlager Camping FiNK Imst</div>
                 </div>
 
+                <div style="background:rgba(255,255,255,0.04); padding:14px; border-radius:12px; border:1px solid rgba(255,255,255,0.08); cursor:pointer; transition:all 0.2s;" onclick="openRaceDrawer('utha15')">
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span style="color:var(--apple-cyan); font-size:11px; font-weight:800; letter-spacing:0.5px; text-transform:uppercase;">01. August 2027 · Option</span>
+                    <span style="color:var(--apple-cyan); font-size:11px; font-weight:700;">Briefing öffnen ›</span>
+                  </div>
+                  <div style="color:#FFF; font-size:16px; font-weight:800; margin:4px 0 2px 0;">UTHA 15KM</div>
+                  <div style="color:rgba(255,255,255,0.7); font-size:13px; font-weight:600;">15,0 km · 503 Hm · Baraque de Fraiture / Belgien</div>
+                </div>
+
+                <div style="background:rgba(255,255,255,0.04); padding:14px; border-radius:12px; border:1px solid rgba(255,255,255,0.08);">
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span style="color:var(--apple-cyan); font-size:11px; font-weight:800; letter-spacing:0.5px; text-transform:uppercase;">08. August 2027 · Option</span>
+                    <a href="https://www.trailrun.be/" target="_blank" rel="noopener noreferrer" style="color:var(--apple-cyan); font-size:11px; font-weight:700; text-decoration:underline;">Infos ↗</a>
+                  </div>
+                  <div style="color:#FFF; font-size:16px; font-weight:800; margin:4px 0 2px 0;">Trail des Fantômes 15KM</div>
+                  <div style="color:rgba(255,255,255,0.7); font-size:13px; font-weight:600;">15,0 km · ~600 Hm · La Roche / Belgien</div>
+                </div>
+
                 <div style="background:rgba(255,255,255,0.04); padding:14px; border-radius:12px; border:1px solid rgba(255,255,255,0.08); cursor:pointer; transition:all 0.2s;" onclick="openRaceDrawer('muellerthal')">
                   <div style="display:flex; justify-content:space-between; align-items:center;">
                     <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
@@ -4798,6 +4841,15 @@
                   </div>
                   <div style="color:#FFF; font-size:16px; font-weight:800; margin:4px 0 2px 0;">Drachenlauf Königswinter</div>
                   <div style="color:rgba(255,255,255,0.7); font-size:13px; font-weight:600;">26,0 km · 1.250 Hm · 7 Gipfel Siebengebirge</div>
+                </div>
+
+                <div style="background:rgba(255,255,255,0.04); padding:14px; border-radius:12px; border:1px solid rgba(255,255,255,0.08); cursor:pointer; transition:all 0.2s;" onclick="openRaceDrawer('martinslauf27')">
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span style="color:var(--apple-cyan); font-size:11px; font-weight:800; letter-spacing:0.5px; text-transform:uppercase;">07. November 2027 · Option</span>
+                    <span style="color:var(--apple-cyan); font-size:11px; font-weight:700;">Briefing öffnen ›</span>
+                  </div>
+                  <div style="color:#FFF; font-size:16px; font-weight:800; margin:4px 0 2px 0;">Martinslauf 10k</div>
+                  <div style="color:rgba(255,255,255,0.7); font-size:13px; font-weight:600;">10,0 km · flach · Unterbacher See Düsseldorf</div>
                 </div>
               </div>
 
