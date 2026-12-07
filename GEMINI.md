@@ -61,17 +61,16 @@ This file contains strict system-level instructions for the AI assistant when op
 
 ---
 
-## 📌 8. Zielzeit- & Prognose-Protokoll (Kombination 3+1: Schätzungsverbot, Daten-Separation & Impact-Check)
-- **Strikte Daten-Separation:**
-  - **Kategorie A (Primärdaten / SSOT):** Ausschließlich real absolvierte Läufe aus `runsData` / `defaultInitialRuns` (mit realer Distanz, Nettozeit, Hm und Herzfrequenz).
-  - **Kategorie B (Hypothesen & Planungen):** Alle noch nicht gelaufenen Zielzeiten, Prognosen oder Rennabsichten tragen zwingend den Status `[HYPOTHESE]`. Textbausteine im Fließtext dürfen niemals als Primärdaten zitiert werden.
-- **Schätzungs- & Proklamationsverbot für den Assistenten:**
-  - Der Assistent darf **niemals eigenmächtig eine feste Zielzeit oder Ziel-Pace für einen Wettkampf proklamieren oder im Code/Briefing fixieren**.
-  - Der Assistent ist verpflichtet, ausschließlich einen **mathematisch und physiologisch hergeleiteten Korridor** vorzulegen (Formel: Flach-Äquivalent via Riegel-Formel auf Basis des jüngsten Benchmark-Laufs + Höhenmeter-Zuschlag + Untergrund-/Witterungsfaktor).
-- **Entscheidungshoheit beim Athleten:**
-  - Erst wenn der Athlet eine konkrete Zielzeit oder einen Korridor explizit bestätigt oder vorgibt („Setze Zielzeit auf X“), darf der Wert in den Code (`raceBriefings`, `weeksData`, `targetPill`) eingetragen werden.
-- **Obligatorischer Impact-Check bei neuen Wettkampf-Logs:**
-  - Jedes Mal, wenn ein neuer Wettkampf oder Benchmark-Lauf geloggt wird (z. B. Martinslauf 10k), MUSS der Assistent automatisch prüfen, ob die bestehenden Zielzeiten kommender Wettkämpfe noch mit den neuen Leistungsdaten physikalisch kompatibel sind. Bei Diskrepanzen (> 5 %) muss unaufgefordert eine Korrektur-Empfehlung vorgelegt werden.
+## 📌 8. Realdaten-Only & Striktes Hypothesen-Verbot (Keine Zielzeit-Prognosen)
+- **Ausschließlich Primärdaten (Kategorie A / SSOT):**
+  - Als Leistungs- und Zeitgrundlage gelten **ausschließlich** selbst gelaufene, real absolvierte Läufe aus `runsData` / `defaultInitialRuns` (reale Distanz, Nettozeit, Hm, Herzfrequenz).
+- **Striktes Verbot hypothetischer Zielzeiten & Prognosen:**
+  - **Keine prognostizierten Zielzeiten, Ziel-Paces oder Zeitkorridore** für noch nicht gelaufene Rennen — weder im Code (`raceBriefings`, `weeksData`, `targetPill`, Modals) noch unaufgefordert in Analysen, **auch nicht** mit `[HYPOTHESE]`-Label.
+  - Künftige Wettkämpfe zeigen in Briefings und Metrik-Kacheln ausschließlich harte Streckenfakten (Distanz, Höhenmeter, Startzeit, Steigungsdichte `Hm/km`, ggf. Plateau-/Maximalhöhe).
+- **Einzige Ausnahme (nur auf ausdrückliche Anforderung des Athleten):**
+  - Eine mathematische Zeitherleitung (z. B. Durchgangszeiten für ein unmittelbar anstehendes Rennen) darf **ausschließlich** erstellt werden, wenn der Athlet sie für ein konkretes Rennen ausdrücklich anfordert oder eine eigene Vorgabe setzt.
+- **Auswertung neuer Wettkampf-Logs:**
+  - Neue Wettkampf-Logs werden ausschließlich gegen bestehende Realdaten (Kategorie A: frühere Läufe, Pulsdrift, Gehzeit, Erholung) ausgewertet — niemals zur Erzeugung neuer hypothetischer Prognosen für künftige Saisonrennen.
 
 ---
 

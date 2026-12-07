@@ -21,7 +21,8 @@
 
 ## 📌 1. Project Overview & Release Freeze State (v12.54)
 
-- **Mobile-Modal-Audit & Bugfix (v12.54):**
+- **Mobile-Modal-Audit & Bugfix (v12.54) + Systemregel § 8 verschärft:**
+  - **GEMINI.md § 8 (Realdaten-Only):** Striktes Totalverbot für hypothetische Zielzeiten, Ziel-Paces und Zeitkorridore (auch mit `[HYPOTHESE]`-Tag) in Code, Briefings und Analysen verankert – Rechnungen nur noch auf ausdrückliche Anforderung des Athleten.
   - **Ursache behoben (`openSheet` in [index.html](file:///Users/Gerhard/Desktop/running_guide/index.html)):** Im Race-Bottom-Sheet waren Distanz/Start (`10,0 km · 11:45`), Ziel (`SUB 58:00`), Pacing (`Windschatten am U-See`) und Ausschreibungslink (`sfd.de/martinslauf`) fest auf den Martinslauf hartcodiert, sodass auch der `7G-HM` vom 06.12. fälschlich als 10k Martinslauf angezeigt wurde. Jetzt komplett dynamisch aus `raceBriefings[rKey]` und `log.notes` gespeist.
   - **Mobile 3-Reiter-Modal (`styles.css` `@media (max-width: 600px)`):** `.timeline-box-3col` auf 1-spaltiges Layout gestapelt (bisher 155px+160px Overflow auf schmalen iPhones), `.map-frame` auf fixe `230px` Höhe ohne `calc(100% - 76px)`-Kollaps gesetzt, `.setup-card`-Padding und Tab-Abstände mobil optimiert.
   - **Doppeltes Häkchen (`✓ ✓`) bereinigt:** `renderMobileWeek` und `openSheet` entfernen führende `✓ ` aus `day.tag` vor dem Rendern.
