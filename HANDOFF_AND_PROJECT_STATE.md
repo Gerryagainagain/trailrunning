@@ -1809,6 +1809,11 @@ If the user logs a run or workout via Chrome browser that needs to be permanentl
   - Cut-Off 2 (km 26,7 @ 13:35 Uhr): Target 13:22 Uhr (**+13 Min. Puffer**).
   - Zielschluss (km 30,4 @ 14:15 Uhr): Target 13:55 Uhr (**+20 Min. Puffer**).
 - **Recommendation:** Bedenkenlos buchen (Grünes Licht).
+- **Realdaten-Meilensteine für Cut-Off-Prüfung (Beschluss 07.12.2026 · Start 09:30 / Zielschluss 14:15 / 2026er Schlussläufer TV Konzen 4:50:38):**
+  - *Trainingsfokus:* Dauerbelastung bei moderater, laufbarer Profilierung (~30–33 Hm/km) statt kurzer übersteiler Rampenrunden; kein reines GA1-Bummeln (GA1 9:41/km reicht nicht für Cut-Off 2 bei 9:11/km).
+  - *Meilenstein 1 (So 31.01.2027 · KW 05 · Erkrath):* **16–18 km / ~550 Hm** bei kontrolliertem Wettkampf-Puls (**Ø 125–132 bpm**) + 20-Min-Trinkalarm (`500 ml / 70 g Malto` + feste Ergänzung). Prüfung gegen Cut-Off 1 (2:55 h / 9:43 min/km) & ~7:00 min/E-km sowie Pulsdrift.
+  - *Meilenstein 2 (So 14.02.2027 · KW 07 · Siebengebirge):* **22–24 km / ~700–750 Hm** (km 0–15 bei **122–128 bpm**, letztes Drittel aktiv **130–136 bpm** als Simulation von km 18–26,7 auf müden Beinen) + komplettes **2-Flask-Setup** (Malto + Wasser + Marzipan/Feigen). Prüfung gegen Cut-Off 2 (~7:00 min/E-km), Magenverträglichkeit & späte Downhill-Stabilität.
+  - *Regenerations- & KT-Regel:* Vor beiden Meilensteinen am Freitag kein schweres Beinkrafttraining (48h-Fenster); danach 48–72 h Entlastung (Di danach kein Tempoblock an der Fleher Brücke).
 
 ### C2. Sommerurlaubs-Trail Imst & Mittelrhein 2027 (05.06. – 25.06.2027)
 - **Reiseroute & 21-Tage-Bogen:**
