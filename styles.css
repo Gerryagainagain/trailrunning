@@ -2447,18 +2447,6 @@ body, body.clean-theme {
   line-height: 1;
 }
 
-@media (max-width: 600px) {
-  .briefing-tab-view.view-map .metrics-bar-5 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
-  }
-  .briefing-tab-view.view-map .metric-cell:nth-child(5) {
-    grid-column: span 2;
-  }
-  .briefing-tab-view.view-map .metric-num {
-    font-size: 22px;
-  }
-}
 
 .briefing-tab-view.view-map .map-frame {
   flex: 1;
@@ -2658,4 +2646,43 @@ body, body.clean-theme {
   right: 0;
   height: 2px;
   background: #FFFFFF;
+}
+
+@media (max-width: 600px) {
+  .briefing-tab-view.view-map .metrics-bar-5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .briefing-tab-view.view-map .metric-cell:nth-child(5) {
+    grid-column: span 2;
+  }
+  .briefing-tab-view.view-map .metric-num {
+    font-size: 22px;
+  }
+  .briefing-tab-view.view-map .map-frame {
+    max-height: none;
+    height: 230px;
+    flex: none;
+  }
+  .briefing-tab-view .timeline-box-3col {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 14px 16px;
+  }
+  .briefing-tab-view .t-km {
+    font-size: 15px;
+  }
+  .briefing-tab-view .t-tactic {
+    font-size: 14px;
+  }
+  .briefing-tab-view .t-vp {
+    font-size: 13px;
+  }
+  .briefing-tab-view .setup-card {
+    padding: 16px 18px;
+  }
+  .apple-showcase-nav {
+    gap: 22px;
+    padding: 12px 8px 2px;
+  }
 }

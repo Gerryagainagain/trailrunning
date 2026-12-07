@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="tokens.css?v=12.29">
-  <link rel="stylesheet" href="styles.css?v=12.53">
+  <link rel="stylesheet" href="styles.css?v=12.54">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -3042,7 +3042,7 @@
 
     <!-- MASTER HEADER MIT SEGMENTED CONTROL & SYNC -->
     <header>
-      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.53</span></div>
+      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.54</span></div>
       
       <!-- NAV-PAGER: Integriert in Kopfzeile (Variante 2) -->
       <div class="season-nav-pager" id="seasonNavPager">
@@ -6028,7 +6028,8 @@
         // Subcopy: Keine BPM mehr in der Zeile! Zeigt sauberen Tag / kurze Ansage
         let tagLine = '';
         if (log) {
-          tagLine = `✓ ${day.tag || 'Erledigt'} · ${log.duration ? formatDurationCompact(log.duration) : Number(log.dist).toFixed(1) + ' km'}`;
+          const cleanTag = (day.tag || 'Erledigt').replace(/^✓\s*/, '');
+          tagLine = `✓ ${cleanTag} · ${log.duration ? formatDurationCompact(log.duration) : Number(log.dist).toFixed(1) + ' km'}`;
         } else if (day.isRace) {
           tagLine = day.tag || 'Wettkampf';
         } else if (day.tag) {
@@ -6134,29 +6135,68 @@
 
       let bodyContent = '';
       if (isRace && rKey && raceBriefings[rKey]) {
+        const rb = raceBriefings[rKey];
+        const cleanTag = (day.tag || 'Wettkampf').replace(/^✓\s*/, '');
+        let cell1Lbl = 'Strecke / Start';
+        let cell1Val = `${parseFloat(day.val).toFixed(1)} km`;
+        let cell2Lbl = 'Status / Ziel';
+        let cell2Val = rb.targetPill || day.sub || '';
+        let summaryLbl = 'Kurz-Briefing';
+        let summaryTxt = rb.subtitle || '';
+
+        if (rb.useCockpit && rb.metrics && rb.metrics.length >= 4) {
+          cell1Lbl = 'Strecke / Start';
+          cell1Val = `${rb.metrics[0].val} km · ${rb.metrics[1].val} Hm · Start ${rb.metrics[2].val}`;
+          cell2Lbl = rb.metrics[3].lbl || 'Status';
+          cell2Val = rb.metrics[3].val || '';
+          if (log && log.notes) {
+            summaryLbl = 'Geloggtes Ergebnis';
+            summaryTxt = log.notes;
+          } else if (rb.roadbook && rb.roadbook.length) {
+            summaryLbl = 'Strecke & Pacing';
+            summaryTxt = rb.roadbook.slice(0, 2).map(r => `<b>${r.km}:</b> ${r.tactic}`).join(' · ');
+          }
+        } else if (rb.sections) {
+          const logSec = rb.sections.find(s => s.type === 'logistics');
+          const pacSec = rb.sections.find(s => s.type === 'pacing');
+          if (logSec && logSec.items && logSec.items[0]) {
+            cell1Val = logSec.items[0].val;
+          }
+          cell2Lbl = 'Ziel / Vorgabe';
+          cell2Val = rb.targetPill || day.sub || '';
+          if (pacSec && pacSec.strategy) {
+            summaryLbl = 'Renn-Anweisung & Pacing';
+            summaryTxt = pacSec.strategy;
+          }
+        }
+
+        const orgBtnHtml = rb.organizerUrl
+          ? `<a href="${rb.organizerUrl}" target="_blank" rel="noopener noreferrer" class="s-brief-link">${rb.organizerLabel || 'Offizielle Ausschreibung & Infos ↗'}</a>`
+          : '';
+        const defaultDistVal = parseFloat(day.val) ? parseFloat(day.val).toFixed(1) : '10.0';
+        const defaultDurPlaceholder = rKey === 'martinslauf' ? '58:00' : '2:30:00';
+
         bodyContent = `
           <div class="sheet-head">
-            <span class="sheet-date-pill" style="color:var(--apple-orange); background:rgba(255,159,10,0.12);">${dn} · ${day.tag || 'Wettkampf'}</span>
+            <span class="sheet-date-pill" style="color:var(--apple-orange); background:rgba(255,159,10,0.12);">${dn} · ${log && log.dist ? '✓ ' : ''}${cleanTag}</span>
             <button type="button" class="sheet-close-btn" onclick="closeSheet()">✕</button>
           </div>
           <div class="s-grid">
-            <div class="s-cell"><div class="s-lbl">Distanz / Start</div><div class="s-txt">10,0 km · Start 11:45 Uhr</div></div>
-            <div class="s-cell"><div class="s-lbl">Zielzeit / Pace</div><div class="s-txt" style="color:var(--apple-orange);">SUB 58:00 · 5:48 min/km</div></div>
+            <div class="s-cell"><div class="s-lbl">${cell1Lbl}</div><div class="s-txt">${cell1Val}</div></div>
+            <div class="s-cell"><div class="s-lbl">${cell2Lbl}</div><div class="s-txt" style="color:var(--apple-orange);">${cell2Val}</div></div>
             <div class="s-cell wide">
-              <div class="s-lbl">Renn-Anweisung & Pacing</div>
-              <div class="s-txt" style="font-size:0.84rem; line-height:1.4;">
-                KM 0–3 strikt unter VT1 (&lt; 118 bpm); Windschatten am U-See nutzen; ab KM 7 Endbeschleunigung freigeben.
-              </div>
+              <div class="s-lbl">${summaryLbl}</div>
+              <div class="s-txt" style="font-size:0.84rem; line-height:1.4;">${summaryTxt}</div>
             </div>
           </div>
-          <a href="https://www.sfd.de/martinslauf/" target="_blank" rel="noopener noreferrer" class="s-brief-link">Offizielle Ausschreibung & Infos ↗</a>
+          ${orgBtnHtml}
           <button type="button" class="s-brief-drawer-btn" onclick="closeSheet(); openRaceDrawer('${rKey}')">Vollständiges Wettkampf-Briefing öffnen ↗</button>
 
           <form onsubmit="saveSheetLog(event, ${kwNum}, ${i})" novalidate>
             <div class="zen-main-grid">
               <div class="zen-col">
                 <div class="zen-input-row">
-                  <input name="dist" type="text" inputmode="decimal" class="zen-num-input" value="${currentDist || '10.0'}" placeholder="10.0" style="color:var(--apple-cyan);" onfocus="this.select(); setTimeout(() => this.setSelectionRange(0, 9999), 50);" autocomplete="off" spellcheck="false">
+                  <input name="dist" type="text" inputmode="decimal" class="zen-num-input" value="${currentDist || defaultDistVal}" placeholder="${defaultDistVal}" style="color:var(--apple-cyan);" onfocus="this.select(); setTimeout(() => this.setSelectionRange(0, 9999), 50);" autocomplete="off" spellcheck="false">
                 </div>
                 <div class="zen-unit-tag" style="color:var(--apple-cyan);">KM</div>
               </div>
@@ -6171,13 +6211,13 @@
             <div class="zen-second-grid">
               <div class="zen-col">
                 <div class="zen-input-row">
-                  <input name="dur" type="text" inputmode="decimal" class="zen-num-input" value="${currentDur}" placeholder="58:00" style="color:#FFF;" oninput="formatDurInputLive(this)" onblur="normalizeDurOnBlur(this)" onfocus="this.select(); setTimeout(() => this.setSelectionRange(0, 9999), 50);" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                  <input name="dur" type="text" inputmode="decimal" class="zen-num-input" value="${currentDur}" placeholder="${defaultDurPlaceholder}" style="color:#FFF;" oninput="formatDurInputLive(this)" onblur="normalizeDurOnBlur(this)" onfocus="this.select(); setTimeout(() => this.setSelectionRange(0, 9999), 50);" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
                 </div>
                 <div class="zen-unit-tag" style="color:rgba(255,255,255,0.70);">ZEIT</div>
               </div>
               <div class="zen-col">
                 <div class="zen-input-row">
-                  <input name="hr" type="text" inputmode="numeric" class="zen-num-input" value="${currentHr}" placeholder="145" style="color:${currentHr && parseInt(currentHr,10) > 148 ? 'var(--apple-orange)' : 'var(--apple-green)'};" oninput="if(parseInt(this.value,10)>148){this.style.color='var(--apple-orange)'; document.getElementById('zenRaceBpmTag').style.color='var(--apple-orange)';}else{this.style.color='var(--apple-green)'; document.getElementById('zenRaceBpmTag').style.color='var(--apple-green)';}" onfocus="this.select(); setTimeout(() => this.setSelectionRange(0, 9999), 50);" autocomplete="off" spellcheck="false">
+                  <input name="hr" type="text" inputmode="numeric" class="zen-num-input" value="${currentHr}" placeholder="135" style="color:${currentHr && parseInt(currentHr,10) > 148 ? 'var(--apple-orange)' : 'var(--apple-green)'};" oninput="if(parseInt(this.value,10)>148){this.style.color='var(--apple-orange)'; document.getElementById('zenRaceBpmTag').style.color='var(--apple-orange)';}else{this.style.color='var(--apple-green)'; document.getElementById('zenRaceBpmTag').style.color='var(--apple-green)';}" onfocus="this.select(); setTimeout(() => this.setSelectionRange(0, 9999), 50);" autocomplete="off" spellcheck="false">
                 </div>
                 <div class="zen-unit-tag" id="zenRaceBpmTag" style="color:${currentHr && parseInt(currentHr,10) > 148 ? 'var(--apple-orange)' : 'var(--apple-green)'};">BPM</div>
               </div>

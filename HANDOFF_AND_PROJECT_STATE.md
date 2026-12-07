@@ -1,7 +1,7 @@
 # 🏃‍♂️ RUNNING GUIDE – HANDOFF & PROJECT STATE DOCUMENT
 
-**Document Version:** 12.53 (Alle Hypothesen-Zielzeiten aus 2027er Briefings entfernt · Real-Fakten only · v12.53)  
-**Last Updated:** December 06, 2026  
+**Document Version:** 12.54 (Mobile-Modal-Fix: Dynamisches Race-Sheet, 3-Reiter-Mobile-Layout & Doppel-Häkchen bereinigt · v12.54)  
+**Last Updated:** December 07, 2026  
 **Repository:** `https://github.com/Gerryagainagain/trailrunning.git`  
 **Live Application URLs:**
 - **Eigene Domain (Produktiv):** [https://gerhardschmal.de/trail/](https://gerhardschmal.de/trail/) (DomainFactory cPanel: `/public_html/gerhardschmal_de/page/trail/`)
@@ -19,7 +19,12 @@
 
 ---
 
-## 📌 1. Project Overview & Release Freeze State (v12.53)
+## 📌 1. Project Overview & Release Freeze State (v12.54)
+
+- **Mobile-Modal-Audit & Bugfix (v12.54):**
+  - **Ursache behoben (`openSheet` in [index.html](file:///Users/Gerhard/Desktop/running_guide/index.html)):** Im Race-Bottom-Sheet waren Distanz/Start (`10,0 km · 11:45`), Ziel (`SUB 58:00`), Pacing (`Windschatten am U-See`) und Ausschreibungslink (`sfd.de/martinslauf`) fest auf den Martinslauf hartcodiert, sodass auch der `7G-HM` vom 06.12. fälschlich als 10k Martinslauf angezeigt wurde. Jetzt komplett dynamisch aus `raceBriefings[rKey]` und `log.notes` gespeist.
+  - **Mobile 3-Reiter-Modal (`styles.css` `@media (max-width: 600px)`):** `.timeline-box-3col` auf 1-spaltiges Layout gestapelt (bisher 155px+160px Overflow auf schmalen iPhones), `.map-frame` auf fixe `230px` Höhe ohne `calc(100% - 76px)`-Kollaps gesetzt, `.setup-card`-Padding und Tab-Abstände mobil optimiert.
+  - **Doppeltes Häkchen (`✓ ✓`) bereinigt:** `renderMobileWeek` und `openSheet` entfernen führende `✓ ` aus `day.tag` vor dem Rendern.
 
 - **Null-Hypothesen-Bereinigung aller 2027er Race Briefings (v12.53):**
   - Auf ausdrückliche Vorgabe des Athleten wurden **alle geschätzten Zielzeiten (`[Hyp.]`)** aus den noch nicht gelaufenen 2027er Briefings (`belgenbach`, `ret22`, `ts16`, `drachenlauf`) vollständig entfernt.
