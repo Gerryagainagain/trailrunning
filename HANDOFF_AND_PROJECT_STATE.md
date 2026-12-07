@@ -1839,7 +1839,7 @@ If the user logs a run or workout via Chrome browser that needs to be permanentl
 
 ### D. Strategischer 4-Jahres-Rahmen 2027–2030 (Sustainable Longevity & Familien-Sync)
 - **Kern-Fundament (3+1-Formel):** 3 Laufeinheiten (25–30 km/Woche) + 1 festes Studio-Krafttraining (45–60 Min.).
-  - *Dienstag (früh):* 7–8 km hügelig/Rampen (Schrittfrequenz, Uphill-Kraft; vor der Familie/Arbeit beendet um 07:15 Uhr).
+  - *Dienstag (früh):* **Rampe Fleher Brücke (Düsseldorf)** · 7–8 km (Schrittfrequenz, Uphill-Kraft; vor der Familie/Arbeit beendet um 07:15 Uhr). **Ab 18.01.2027 (Belgenbach-Aufbau):** 1× alle 7–10 Tage gezielter Tempohärte-Block bei **135–142 bpm** (20–25 Min. Rampen-Wiederholungen oder 2× 12 Min. Tempoblock nach 15 Min. Einlaufen < 118 bpm). Trade-Off: präzise HF-Steuerung und sichere Beleuchtung, aber keine technische Trail-Trittsicherheit (bleibt Wochenend-Longrun in Erkrath/Siebengebirge).
   - *Mittwoch:* Ruhetag / passive Erholung.
   - *Donnerstag (früh):* 7–8 km flach am Rhein, strikt GA1 (105–115 bpm). Null Impact auf den Tag.
   - *Freitag:* **Krafttraining Studio (45–60 Min.):**
