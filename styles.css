@@ -2559,6 +2559,15 @@ body, body.clean-theme {
   color: #FFFFFF;
   letter-spacing: -0.3px;
 }
+.briefing-tab-view .t-target {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-brand-cyan);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
 .briefing-tab-view .t-tactic {
   font-size: 15.5px;
   line-height: 1.55;

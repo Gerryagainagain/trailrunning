@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="tokens.css?v=12.29">
-  <link rel="stylesheet" href="styles.css?v=12.56">
+  <link rel="stylesheet" href="styles.css?v=12.57">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -3042,7 +3042,7 @@
 
     <!-- MASTER HEADER MIT SEGMENTED CONTROL & SYNC -->
     <header>
-      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.56</span></div>
+      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.57</span></div>
       
       <!-- NAV-PAGER: Integriert in Kopfzeile (Variante 2) -->
       <div class="season-nav-pager" id="seasonNavPager">
@@ -4890,7 +4890,7 @@
                     <div class="timeline-row">
                       <div class="timeline-dot"></div>
                       <div class="timeline-box-3col">
-                        <div class="t-km">${row.km}</div>
+                        <div class="t-km">${row.km}${row.targetTime ? `<span class="t-target">${row.targetTime}</span>` : ''}</div>
                         <div class="t-tactic">${row.tactic}</div>
                         <div class="t-vp" style="${row.isFinish ? 'color:#FFF;' : ''}">${row.vp}${row.cutoff ? `<span class="t-cutoff">${row.cutoff}</span>` : ''}</div>
                       </div>
