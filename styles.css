@@ -2550,7 +2550,7 @@ body, body.clean-theme {
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 16px;
   padding: 18px 24px;
-  grid-template-columns: 155px 1fr 160px;
+  grid-template-columns: 140px 1fr 220px;
   gap: 20px;
 }
 .briefing-tab-view .t-km {
@@ -2566,9 +2566,20 @@ body, body.clean-theme {
   font-weight: 500;
 }
 .briefing-tab-view .t-vp {
-  font-size: 14.5px;
-  font-weight: 750;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
   color: rgba(255, 255, 255, 0.80);
+  white-space: normal;
+  text-align: right;
+}
+.briefing-tab-view .t-cutoff {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-brand-orange);
+  font-variant-numeric: tabular-nums;
 }
 
 .briefing-tab-view .setup-grid {
@@ -2677,6 +2688,7 @@ body, body.clean-theme {
   }
   .briefing-tab-view .t-vp {
     font-size: 13px;
+    text-align: left;
   }
   .briefing-tab-view .setup-card {
     padding: 16px 18px;

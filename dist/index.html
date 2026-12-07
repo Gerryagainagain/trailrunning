@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="tokens.css?v=12.29">
-  <link rel="stylesheet" href="styles.css?v=12.55">
+  <link rel="stylesheet" href="styles.css?v=12.56">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -3042,7 +3042,7 @@
 
     <!-- MASTER HEADER MIT SEGMENTED CONTROL & SYNC -->
     <header>
-      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.55</span></div>
+      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.56</span></div>
       
       <!-- NAV-PAGER: Integriert in Kopfzeile (Variante 2) -->
       <div class="season-nav-pager" id="seasonNavPager">
@@ -4379,17 +4379,20 @@
           {
             km: 'KM 14,0 – 21,5',
             tactic: 'Steile Anstiege aus dem Tal. Zügiges Power-Hiking an allen Rampen (> 12 % Steigung), ZNS & Laktat im grünen Bereich.',
-            vp: 'VP 3 (KM 21,5): Cola & Banane'
+            vp: 'VP 3 (KM 21,5): Cola & Banane',
+            cutoff: 'Cut-Off KM 18: 12:25'
           },
           {
             km: 'KM 21,5 – 27,0',
             tactic: 'Höhenplateau & Matschpassagen. Rollenlassen bei Ø 125–128 bpm, kompakte Schrittfrequenz beibehalten.',
-            vp: 'VP 4 (KM 27,0): Letzter Tee'
+            vp: 'VP 4 (KM 27,0): Letzter Tee',
+            cutoff: 'Cut-Off KM 26,7: 13:35'
           },
           {
             km: 'KM 27,0 – 30,7',
             tactic: 'Schlussanstieg nach Monschau-Konzen. Alle verbleibenden Körner mobilisieren. Finisher-Durchzug ins Ziel.',
             vp: 'Ziel Konzen (Sportheim)',
+            cutoff: 'Zielschluss 14:15',
             isFinish: true
           }
         ],
@@ -4889,7 +4892,7 @@
                       <div class="timeline-box-3col">
                         <div class="t-km">${row.km}</div>
                         <div class="t-tactic">${row.tactic}</div>
-                        <div class="t-vp" style="${row.isFinish ? 'color:#FFF;' : ''}">${row.vp}</div>
+                        <div class="t-vp" style="${row.isFinish ? 'color:#FFF;' : ''}">${row.vp}${row.cutoff ? `<span class="t-cutoff">${row.cutoff}</span>` : ''}</div>
                       </div>
                     </div>
                   `).join('')}
