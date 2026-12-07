@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="tokens.css?v=12.29">
-  <link rel="stylesheet" href="styles.css?v=12.57">
+  <link rel="stylesheet" href="styles.css?v=12.58">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -1429,6 +1429,13 @@
     .shelf-card-badge.badge-cyan {
       background: var(--apple-cyan, #30D158);
       color: #000000;
+    }
+    .shelf-card-badge.badge-glass {
+      background: rgba(11, 11, 16, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: rgba(255, 255, 255, 0.92);
     }
     .shelf-card-content {
       position: relative;
@@ -3042,7 +3049,7 @@
 
     <!-- MASTER HEADER MIT SEGMENTED CONTROL & SYNC -->
     <header>
-      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.57</span></div>
+      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.58</span></div>
       
       <!-- NAV-PAGER: Integriert in Kopfzeile (Variante 2) -->
       <div class="season-nav-pager" id="seasonNavPager">
@@ -3424,6 +3431,7 @@
           id: 'ret22',
           isTrip: false,
           isConfirmed: true,
+          isRegistered: true,
           raceKey: 'ret22',
           title: 'Rureifel Trail RET22',
           shortTitle: 'Rureifel Trail',
@@ -3778,7 +3786,9 @@
             : '');
         const bgImg = c.imageUrl ? `background-image: url('${c.imageUrl}');` : '';
         const bgPos = c.bgPosition ? `background-position: ${c.bgPosition};` : '';
-        const badgeHtml = (c.isTrip && c.badge) ? `<div class="shelf-card-badge ${c.badgeClass}">${c.badge}</div>` : '';
+        const badgeHtml = (c.isTrip && c.badge)
+          ? `<div class="shelf-card-badge ${c.badgeClass}">${c.badge}</div>`
+          : (c.isRegistered ? `<div class="shelf-card-badge badge-glass">ANGEMELDET</div>` : '');
         const dateColor = c.isTrip ? 'var(--apple-yellow)' : 'var(--apple-orange)';
 
         let cardContentHtml = '';
