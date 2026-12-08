@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="tokens.css?v=12.29">
-  <link rel="stylesheet" href="styles.css?v=12.61">
+  <link rel="stylesheet" href="styles.css?v=12.62">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -3077,7 +3077,7 @@
 
     <!-- MASTER HEADER MIT SEGMENTED CONTROL & SYNC -->
     <header>
-      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.61</span></div>
+      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.62</span></div>
       
       <!-- NAV-PAGER: Integriert in Kopfzeile (Variante 2) -->
       <div class="season-nav-pager" id="seasonNavPager">
@@ -3366,7 +3366,7 @@
           { 
             name: 'April', mIdx: 3, days: 30, startOffset: 3,
             trips: [
-              { id: 'barbershop', label: 'Sing Barbershop Festival Apeldoorn (10.–11.04.)', startDay: 10, endDay: 11, details: '10.–11. April 2027: Sing Barbershop Festival Apeldoorn' },
+              { id: 'barbershop', label: 'Sing Barbershop Festival Apeldoorn (10.–12.04.)', startDay: 10, endDay: 12, details: '10.–12. April 2027: Sing Barbershop Festival Apeldoorn' },
               { id: 'halle', label: 'Halle (25.–29.04.)', startDay: 25, endDay: 29, details: '25.–29. April 2027: Reise nach Halle' }
             ]
           },
@@ -3451,7 +3451,7 @@
           isTrip: true,
           title: 'Sing!',
           shortTitle: 'Sing!',
-          date: '10.–11.04.',
+          date: '10.–12.04.',
           badge: 'REISE',
           badgeClass: 'badge-yellow',
           imageUrl: 'assets/barbershop_cover.jpg',
@@ -4178,7 +4178,7 @@
           return;
         }
         if (mIdx === 3 && day >= 5 && day <= 11) {
-          keyEl.innerHTML = 'Vorbereitung RET22 (05.–11. Apr · KW 14 · inkl. Sing Barbershop Reise 10.–11.04.)';
+          keyEl.innerHTML = 'Vorbereitung RET22 (05.–11. Apr · KW 14 · inkl. Sing Barbershop Reise 10.–12.04.)';
           return;
         }
         if (mIdx === 4) {
