@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="tokens.css?v=12.29">
-  <link rel="stylesheet" href="styles.css?v=12.68">
+  <link rel="stylesheet" href="styles.css?v=12.69">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -3077,7 +3077,7 @@
 
     <!-- MASTER HEADER MIT SEGMENTED CONTROL & SYNC -->
     <header>
-      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.68</span></div>
+      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.69</span></div>
       
       <!-- NAV-PAGER: Integriert in Kopfzeile (Variante 2) -->
       <div class="season-nav-pager" id="seasonNavPager">
@@ -3624,12 +3624,12 @@
         return '';
       }
       if (mIdx === 1) { // Feb
-        if (d <= 14) return 'build'; // KW 5–6: Spezifischer Aufbau
-        if (d >= 15 && d <= 21) return 'build-peak'; // KW 7: Peak-Woche Schlüsseltraining
-        return 'taper'; // KW 8: Tapering & Frische (d >= 22)
+        if (d <= 7) return 'build'; // KW 5: Spezifischer Aufbau
+        if (d >= 8 && d <= 14) return 'build-peak'; // KW 6: Peak-Woche / Meilenstein 2 (14.02. Siebengebirge)
+        return 'build'; // KW 7–8 (15.–28.02.): Abschluss & Schärfen (~75–80 % · kein 14-Tage-Leerlauf)
       }
       if (mIdx === 2) { // Mär
-        if (d < 7) return 'taper'; // KW 9: Tapering bis Rennvortag
+        if (d < 7) return 'taper'; // KW 9 (01.–06.03.): 7-Tage-Tapering bis Rennvortag
         if (d === 7) return 'race'; // Belgenbach 30k Hauptziel Q1
         if (d >= 8 && d <= 14) return 'rekom-acute'; // Post-Race W1: Akute Regeneration & ZNS-Ruhe
         if (d >= 15 && d <= 21) return 'rekom-light'; // Post-Race W2: Aktiver Übergang & Lockertrabs
@@ -3639,8 +3639,8 @@
       // --- Q2 (Apr – Jun 2027) ---
       if (mIdx === 3) { // Apr
         if (d <= 4) return 'build'; // KW 13: 01.–04. Apr Spezifischer Aufbau RET22 (Hügel Erkrath)
-        if (d >= 5 && d <= 11) return 'build-peak'; // KW 14: 05.–11. Apr Peak-Woche RET22 (inkl. Barbershop)
-        if (d >= 12 && d <= 16) return 'taper'; // KW 15: 12.–16. Apr Tapering RET22 & Frische
+        if (d >= 5 && d <= 9) return 'build-peak'; // KW 14: 05.–09. Apr Peak-Reiz RET22 vor Sing!
+        if (d >= 10 && d <= 16) return 'taper'; // 10.–16. Apr: 7-Tage-Tapering RET22 (inkl. Sing! 10.–12.04.)
         if (d === 17) return 'race'; // 17.04.2027: Rureifel Trail RET22 (22,8 km · 851 Hm D+ · Fest angemeldet)
         if (d === 18) return 'rekom-acute'; // Post-Race Tag: Akute Erholung RET22
         if (d >= 19 && d <= 25) return 'rekom-light'; // KW 16: Post-Race Woche Aktive Erholung RET22
@@ -3650,10 +3650,11 @@
         if (d <= 2) return 'build-light'; // KW 17: Abschluss Re-Aktivierung
         if (d >= 3 && d <= 23) return 'build'; // KW 18–20: Spezifischer Bergaufbau TS16 (400–600 Hm)
         if (d >= 24 && d <= 30) return 'build-peak'; // KW 21: Peak-Woche TS16
-        return 'taper'; // 31. Mai: Beginn Tapering
+        return 'build'; // 31. Mai: Abschlusswoche / Schärfen vor Abreise
       }
       if (mIdx === 5) { // Jun
-        if (d < 12) return 'taper'; // KW 22–23: Tapering vor TS16 (inkl. Standlager Imst)
+        if (d <= 4) return 'build'; // 01.–04. Jun: Abschlusswoche vor Abreise Tirol
+        if (d >= 5 && d < 12) return 'taper'; // 05.–11. Jun: 7-Tage-Tapering vor TS16 (inkl. Standlager Imst)
         if (d === 12) return 'race'; // Tschirgant Sky Run TS16 (16,9 km · ~850 Hm)
         if (d >= 13 && d <= 20) return 'rekom-acute'; // Post-Race W1: Akute alpine Erholung Camping FiNK
         if (d >= 21 && d <= 27) return 'rekom-light'; // Post-Race W2: Aktive Erholung (21.–24.06. Österreich · 25.–27.06. Kaub)
@@ -3680,7 +3681,8 @@
       if (mIdx === 9) { // Okt
         if (d <= 3) return 'build'; // KW 39 (01.–03. Okt): Abschluss spezifischer Aufbau
         if (d >= 4 && d <= 10) return 'build-peak'; // KW 40: Drachenlauf Peak-Woche (22–24 km · 900–1.100 Hm)
-        if (d >= 11 && d <= 23) return 'taper'; // KW 41–42: 2 Wochen Tapering & Frische sichern
+        if (d >= 11 && d <= 17) return 'build'; // KW 41 (11.–17. Okt): Abschlusswoche / Schärfen (~75–80 %)
+        if (d >= 18 && d <= 23) return 'taper'; // KW 42 (18.–23. Okt): 7-Tage-Tapering & Frische sichern
         if (d === 24) return 'race'; // Saison-Hauptziel: Drachenlauf (26,0 km · 1.250 Hm · 7 Gipfel)
         return 'rekom-acute'; // 25.–31. Okt: Akute Post-Race Quadrizeps-Reparatur
       }
@@ -4183,11 +4185,11 @@
       }
       if (phase === 'build-peak') {
         if (mIdx === 1) {
-          keyEl.innerHTML = 'Phase 3 (15.–21. Feb) · Peak-Woche Belgenbach · Schlüsseltraining & Spezifik (Umfänge werden noch abgestimmt)';
+          keyEl.innerHTML = 'Peak-Woche Belgenbach (08.–14. Feb · KW 06) · So 14.02. Meilenstein 2 Siebengebirge (22–24 km · 700–750 Hm)';
           return;
         }
-        if (mIdx === 3 && day >= 5 && day <= 11) {
-          keyEl.innerHTML = 'Vorbereitung RET22 (05.–11. Apr · KW 14 · inkl. Sing Barbershop Reise 10.–12.04.)';
+        if (mIdx === 3 && day >= 5 && day <= 9) {
+          keyEl.innerHTML = 'Peak-Reiz RET22 (05.–09. Apr · KW 14) · Letzter Hügel-Reiz vor Sing! (10.–12.04.)';
           return;
         }
         if (mIdx === 4) {
@@ -4202,20 +4204,20 @@
         return;
       }
       if (phase === 'taper') {
-        if (mIdx === 1 || (mIdx === 2 && day < 7)) {
-          keyEl.innerHTML = 'Phase 4 (22. Feb – 06. März) · Tapering Belgenbach · Frische & Beinspannung sichern';
+        if (mIdx === 2 && day < 7) {
+          keyEl.innerHTML = '7-Tage-Tapering Belgenbach (01.–06. März · KW 09) · Frische & Beinspannung sichern';
           return;
         }
-        if (mIdx === 3 && day >= 12 && day <= 16) {
-          keyEl.innerHTML = 'Tapering RET22 (12.–16. Apr · KW 15) · Frische & Beinspannung sichern';
+        if (mIdx === 3 && day >= 10 && day <= 16) {
+          keyEl.innerHTML = '7-Tage-Tapering RET22 (10.–16. Apr · inkl. Sing! 10.–12.04.) · Frische & Beinspannung sichern';
           return;
         }
-        if (mIdx === 4 || (mIdx === 5 && day < 12)) {
-          keyEl.innerHTML = 'Tapering TS16 (31. Mai – 11. Juni) · Frische sichern & Standlager Camping FiNK Imst';
+        if (mIdx === 5 && day >= 5 && day < 12) {
+          keyEl.innerHTML = '7-Tage-Tapering TS16 (05.–11. Juni) · Frische sichern & Standlager Camping FiNK Imst';
           return;
         }
-        if (mIdx === 9 && day >= 11 && day <= 23) {
-          keyEl.innerHTML = 'Finales Tapering Drachenlauf (11.–23. Okt) · Beine lockern, ZNS entlasten, Frische sichern';
+        if (mIdx === 9 && day >= 18 && day <= 23) {
+          keyEl.innerHTML = '7-Tage-Tapering Drachenlauf (18.–23. Okt · KW 42) · Beine lockern, Frische sichern';
           return;
         }
         keyEl.innerHTML = 'Tapering-Phase · Umfang reduzieren, Frische & Spannung sichern';

@@ -95,9 +95,17 @@ This file contains strict system-level instructions for the AI assistant when op
 - **Terrain- & Höhenmeter-Allokation (Erkrath vs. Siebengebirge):**
   - **Erkrath:** Deckt alle Grundlagen-Einheiten und Longruns bis einschließlich **600 Hm** ab (optimale Alltags- und ZNS-Ökonomie vor der Haustür).
   - **Siebengebirge (Drachenlauf-Trails):** Wird gezielt für Schlüsselläufe mit **700+ Hm** angesteuert, um lange, zusammenhängende Downhills (> 150 Hm am Stück) und spezifische exzentrische Bremskräfte zu trainieren (auch wenn die Steigungsdichte mit 45–50 Hm/km über Belgenbach liegt). Wegen der 2-stündigen Fahrtzeit und der hohen ZNS-/Sehnenlast streng als dosierte Key-Reize mit 72h-Erholungsfenster einbetten.
-- **Rollierendes Freigabe-Protokoll:**
-  - Jeweils zur Wochenmitte (Mi/Do) prüft der Assistent die reale Verfassung der laufenden Woche und legt die Folgewoche mit konkreter physiologischer Herleitung zur Freigabe vor.
-  - Keine eigenmächtige Fixierung künftiger Wochen im Code ohne vorherige Abstimmung mit dem Athleten.
+- **Rollierendes Freigabe-Protokoll & 4-Schritt-Block-Workflow:**
+  1. **Anforderungs- & Lücken-Check (8–9 Wochen vor Start):** Streckenfakten (`km`, `Hm`, `Hm/km`, Cut-Offs) gegen Realdaten (`app.js`) abgleichen; max. 1–2 konkrete Schwerpunkte festlegen.
+  2. **Rückwärts-Architektur (Rahmenplan-Anker):** Vom Renntag rückwärts planen (nur Anker, keine erfundenen Detailtage):
+     - **Taper-Regel (7 Tage):** Bei einem Wochenumfang von ~25–35 km dauert echtes Tapering **7 Tage (Rennwoche)**, nicht 14 Tage (verhindert Tonus- und Spannungsverlust). Die Woche davor (T − 14 bis T − 8) bleibt eine leicht reduzierte Abschluss-/Schärfungs-Woche (~75–80 %).
+     - **Meilensteine:** Meilenstein 2 / Peak bei T − 21 Tagen (~70–80 % Renndistanz/-Hm inkl. Verpflegungs-Test), Meilenstein 1 bei T − 35 Tagen (~55–60 % Renndistanz).
+  3. **3-Klassen-Reise-Regel (Reisekalender zuerst integrieren):**
+     - *Klasse A (WE-Kurzreise, 2–3 Tage):* Longrun vorziehen oder Reisewoche als Entlastung (~65–70 %) bzw. Tapering nutzen.
+     - *Klasse B (Werktags-/Mittelreise, 3–5 Tage):* Standard-Tage (Fleher Brücke, Studio) fallen ersatzlos weg; unterwegs max. 1–2× 35–45 Min. lockeres GA1 ab Unterkunft (bei Trail-Reisen Gelände vor Ort nutzen).
+     - *Klasse C (Langer Urlaub > 7 Tage):* Direkt als Tapering- & Post-Race-Phase in die Periodisierung einbetten.
+     - *Schutzregeln bei jeder Reise:* **Kein Nachholen** ausgefallener Einheiten in der Folgewoche; lange An-/Abreisetage gelten als leichte ZNS-Last (kein Tempoblock / kein Meilenstein).
+  4. **Rollierende Wochen-Freigabe & Meilenstein-Korrektur:** Jeweils zur Wochenmitte (Mi/Do) reale Verfassung prüfen und Folgewoche zur Freigabe vorlegen; keine eigenmächtige Fixierung künftiger Wochen im Code ohne Abstimmung. Nach M1 & M2 reale Garmin-Daten gegen Cut-Offs/Verpflegung auswerten und bei Bedarf nachsteuern.
 
 
 
