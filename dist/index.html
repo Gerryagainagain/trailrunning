@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="tokens.css?v=12.29">
-  <link rel="stylesheet" href="styles.css?v=12.64">
+  <link rel="stylesheet" href="styles.css?v=12.65">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -3077,7 +3077,7 @@
 
     <!-- MASTER HEADER MIT SEGMENTED CONTROL & SYNC -->
     <header>
-      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.64</span></div>
+      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.65</span></div>
       
       <!-- NAV-PAGER: Integriert in Kopfzeile (Variante 2) -->
       <div class="season-nav-pager" id="seasonNavPager">
@@ -3137,9 +3137,8 @@
           <button class="week-pill-btn" onclick="switchWeek(51)" id="pill-kw-51" data-kw="51">
             <span class="pill-kw">KW 51</span>
           </button>
-          <button class="week-pill-btn is-race-pill" onclick="switchWeek(52)" id="pill-kw-52" data-kw="52">
+          <button class="week-pill-btn" onclick="switchWeek(52)" id="pill-kw-52" data-kw="52">
             <span class="pill-kw">KW 52</span>
-            <span class="pill-label">parkrun</span>
           </button>
         </div>
       </div>
@@ -4075,6 +4074,10 @@
       if (mIdx === 1126 && day === 6) {
         keyEl.innerHTML = '06. Dezember 2026 · Siebengebirgs-HM ✓ FINISHED: 2:33:30 h · 21,14 km · 429 Hm · Ø 138 bpm · <a href="https://www.komoot.com/de-de/tour/3389646526" target="_blank" rel="noopener noreferrer" class="option-reg-link">Komoot-Route ↗</a>';
         openRaceDrawer('7ghm');
+        return;
+      }
+      if (mIdx === 0 && day === 9) {
+        keyEl.innerHTML = 'Sa 09. Januar 2027 · Volksgarten parkrun 5k (09:00 Uhr · verschoben vom 26.12. · Wiedereinstieg nach Laufpause)';
         return;
       }
       if (mIdx === 2 && day === 7) {
@@ -5297,53 +5300,53 @@
         ]
       },
       50: {
-        title: 'KW 50 • Saisonpause & Jahresausklang',
+        title: 'KW 50 • Saisonpause (Kein Laufsport)',
         shortTitle: 'Saisonpause',
         dates: '07. – 13. Dezember 2026',
-        benchmark: '12,0 km',
+        benchmark: '0 km',
         benchmarkType: 'green',
-        summary: 'Vollständige Erholung nach Siebengebirgs-HM · Lockere Bewegung nach Lust und Laune vor dem Weihnachtsausklang.',
+        summary: '14-tägige Laufpause (09.–22.12.) nach dem Siebengebirgs-HM · Vollständige ZNS- & Sehnen-Erholung (Studio Rumpf/Mobility optional).',
         days: [
-          { d: 'MON 07.12', val: '—', tag: 'Ruhe', sub: 'Saisonpause' },
-          { d: 'DIE 08.12', val: '—', tag: 'Pause', sub: 'Ausschlafen' },
-          { d: 'MIT 09.12', val: '5.0', unit: 'KM', tag: 'Spaziertrab', sub: 'Reines Wohlfühlen' },
+          { d: 'MON 07.12', val: '—', tag: 'Ruhe', sub: 'Post-Race Recovery' },
+          { d: 'DIE 08.12', val: '—', tag: 'Ruhe', sub: 'Post-Race Recovery' },
+          { d: 'MIT 09.12', val: '—', tag: 'Laufpause', sub: 'Kein Laufsport' },
           { d: 'DON 10.12', val: '—', tag: 'Pause', sub: 'Regeneration' },
-          { d: 'FRE 11.12', val: 'STUDIO', tag: 'Leichtes Stabi', sub: 'Rumpf mobilisieren', isStudio: true },
-          { d: 'SAM 12.12', val: '7.0', unit: 'KM', tag: 'Winterwald', sub: 'Ohne Zeit & Puls' },
+          { d: 'FRE 11.12', val: 'STUDIO', tag: 'Optional: Stabi', sub: 'Rumpf & Mobility', isStudio: true },
+          { d: 'SAM 12.12', val: '—', tag: 'Laufpause', sub: 'Kein Laufsport' },
           { d: 'SON 13.12', val: '—', tag: 'Ruhetag', sub: 'Familienzeit' }
         ]
       },
       51: {
-        title: 'KW 51 • Saisonpause & Winterruhe',
-        shortTitle: 'Winterruhe',
+        title: 'KW 51 • Saisonpause (Kein Laufsport)',
+        shortTitle: 'Laufpause',
         dates: '14. – 20. Dezember 2026',
-        benchmark: '10,0 km',
+        benchmark: '0 km',
         benchmarkType: 'green',
-        summary: 'Entlastung & Erholung vor den Feiertagen · Lockere Spaziertrabs ohne Trainingsdruck.',
+        summary: 'Zweite Woche Laufpause (bis Di 22.12.) · Keine Laufbelastung, optional lockeres Rumpf-/Mobility-Programm.',
         days: [
-          { d: 'MON 14.12', val: '—', tag: 'Ruhe', sub: 'Regeneration' },
+          { d: 'MON 14.12', val: '—', tag: 'Ruhe', sub: 'Laufpause' },
           { d: 'DIE 15.12', val: '—', tag: 'Pause', sub: 'Passiv' },
-          { d: 'MIT 16.12', val: '5.0', unit: 'KM', tag: 'Lockertrab', sub: 'GA1 Flach' },
+          { d: 'MIT 16.12', val: '—', tag: 'Laufpause', sub: 'Kein Laufsport' },
           { d: 'DON 17.12', val: '—', tag: 'Ruhe', sub: 'Pause' },
-          { d: 'FRE 18.12', val: 'STUDIO', tag: 'Rumpf & Mobility', sub: 'Stabilität', isStudio: true },
-          { d: 'SAM 19.12', val: '5.0', unit: 'KM', tag: 'Winterwald', sub: 'Locker GA1' },
+          { d: 'FRE 18.12', val: 'STUDIO', tag: 'Optional: Stabi', sub: 'Rumpf & Mobility', isStudio: true },
+          { d: 'SAM 19.12', val: '—', tag: 'Laufpause', sub: 'Kein Laufsport' },
           { d: 'SON 20.12', val: '—', tag: 'Ruhetag', sub: 'Erholung' }
         ]
       },
       52: {
-        title: 'KW 52 • Feiertage & parkrun 5k',
-        shortTitle: 'parkrun 5k',
+        title: 'KW 52 • Feiertage & Wiedereinstieg',
+        shortTitle: 'Feiertage',
         dates: '21. – 27. Dezember 2026',
-        benchmark: 'PB 28:40 schlagen · Pace < 5:44/km',
-        benchmarkType: 'race',
-        summary: 'Weihnachtswoche · Sa 26.12. (2. Weihnachtstag): Volksgarten parkrun 5k (9:00 Uhr) · Zu schlagende PB: 28:40 min (2025) · Racepace: 5:45 ➔ 5:40 ➔ 5:35 min/km.',
+        benchmark: '5,0 km',
+        benchmarkType: 'green',
+        summary: 'Mo/Di Ende der 14-tägigen Laufpause · Volksgarten parkrun verschoben auf Sa 09.01.2027 (KW 02) · Ab Mi/Sa optionaler lockerer GA1-Wiedereinstieg (< 118 bpm).',
         days: [
-          { d: 'MON 21.12', val: '—', tag: 'Ruhe', sub: 'Erholung' },
-          { d: 'DIE 22.12', val: '—', tag: 'Pause', sub: 'Vorweihnachtsruhe' },
-          { d: 'MIT 23.12', val: '4.0', unit: 'KM', tag: 'Aktivierung', sub: 'Locker GA1 · 3 Steigerungen' },
+          { d: 'MON 21.12', val: '—', tag: 'Laufpause', sub: 'Tag 13 / 14' },
+          { d: 'DIE 22.12', val: '—', tag: 'Laufpause', sub: 'Tag 14 / 14' },
+          { d: 'MIT 23.12', val: '—', tag: 'Ruhe', sub: 'Vorweihnachtsruhe' },
           { d: 'DON 24.12', val: '—', tag: 'Heiligabend', sub: 'Familienzeit' },
-          { d: 'FRE 25.12', val: '—', tag: 'Pre-Race', sub: '1. Feiertag · Beine hoch' },
-          { d: 'SAM 26.12', val: '5.0', unit: 'KM', tag: 'parkrun PB', sub: 'PB 28:40 · Pace < 5:44/km', isRace: true },
+          { d: 'FRE 25.12', val: '—', tag: 'Ruhe', sub: '1. Feiertag' },
+          { d: 'SAM 26.12', val: '5.0', unit: 'KM', tag: 'Optional: GA1', sub: 'Lockerer Einstieg < 118 bpm' },
           { d: 'SON 27.12', val: '—', tag: 'Ruhe', sub: 'Jahresausklang' }
         ]
       }
