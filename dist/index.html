@@ -15,9 +15,9 @@
   <meta name="theme-color" content="#0B0B10">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
-  <link rel="manifest" href="manifest.json">
+  <link rel="manifest" href="manifest.json" crossorigin="use-credentials">
   <link rel="stylesheet" href="tokens.css?v=12.29">
-  <link rel="stylesheet" href="styles.css?v=12.70">
+  <link rel="stylesheet" href="styles.css?v=12.71">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -2949,7 +2949,23 @@
     .m-sync-wrap {
       margin: 1.5rem 0 1.0rem;
       display: flex;
+      flex-direction: column;
+      align-items: center;
       justify-content: center;
+      gap: 0.65rem;
+    }
+    .m-version-tag {
+      font-family: var(--font-text);
+      font-size: var(--typography-font-size-2xs, 0.65rem);
+      font-weight: var(--typography-font-weight-semibold, 600);
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      opacity: 0.55;
+      background: none;
+      border: 0;
+      padding: 0.2rem 0.5rem;
+      cursor: pointer;
     }
     .m-sync-btn {
       display: inline-flex;
@@ -3070,6 +3086,7 @@
         </svg>
         <span>Sync</span>
       </button>
+      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v12.71</button>
     </div>
   </div>
 
@@ -3077,7 +3094,7 @@
 
     <!-- MASTER HEADER MIT SEGMENTED CONTROL & SYNC -->
     <header>
-      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.69</span></div>
+      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.71</span></div>
       
       <!-- NAV-PAGER: Integriert in Kopfzeile (Variante 2) -->
       <div class="season-nav-pager" id="seasonNavPager">
@@ -3265,12 +3282,15 @@
   <script>
     // Hard Reload Funktion: Leert Cache Storage und erzwingt frisches Laden via Cache-Buster Timestamp
     (function syncAppVersionTag() {
-      const tag = document.getElementById('appVersionTag');
       const cssLink = document.querySelector('link[href*="styles.css?v="]');
-      if (tag && cssLink) {
-        const m = cssLink.getAttribute('href').match(/[?&]v=([^&]+)/);
-        if (m && m[1]) tag.textContent = 'v' + m[1];
-      }
+      if (!cssLink) return;
+      const m = cssLink.getAttribute('href').match(/[?&]v=([^&]+)/);
+      if (!m || !m[1]) return;
+      const ver = 'v' + m[1];
+      const desktopTag = document.getElementById('appVersionTag');
+      const mobileTag = document.getElementById('mobileVersionTag');
+      if (desktopTag) desktopTag.textContent = ver;
+      if (mobileTag) mobileTag.textContent = ver;
     })();
 
     async function forceHardReload() {
