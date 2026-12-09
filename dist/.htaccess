@@ -2,8 +2,14 @@ RewriteEngine On
 RewriteCond %{HTTPS} off
 RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+DirectoryIndex index.php index.html
+
+# Direkten Zugriff auf index.html und app.js serverseitig sperren (Auslieferung nur über index.php)
+<FilesMatch "^(index\.html|app\.js)$">
+  Require all denied
+</FilesMatch>
+
 # Header-Level Anti-Crawler & Anti-Bot Protection for all assets (HTML, images, JSON, scripts)
 <IfModule mod_headers.c>
   Header set X-Robots-Tag "noindex, nofollow, noarchive, nosnippet, noimageindex"
 </IfModule>
-
