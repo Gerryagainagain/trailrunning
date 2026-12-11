@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json" crossorigin="use-credentials">
   <link rel="stylesheet" href="tokens.css?v=12.29">
-  <link rel="stylesheet" href="styles.css?v=12.73">
+  <link rel="stylesheet" href="styles.css?v=12.74">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -3086,7 +3086,7 @@
         </svg>
         <span>Sync</span>
       </button>
-      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v12.73</button>
+      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v12.74</button>
     </div>
   </div>
 
@@ -3094,7 +3094,7 @@
 
     <!-- MASTER HEADER MIT SEGMENTED CONTROL & SYNC -->
     <header>
-      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.73</span></div>
+      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.74</span></div>
       
       <!-- NAV-PAGER: Integriert in Kopfzeile (Variante 2) -->
       <div class="season-nav-pager" id="seasonNavPager">
@@ -3407,6 +3407,7 @@
           id: 'belgenbach',
           isTrip: false,
           isConfirmed: true,
+          isRegistered: true,
           raceKey: 'belgenbach',
           title: 'Belgenbachtrail',
           shortTitle: 'Belgenbach',
@@ -4072,7 +4073,7 @@
         return;
       }
       if (mIdx === 2 && day === 7) {
-        keyEl.innerHTML = '07. März 2027 · Belgenbachtrail (30,7 km · 941 Hm · 145/300 gebucht) · <a href="https://my.raceresult.com/417090/registration" target="_blank" rel="noopener noreferrer" class="option-reg-link">Zur Anmeldung ↗</a>';
+        keyEl.innerHTML = '07. März 2027 · 13. Belgenbach-Trail (30,7 km Strong-Trail de Luxe · 941 Hm · Start 09:30 · Fest angemeldet) · <a href="https://belgenbachtrail.de/" target="_blank" rel="noopener noreferrer" class="option-reg-link">Offizielle Website ↗</a>';
         openRaceDrawer('belgenbach');
         return;
       }
@@ -4395,12 +4396,13 @@
         }
       },
       belgenbach: {
-        title: 'Belgenbachtrail 2027',
-        subtitle: 'Sonntag, 07. März 2027 · Monschau-Konzen · Nordeifel',
+        title: '13. Belgenbach-Trail 2027',
+        isRegistered: true,
+        subtitle: 'Sonntag, 07. März 2027 · Monschau-Konzen · 30,7 km Strong-Trail de Luxe',
         targetPill: '30,7 km · 941 Hm · Steigungsdichte 30,7 m/km',
-        organizerUrl: 'https://my.raceresult.com/417090/registration',
-        organizerLabel: 'Offizielle Anmeldung ↗',
-        routeUrl: 'https://belgenbachtrail.de/',
+        organizerUrl: 'https://belgenbachtrail.de/',
+        organizerLabel: 'Offizielle Website ↗',
+        routeUrl: 'https://www.peak-flow.app/?rennen=79ad147d-c935-4c51-a356-6efd4af7edff',
         routeLabel: 'Strecken-Info ↗',
         useCockpit: true,
         metrics: [
@@ -4779,11 +4781,14 @@
               <div style="display:flex; flex-direction:column; gap:12px; margin-top:0;">
                 <div style="background:rgba(255,255,255,0.04); padding:14px; border-radius:12px; border:1px solid rgba(255,255,255,0.08); cursor:pointer; transition:all 0.2s;" onclick="openRaceDrawer('belgenbach')">
                   <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span style="color:var(--apple-orange); font-size:11px; font-weight:800; letter-spacing:0.5px; text-transform:uppercase;">07. März 2027</span>
+                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                      <span style="color:var(--apple-orange); font-size:11px; font-weight:800; letter-spacing:0.5px; text-transform:uppercase;">07. März 2027</span>
+                      <span class="badge-registered-inline">ANGEMELDET</span>
+                    </div>
                     <span style="color:var(--apple-cyan); font-size:11px; font-weight:700;">Briefing öffnen ›</span>
                   </div>
-                  <div style="color:#FFF; font-size:16px; font-weight:800; margin:4px 0 2px 0;">Belgenbachtrail</div>
-                  <div style="color:rgba(255,255,255,0.7); font-size:13px; font-weight:600;">30,7 km · 941 Hm · Monschau / Eifel</div>
+                  <div style="color:#FFF; font-size:16px; font-weight:800; margin:4px 0 2px 0;">13. Belgenbach-Trail</div>
+                  <div style="color:rgba(255,255,255,0.7); font-size:13px; font-weight:600;">30,7 km Strong-Trail de Luxe · 941 Hm · Start 09:30</div>
                 </div>
 
                 <div style="background:rgba(255,255,255,0.04); padding:14px; border-radius:12px; border:1px solid rgba(255,255,255,0.08); cursor:pointer; transition:all 0.2s;" onclick="openRaceDrawer('ret22')">
