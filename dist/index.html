@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json" crossorigin="use-credentials">
   <link rel="stylesheet" href="tokens.css?v=12.29">
-  <link rel="stylesheet" href="styles.css?v=12.77">
+  <link rel="stylesheet" href="styles.css?v=12.78">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -511,32 +511,34 @@
     .hero-val-wrap {
       display: flex;
       align-items: baseline;
-      gap: 0.08rem;
-      margin: 0.2rem 0 0.15rem 0;
-      min-height: 48px;
+      gap: 0.02rem;
+      margin: 0.2rem 0 0.25rem 0;
+      min-height: 64px;
     }
 
     .hero-val {
-      font-size: 3.15rem;
+      font-size: 4.1rem;
       font-weight: 900;
-      line-height: 0.95;
-      letter-spacing: -1.5px;
+      line-height: 0.92;
+      letter-spacing: -2px;
       font-feature-settings: "tnum";
       color: var(--apple-green, #30D158);
     }
 
-    .hero-val.is-decimal {
-      font-size: 2.5rem;
-      letter-spacing: -1px;
+    .hero-unit {
+      font-size: 4.1rem;
+      font-weight: 900;
+      line-height: 0.92;
+      color: var(--apple-green, #30D158);
+      letter-spacing: -2px;
+      text-transform: none;
+      opacity: 1;
     }
 
-    .hero-unit {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--apple-green, #30D158);
-      letter-spacing: 0;
-      text-transform: none;
-      opacity: 0.85;
+    .hero-val-wrap.is-decimal .hero-val,
+    .hero-val-wrap.is-decimal .hero-unit {
+      font-size: 2.65rem;
+      letter-spacing: -1.2px;
     }
 
     .hero-word-val {
@@ -3092,7 +3094,7 @@
         </svg>
         <span>Sync</span>
       </button>
-      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v12.77</button>
+      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v12.78</button>
     </div>
   </div>
 
@@ -3100,7 +3102,7 @@
 
     <!-- MASTER HEADER MIT SEGMENTED CONTROL & SYNC -->
     <header>
-      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.77</span></div>
+      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.78</span></div>
       
       <!-- NAV-PAGER: Integriert in Kopfzeile (Variante 2) -->
       <div class="season-nav-pager" id="seasonNavPager">
@@ -5546,10 +5548,10 @@
             `;
           } else {
             const distStr = formatCompactKm(log.dist);
-            const decCls = distStr.includes('.') ? ' is-decimal' : '';
+            const decCls = (distStr.includes('.') || distStr.length >= 3) ? ' is-decimal' : '';
             heroHtml = `
-              <div class="hero-val-wrap">
-                <span class="hero-val${decCls}" style="color:var(--apple-green);">${distStr}</span>
+              <div class="hero-val-wrap${decCls}">
+                <span class="hero-val" style="color:var(--apple-green);">${distStr}</span>
                 <span class="hero-unit" style="color:var(--apple-green);">k</span>
               </div>
               <div class="hero-tag" style="color:var(--apple-green);">✓ ${day.tag.replace(/^✓\s*/, '') || 'Erledigt'}</div>
@@ -5585,10 +5587,10 @@
           const unitRaw = (day.unit || 'KM').toUpperCase();
           const unitStr = unitRaw === 'KM' ? 'k' : day.unit;
           const valStr = unitRaw === 'KM' ? formatCompactKm(day.val) : day.val;
-          const decCls = String(valStr).includes('.') ? ' is-decimal' : '';
+          const decCls = (String(valStr).includes('.') || String(valStr).length >= 3) ? ' is-decimal' : '';
           heroHtml = `
-            <div class="hero-val-wrap">
-              <span class="hero-val${decCls}" style="color:${valColor};">${valStr}</span>
+            <div class="hero-val-wrap${decCls}">
+              <span class="hero-val" style="color:${valColor};">${valStr}</span>
               <span class="hero-unit" style="color:${valColor};">${unitStr}</span>
             </div>
             <div class="hero-tag" ${tagStyle}>${day.tag}</div>
