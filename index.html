@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json" crossorigin="use-credentials">
   <link rel="stylesheet" href="tokens.css?v=12.30">
-  <link rel="stylesheet" href="styles.css?v=12.87">
+  <link rel="stylesheet" href="styles.css?v=12.88">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -3105,7 +3105,7 @@
         </svg>
         <span>Sync</span>
       </button>
-      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v12.87</button>
+      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v12.88</button>
     </div>
   </div>
 
@@ -3113,7 +3113,7 @@
 
     <!-- MASTER HEADER MIT SEGMENTED CONTROL & SYNC -->
     <header>
-      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.87</span></div>
+      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.88</span></div>
       
       <!-- NAV-PAGER: Integriert in Kopfzeile (Variante 2) -->
       <div class="season-nav-pager" id="seasonNavPager">
@@ -3680,15 +3680,18 @@
       }
       if (mIdx === 8) { // Sep
         if (d <= 5) return 'build-light'; // KW 35 (01.–05. Sep): Ausklang Re-Aktivierung
-        if (d === 11) return 'race'; // Ultra Trail Müllerthal Shorty 20,9 km (677 Hm) – fest geplant
-        return 'build'; // KW 36–39 (06.–30. Sep): Spezifischer Drachenlauf-Aufbau
+        if (d >= 6 && d <= 10) return 'build'; // KW 36 (06.–10. Sep): Spezifischer Aufbau vor UTML
+        if (d === 11) return 'race'; // Sa 11.09.: Ultra Trail Müllerthal Shorty 20,9 km (677 Hm) – Meilenstein 1
+        if (d >= 12 && d <= 19) return 'rekom-light'; // 12.–19. Sep (KW 37): Post-Race Erholung UTML (inkl. 48h Pause)
+        if (d >= 20 && d <= 26) return 'build-peak'; // KW 38 (20.–26. Sep): Peak-Woche Probedrachen (So 26.09. Key-Training Siebengebirge)
+        return 'rekom-light'; // 27.–30. Sep (KW 39): Erholung & Downhill-Muskelreparatur nach Probedrachen
       }
 
       // --- Q4 (Okt – Dez 2027) ---
       if (mIdx === 9) { // Okt
-        if (d <= 3) return 'build'; // KW 39 (01.–03. Okt): Abschluss spezifischer Aufbau
-        if (d >= 4 && d <= 10) return 'build-peak'; // KW 40: Drachenlauf Peak-Woche (22–24 km · 900–1.100 Hm)
-        if (d >= 11 && d <= 17) return 'build'; // KW 41 (11.–17. Okt): Abschlusswoche / Schärfen (~75–80 %)
+        if (d <= 3) return 'rekom-light'; // KW 39 (01.–03. Okt): Ausklang Erholung nach Probedrachen
+        if (d >= 4 && d <= 10) return 'build'; // KW 40 (04.–10. Okt): Letzter dosierter Aufbau Erkrath (500–600 Hm)
+        if (d >= 11 && d <= 17) return 'build-light'; // KW 41 (11.–17. Okt): Abschluss-/Schärfungswoche (~75–80 % Umfang)
         if (d >= 18 && d <= 23) return 'taper'; // KW 42 (18.–23. Okt): 7-Tage-Tapering & Frische sichern
         if (d === 24) return 'race'; // Saison-Hauptziel: Drachenlauf (26,0 km · 1.250 Hm · 7 Gipfel)
         return 'rekom-acute'; // 25.–31. Okt: Akute Post-Race Quadrizeps-Reparatur
@@ -4127,8 +4130,12 @@
         return;
       }
       if (mIdx === 8 && day === 11) {
-        keyEl.innerHTML = '11. September 2027 · Ultra Trail Müllerthal Shorty (20,9 km · 677 Hm · Heringer Millen) · <a href="https://www.utml.lu/" target="_blank" rel="noopener noreferrer" class="option-reg-link">Infos ↗</a> · <a href="https://tracedetrail.fr/fr/trace/284388" target="_blank" rel="noopener noreferrer" class="option-reg-link">Trace de Trail ↗</a>';
+        keyEl.innerHTML = '11. September 2027 · Ultra Trail Müllerthal Shorty (20,9 km · 677 Hm · Meilenstein 1 · Heringer Millen) · <a href="https://www.utml.lu/" target="_blank" rel="noopener noreferrer" class="option-reg-link">Infos ↗</a> · <a href="https://tracedetrail.fr/fr/trace/284388" target="_blank" rel="noopener noreferrer" class="option-reg-link">Trace de Trail ↗</a>';
         openRaceDrawer('muellerthal');
+        return;
+      }
+      if (mIdx === 8 && day === 26) {
+        keyEl.innerHTML = 'So 26. September 2027 · Probedrachen (Key-Training / Meilenstein 2 Siebengebirge · vorl. Termin ca. 4 Wo. vor Drachenlauf · Downhills & Verpflegungstest)';
         return;
       }
       if (mIdx === 10 && day === 7) {
@@ -4156,7 +4163,11 @@
           return;
         }
         if (mIdx === 7 || (mIdx === 8 && day <= 5)) {
-          keyEl.innerHTML = 'Phase 2 (23. Aug – 05. Sep · KW 34–35) · Einstieg Höhenmeteraufbau Drachenlauf (GA1 VT1 105–118 bpm)';
+          keyEl.innerHTML = 'Phase 2 (23. Aug – 5. Sep · KW 34–35) · Einstieg Höhenmeteraufbau Drachenlauf (GA1 VT1 105–118 bpm)';
+          return;
+        }
+        if (mIdx === 9 && day >= 11 && day <= 17) {
+          keyEl.innerHTML = 'Abschluss-/Schärfungswoche Drachenlauf (11.–17. Okt · KW 41) · Umfang ~75–80 %, Spannung halten vor 7-Tage-Tapering';
           return;
         }
         keyEl.innerHTML = 'Grundlagen- & Re-Aktivierungsphase (GA1 VT1 105–118 bpm)';
@@ -4175,8 +4186,12 @@
           keyEl.innerHTML = 'Spezifischer Bergaufbau TS16 (03.–23. Mai) · Höhenmeter-Gewöhnung, Hang-Kraftausdauer & Trittsicherheit';
           return;
         }
-        if ((mIdx === 8 && day >= 6) || (mIdx === 9 && day <= 3)) {
-          keyEl.innerHTML = 'Phase 2/3 (06. Sep – 03. Okt · KW 36–39) · Spezifischer Drachenlauf-Aufbau (inkl. 11.09. UTML)';
+        if (mIdx === 8 && day >= 6 && day <= 10) {
+          keyEl.innerHTML = 'Aufbau-Woche vor UTML (6.–10. Sep · KW 36) · Spezifische Basis & Frische für Meilenstein 1 (11.9. Müllerthal)';
+          return;
+        }
+        if (mIdx === 9 && day >= 4 && day <= 10) {
+          keyEl.innerHTML = 'Letzter Aufbau Drachenlauf (4.–10. Okt · KW 40) · Dosierter Erkrath-Longrun (~500–600 Hm), keine Überlastung nach Probedrachen';
           return;
         }
         if (mIdx === 1026) {
@@ -4205,8 +4220,8 @@
           keyEl.innerHTML = 'Peak-Woche TS16 (24.–30. Mai) · Spezifischer Bergab-Bremskraft-Reiz & alpine Höhenmeter';
           return;
         }
-        if (mIdx === 9) {
-          keyEl.innerHTML = 'Drachenlauf Peak-Woche (04.–10. Okt) · Schlüssel-Longrun Siebengebirge';
+        if (mIdx === 8 && day >= 20 && day <= 26) {
+          keyEl.innerHTML = 'Peak-Woche Probedrachen (20.–26. Sep · KW 38) · So 26.9. Probedrachen Siebengebirge (Meilenstein 2 · kein Beinkrafttraining 48h vorher)';
           return;
         }
         keyEl.innerHTML = 'Peak-Woche · Schlüsseltraining & wettkampfspezifische Belastung';
@@ -4263,6 +4278,14 @@
         }
         if (mIdx === 5) {
           keyEl.innerHTML = 'Post-Race Woche 2 (21.–27. Juni) · Aktive Erholung (21.–24.06. Bergurlaub Österreich · 25.–27.06. Kaub) · Kurze GA1-Lockertrabs';
+          return;
+        }
+        if (mIdx === 8 && day >= 12 && day <= 19) {
+          keyEl.innerHTML = 'Post-Race Erholung UTML (12.–19. Sep · KW 37) · Mo/Di volle 48h Recovery, danach lockere GA1-Trabs vor Probedrachen';
+          return;
+        }
+        if ((mIdx === 8 && day >= 27) || (mIdx === 9 && day <= 3)) {
+          keyEl.innerHTML = 'Erholung nach Probedrachen (27. Sep – 3. Okt · KW 39) · Downhill-Muskelreparatur & lockere GA1-Regeneration';
           return;
         }
         if (mIdx === 10) {
