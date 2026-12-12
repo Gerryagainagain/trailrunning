@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json" crossorigin="use-credentials">
   <link rel="stylesheet" href="tokens.css?v=12.30">
-  <link rel="stylesheet" href="styles.css?v=12.88">
+  <link rel="stylesheet" href="styles.css?v=12.89">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -3105,7 +3105,7 @@
         </svg>
         <span>Sync</span>
       </button>
-      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v12.88</button>
+      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v12.89</button>
     </div>
   </div>
 
@@ -3113,7 +3113,7 @@
 
     <!-- MASTER HEADER MIT SEGMENTED CONTROL & SYNC -->
     <header>
-      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.88</span></div>
+      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.89</span></div>
       
       <!-- NAV-PAGER: Integriert in Kopfzeile (Variante 2) -->
       <div class="season-nav-pager" id="seasonNavPager">
@@ -3626,6 +3626,7 @@
         return '';
       }
       if (mIdx === 0) { // Jan
+        if (d === 16) return 'option'; // Option: 29. Straberger Crosslauf (5,75 km · Start 14:00)
         if (d >= 6 && d <= 17) return 'build-light'; // KW 1–2: Re-Aktivierung & sanfte Basis
         if (d >= 18) return 'build'; // KW 3–4: Spezifischer Aufbau
         return '';
@@ -4096,6 +4097,10 @@
       }
       if (mIdx === 0 && day === 9) {
         keyEl.innerHTML = 'Sa 9. Januar 2027 · Volksgarten parkrun 5k (09:00 Uhr · verschoben vom 26.12. · Wiedereinstieg nach Laufpause)';
+        return;
+      }
+      if (mIdx === 0 && day === 16) {
+        keyEl.innerHTML = 'Option: Sa 16. Januar 2027 · 29. Straberger Crosslauf (5,75 km · Start 14:00 · Dormagen-Straberg) · <a href="https://www.fc-straberg.de/index.php/termine/eventdetail/39/11,12,20/29-straberger-crosslauf" target="_blank" rel="noopener noreferrer" class="option-reg-link">Infos ↗</a>';
         return;
       }
       if (mIdx === 2 && day === 7) {
