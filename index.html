@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json" crossorigin="use-credentials">
   <link rel="stylesheet" href="tokens.css?v=12.30">
-  <link rel="stylesheet" href="styles.css?v=12.91">
+  <link rel="stylesheet" href="styles.css?v=12.92">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -3105,7 +3105,7 @@
         </svg>
         <span>Sync</span>
       </button>
-      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v12.91</button>
+      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v12.92</button>
     </div>
   </div>
 
@@ -3113,7 +3113,7 @@
 
     <!-- MASTER HEADER MIT SEGMENTED CONTROL & SYNC -->
     <header>
-      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.91</span></div>
+      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.92</span></div>
       
       <!-- NAV-PAGER: Integriert in Kopfzeile (Variante 2) -->
       <div class="season-nav-pager" id="seasonNavPager">
@@ -5395,14 +5395,14 @@
         dates: '21. – 27. Dezember 2026',
         benchmark: '9,0 km',
         benchmarkType: 'green',
-        summary: 'Mo/Di Ende der 14-tägigen Laufpause · Mi 23.12. 4 km Easy-Wiedereinstieg (< 118 bpm) · Sa 26.12. 5 km optional.',
+        summary: 'Mo 21.12. Ende der Laufpause · Di 22.12. 4 km Easy-Wiedereinstieg (< 118 bpm) · Sa 26.12. 5 km optional (Volksgarten parkrun).',
         days: [
-          { d: 'MON 21.12', val: '—', tag: 'Laufpause', sub: 'Tag 13 / 14' },
-          { d: 'DIE 22.12', val: '—', tag: 'Laufpause', sub: 'Tag 14 / 14' },
-          { d: 'MIT 23.12', val: '4.0', unit: 'KM', tag: 'Easy Einlaufen', sub: 'Locker GA1 < 118 bpm' },
+          { d: 'MON 21.12', val: '—', tag: 'Laufpause', sub: 'Letzter Pausentag' },
+          { d: 'DIE 22.12', val: '4.0', unit: 'KM', tag: 'Easy Einlaufen', sub: 'Locker GA1 < 118 bpm' },
+          { d: 'MIT 23.12', val: '—', tag: 'Ruhe', sub: 'Erholung nach Wiedereinstieg' },
           { d: 'DON 24.12', val: '—', tag: 'Heiligabend', sub: 'Familienzeit' },
           { d: 'FRE 25.12', val: '—', tag: 'Ruhe', sub: '1. Feiertag' },
-          { d: 'SAM 26.12', val: '5.0', unit: 'KM', tag: 'Optional: GA1', sub: '2. Feiertag < 118 bpm' },
+          { d: 'SAM 26.12', val: '5.0', unit: 'KM', tag: 'Optional: parkrun', sub: '2. Feiertag · Volksgarten 09:00' },
           { d: 'SON 27.12', val: '—', tag: 'Ruhe', sub: 'Jahresausklang' }
         ]
       }
