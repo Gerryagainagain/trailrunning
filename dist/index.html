@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json" crossorigin="use-credentials">
   <link rel="stylesheet" href="tokens.css?v=12.30">
-  <link rel="stylesheet" href="styles.css?v=12.89">
+  <link rel="stylesheet" href="styles.css?v=12.90">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -3105,7 +3105,7 @@
         </svg>
         <span>Sync</span>
       </button>
-      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v12.89</button>
+      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v12.90</button>
     </div>
   </div>
 
@@ -3113,7 +3113,7 @@
 
     <!-- MASTER HEADER MIT SEGMENTED CONTROL & SYNC -->
     <header>
-      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.89</span></div>
+      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.90</span></div>
       
       <!-- NAV-PAGER: Integriert in Kopfzeile (Variante 2) -->
       <div class="season-nav-pager" id="seasonNavPager">
@@ -4093,10 +4093,6 @@
       if (mIdx === 1126 && day === 6) {
         keyEl.innerHTML = '6. Dezember 2026 · Siebengebirgs-HM ✓ FINISHED: 2:33:30 h · 21,14 km · 429 Hm · Ø 138 bpm · <a href="https://www.komoot.com/de-de/tour/3389646526" target="_blank" rel="noopener noreferrer" class="option-reg-link">Komoot-Route ↗</a>';
         openRaceDrawer('7ghm');
-        return;
-      }
-      if (mIdx === 0 && day === 9) {
-        keyEl.innerHTML = 'Sa 9. Januar 2027 · Volksgarten parkrun 5k (09:00 Uhr · verschoben vom 26.12. · Wiedereinstieg nach Laufpause)';
         return;
       }
       if (mIdx === 0 && day === 16) {
@@ -5386,7 +5382,7 @@
         dates: '21. – 27. Dezember 2026',
         benchmark: '9,0 km',
         benchmarkType: 'green',
-        summary: 'Mo/Di Ende der 14-tägigen Laufpause · Mi 23.12. 4 km Easy-Wiedereinstieg (< 118 bpm) · Sa 26.12. 5 km optional · Volksgarten parkrun verschoben auf Sa 09.01.2027 (KW 01).',
+        summary: 'Mo/Di Ende der 14-tägigen Laufpause · Mi 23.12. 4 km Easy-Wiedereinstieg (< 118 bpm) · Sa 26.12. 5 km optional.',
         days: [
           { d: 'MON 21.12', val: '—', tag: 'Laufpause', sub: 'Tag 13 / 14' },
           { d: 'DIE 22.12', val: '—', tag: 'Laufpause', sub: 'Tag 14 / 14' },
