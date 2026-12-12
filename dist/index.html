@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json" crossorigin="use-credentials">
   <link rel="stylesheet" href="tokens.css?v=12.30">
-  <link rel="stylesheet" href="styles.css?v=12.90">
+  <link rel="stylesheet" href="styles.css?v=12.91">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -3105,7 +3105,7 @@
         </svg>
         <span>Sync</span>
       </button>
-      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v12.90</button>
+      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v12.91</button>
     </div>
   </div>
 
@@ -3113,7 +3113,7 @@
 
     <!-- MASTER HEADER MIT SEGMENTED CONTROL & SYNC -->
     <header>
-      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.90</span></div>
+      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.91</span></div>
       
       <!-- NAV-PAGER: Integriert in Kopfzeile (Variante 2) -->
       <div class="season-nav-pager" id="seasonNavPager">
@@ -3757,8 +3757,13 @@
       // Q1 (Jan – Mär 2027)
       '0-1': {
         name: 'Neujahr',
-        prefix: 'Fr 01.01.2027 · ',
+        prefix: 'Fr 1.1.2027 · ',
         note: 'Gesetzlicher Feiertag'
+      },
+      '1-8': {
+        name: 'Rosenmontag',
+        prefix: 'Mo 8.2.2027 · ',
+        note: 'Karneval (Düsseldorf)'
       },
       '2-26': {
         name: 'Karfreitag',
@@ -4175,16 +4180,24 @@
         return;
       }
       if (phase === 'build') {
-        if (mIdx === 0 || mIdx === 1) {
-          keyEl.innerHTML = 'Phase 2 (18. Jan – 14. Feb) · Spezifischer Aufbau Belgenbachtrail · Erkrath-Longruns & Tempohärte';
+        if (mIdx === 0 || (mIdx === 1 && day <= 7)) {
+          keyEl.innerHTML = 'Phase 2 (18. Jan – 7. Feb · KW 03–05) · Spezifischer Aufbau Belgenbach-Trail · Erkrath-Longruns & Tempohärte';
+          return;
+        }
+        if (mIdx === 1 && day >= 15) {
+          keyEl.innerHTML = 'Abschluss & Schärfung Belgenbach (15.–28. Feb · KW 07–08) · Umfang ~75–80 %, Spannung halten vor 7-Tage-Tapering';
           return;
         }
         if ((mIdx === 2 && day >= 29) || (mIdx === 3 && day <= 4)) {
-          keyEl.innerHTML = 'Aufbau-Phase (29. März – 04. Apr · KW 13) · Spezifischer Aufbau RET22 (Inhalte werden noch abgestimmt)';
+          keyEl.innerHTML = 'Aufbau-Phase (29. März – 4. Apr · KW 13) · Spezifischer Aufbau RET22 (Inhalte werden noch abgestimmt)';
           return;
         }
-        if (mIdx === 4) {
-          keyEl.innerHTML = 'Spezifischer Bergaufbau TS16 (03.–23. Mai) · Höhenmeter-Gewöhnung, Hang-Kraftausdauer & Trittsicherheit';
+        if (mIdx === 4 && day <= 23) {
+          keyEl.innerHTML = 'Spezifischer Bergaufbau TS16 (3.–23. Mai · KW 18–20) · Höhenmeter-Gewöhnung, Hang-Kraftausdauer & Trittsicherheit';
+          return;
+        }
+        if ((mIdx === 4 && day === 31) || (mIdx === 5 && day <= 4)) {
+          keyEl.innerHTML = 'Abschlusswoche vor Abreise Tirol (31. Mai – 4. Jun) · Umfang ~75–80 %, Frische sichern';
           return;
         }
         if (mIdx === 8 && day >= 6 && day <= 10) {
