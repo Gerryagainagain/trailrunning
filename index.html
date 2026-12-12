@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json" crossorigin="use-credentials">
   <link rel="stylesheet" href="tokens.css?v=12.30">
-  <link rel="stylesheet" href="styles.css?v=12.86">
+  <link rel="stylesheet" href="styles.css?v=12.87">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -3105,7 +3105,7 @@
         </svg>
         <span>Sync</span>
       </button>
-      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v12.86</button>
+      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v12.87</button>
     </div>
   </div>
 
@@ -3113,7 +3113,7 @@
 
     <!-- MASTER HEADER MIT SEGMENTED CONTROL & SYNC -->
     <header>
-      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.86</span></div>
+      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.87</span></div>
       
       <!-- NAV-PAGER: Integriert in Kopfzeile (Variante 2) -->
       <div class="season-nav-pager" id="seasonNavPager">
@@ -3596,6 +3596,7 @@
         {
           id: 'martinslauf',
           isTrip: false,
+          isConfirmed: true,
           raceKey: 'martinslauf27',
           title: 'Martinslauf U-See',
           shortTitle: 'Martinslauf',
@@ -3693,7 +3694,7 @@
         return 'rekom-acute'; // 25.–31. Okt: Akute Post-Race Quadrizeps-Reparatur
       }
       if (mIdx === 10) { // Nov 2027
-        if (d === 7) return 'option'; // Option: Martinslauf U-See 5,8k
+        if (d === 7) return 'race'; // 49. SFD Martinslauf 10k – fest geplant
         if (d <= 6) return 'rekom-light'; // Post-Race W2: Aktiver Übergang & Lockertrabs
         return ''; // Saisonpause
       }
@@ -4131,7 +4132,7 @@
         return;
       }
       if (mIdx === 10 && day === 7) {
-        keyEl.innerHTML = 'Option: 7. November 2027 · 49. SFD Martinslauf 10k (10,0 km · flach · Unterbacher See Düsseldorf) · <a href="https://www.sfd.de/martinslauf/" target="_blank" rel="noopener noreferrer" class="option-reg-link">Zur Anmeldung / Infos ↗</a>';
+        keyEl.innerHTML = '7. November 2027 · 49. SFD Martinslauf 10k (10,0 km · flach · Unterbacher See Düsseldorf) · <a href="https://www.sfd.de/martinslauf/" target="_blank" rel="noopener noreferrer" class="option-reg-link">Infos ↗</a>';
         openRaceDrawer('martinslauf27');
         return;
       }
@@ -4770,7 +4771,7 @@
       martinslauf27: {
         title: "49. SFD ’75 Martinslauf 10k",
         subtitle: 'Sonntag, 7. November 2027 · Düsseldorf, Unterbacher See',
-        targetPill: '[OPTION] · 10,0 km · flach · 2026er Referenz: 58:25 min (Ø 151 bpm)',
+        targetPill: '10,0 km · flach · 2026er Referenz: 58:25 min (Ø 151 bpm)',
         organizerUrl: 'https://www.sfd.de/martinslauf/',
         organizerLabel: 'Ausschreibung & Infos ↗',
         sections: [
@@ -4787,7 +4788,7 @@
           {
             title: 'Einordnung Saison 2027',
             type: 'text',
-            text: 'Unverbindliche Herbst-Option 2 Wochen nach dem Drachenlauf (24.10.). Lockerer lokaler 10-km-Temporeiz aus dem Training heraus (2,5 h Gesamtabwesenheit) – nur bei vollständig erholten Beinen.'
+            text: 'Geplanter Saison-Abschluss 2 Wochen nach dem Drachenlauf (24.10.). Lockerer lokaler 10-km-Temporeiz aus dem Training heraus (2,5 h Gesamtabwesenheit) – nur bei vollständig erholten Beinen.'
           }
         ]
       },
@@ -4877,10 +4878,10 @@
                   <div style="color:rgba(255,255,255,0.7); font-size:13px; font-weight:600;">26,0 km · 1.250 Hm · 7 Gipfel Siebengebirge</div>
                 </div>
 
-                <div style="background:rgba(191,90,242,0.05); padding:14px; border-radius:12px; border:1px dashed var(--color-tint-purple-border, rgba(191,90,242,0.45)); cursor:pointer; transition:all 0.2s;" onclick="openRaceDrawer('martinslauf27')">
+                <div style="background:rgba(255,255,255,0.04); padding:14px; border-radius:12px; border:1px solid rgba(255,255,255,0.08); cursor:pointer; transition:all 0.2s;" onclick="openRaceDrawer('martinslauf27')">
                   <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span style="color:var(--apple-purple, #E8B4F8); font-size:11px; font-weight:800; letter-spacing:0.5px; text-transform:uppercase;">7. November 2027 · Option</span>
-                    <span style="color:var(--apple-purple, #E8B4F8); font-size:11px; font-weight:700;">Briefing öffnen ›</span>
+                    <span style="color:var(--apple-orange); font-size:11px; font-weight:800; letter-spacing:0.5px; text-transform:uppercase;">7. November 2027</span>
+                    <span style="color:var(--apple-cyan); font-size:11px; font-weight:700;">Briefing öffnen ›</span>
                   </div>
                   <div style="color:#FFF; font-size:16px; font-weight:800; margin:4px 0 2px 0;">Martinslauf 10k</div>
                   <div style="color:rgba(255,255,255,0.7); font-size:13px; font-weight:600;">10,0 km · flach · Unterbacher See Düsseldorf</div>
