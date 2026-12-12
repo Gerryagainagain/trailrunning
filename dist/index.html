@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json" crossorigin="use-credentials">
   <link rel="stylesheet" href="tokens.css?v=12.29">
-  <link rel="stylesheet" href="styles.css?v=12.79">
+  <link rel="stylesheet" href="styles.css?v=12.80">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -531,7 +531,7 @@
       line-height: 0.94;
       color: var(--apple-green, #30D158);
       letter-spacing: -1.6px;
-      text-transform: none;
+      text-transform: uppercase;
       opacity: 1;
     }
 
@@ -3088,7 +3088,7 @@
         </svg>
         <span>Sync</span>
       </button>
-      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v12.79</button>
+      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v12.80</button>
     </div>
   </div>
 
@@ -3096,7 +3096,7 @@
 
     <!-- MASTER HEADER MIT SEGMENTED CONTROL & SYNC -->
     <header>
-      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.79</span></div>
+      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.80</span></div>
       
       <!-- NAV-PAGER: Integriert in Kopfzeile (Variante 2) -->
       <div class="season-nav-pager" id="seasonNavPager">
@@ -5545,7 +5545,7 @@
             heroHtml = `
               <div class="hero-val-wrap">
                 <span class="hero-val" style="color:var(--apple-green);">${distStr}</span>
-                <span class="hero-unit" style="color:var(--apple-green);">k</span>
+                <span class="hero-unit" style="color:var(--apple-green);">K</span>
               </div>
               <div class="hero-tag" style="color:var(--apple-green);">✓ ${day.tag.replace(/^✓\s*/, '') || 'Erledigt'}</div>
               <div class="hero-sub-micro">${renderCardSubLines('', log)}</div>
@@ -5578,7 +5578,7 @@
           const tagStyle = isRace ? 'style="color:var(--apple-orange);"' : (day.isLongrun ? 'style="color:var(--apple-blue);"' : '');
           const subStyle = isRace ? 'style="color:var(--apple-orange);"' : '';
           const unitRaw = (day.unit || 'KM').toUpperCase();
-          const unitStr = unitRaw === 'KM' ? 'k' : day.unit;
+          const unitStr = unitRaw === 'KM' ? 'K' : day.unit;
           const valStr = unitRaw === 'KM' ? formatCompactKm(day.val) : day.val;
           heroHtml = `
             <div class="hero-val-wrap">
