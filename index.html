@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json" crossorigin="use-credentials">
   <link rel="stylesheet" href="tokens.css?v=12.29">
-  <link rel="stylesheet" href="styles.css?v=12.83">
+  <link rel="stylesheet" href="styles.css?v=12.84">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -1400,6 +1400,10 @@
       border-color: var(--color-brand-orange);
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6), 0 0 22px var(--phase-race-glow), inset 0 0 0 1px var(--color-tint-orange-border);
     }
+    .shelf-card.is-interactive.is-option-race:hover {
+      border-color: rgba(191, 90, 242, 0.85);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6), 0 0 22px rgba(191, 90, 242, 0.25), inset 0 0 0 1px rgba(191, 90, 242, 0.45);
+    }
     .shelf-card-bg {
       position: absolute;
       inset: 0;
@@ -1515,6 +1519,15 @@
       border-color: var(--color-brand-orange);
       color: var(--color-bg-app);
       box-shadow: 0 4px 12px var(--phase-race-glow);
+    }
+    .shelf-card.is-interactive.is-option-race:hover .shelf-card-arrow-pill {
+      background: #BF5AF2;
+      border-color: #BF5AF2;
+      color: var(--color-bg-app);
+      box-shadow: 0 4px 12px rgba(191, 90, 242, 0.45);
+    }
+    .shelf-card.is-option-race .shelf-card-hero-num {
+      color: #E8B4F8;
     }
     .shelf-card-date {
       font-size: 0.85rem;
@@ -3092,7 +3105,7 @@
         </svg>
         <span>Sync</span>
       </button>
-      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v12.83</button>
+      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v12.84</button>
     </div>
   </div>
 
@@ -3100,7 +3113,7 @@
 
     <!-- MASTER HEADER MIT SEGMENTED CONTROL & SYNC -->
     <header>
-      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.83</span></div>
+      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.84</span></div>
       
       <!-- NAV-PAGER: Integriert in Kopfzeile (Variante 2) -->
       <div class="season-nav-pager" id="seasonNavPager">
@@ -3377,7 +3390,7 @@
       },
       2: {
         heading: 'Juli – Sept 2027',
-        keyEvent: 'Optionen: UTHA 15k (01.08.), Fantômes 15k (08.08.) & Müllerthal (11.09.) · Drachenlauf-Aufbau',
+        keyEvent: '11. Sept · Ultra Trail Müllerthal (20,9 km · 677 Hm) · Optionen: UTHA (01.08.) & Fantômes (08.08.)',
         months: [
           { name: 'Juli', mIdx: 6, days: 31, startOffset: 3, trips: [] },
           { name: 'August', mIdx: 7, days: 31, startOffset: 6, trips: [] },
@@ -3554,9 +3567,10 @@
         {
           id: 'muellerthal',
           isTrip: false,
+          isConfirmed: true,
           raceKey: 'muellerthal',
-          title: 'Ultra Trail Müllerthal (Option)',
-          shortTitle: 'Müllerthal (Option)',
+          title: 'Ultra Trail Müllerthal',
+          shortTitle: 'Müllerthal',
           date: '11.9.',
           km: '20,9',
           hm: '677',
@@ -3665,7 +3679,7 @@
       }
       if (mIdx === 8) { // Sep
         if (d <= 5) return 'build-light'; // KW 35 (01.–05. Sep): Ausklang Re-Aktivierung
-        if (d === 11) return 'option'; // Option: Ultra Trail Müllerthal Shorty 20,9 km (677 Hm)
+        if (d === 11) return 'race'; // Ultra Trail Müllerthal Shorty 20,9 km (677 Hm) – fest geplant
         return 'build'; // KW 36–39 (06.–30. Sep): Spezifischer Drachenlauf-Aufbau
       }
 
@@ -3815,9 +3829,11 @@
       visibleCards.forEach(c => {
         const isInteractive = Boolean(c.raceKey || c.externalUrl);
         const isConfirmedRace = Boolean(c.isConfirmed && !c.isTrip);
+        const isOptionRace = Boolean(!c.isConfirmed && !c.isTrip);
         const cardClasses = ['shelf-card'];
         if (isInteractive) cardClasses.push('is-interactive');
         if (isConfirmedRace) cardClasses.push('is-confirmed-race');
+        if (isOptionRace) cardClasses.push('is-option-race');
         const clickHandler = c.raceKey
           ? `onclick="openRaceDrawer('${c.raceKey}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openRaceDrawer('${c.raceKey}');}" role="button" tabindex="0" aria-label="${c.title} Briefing öffnen"`
           : (c.externalUrl
@@ -3828,7 +3844,7 @@
         const badgeHtml = (c.isTrip && c.badge)
           ? `<div class="shelf-card-badge ${c.badgeClass}">${c.badge}</div>`
           : (c.isRegistered ? `<div class="shelf-card-badge badge-glass">ANGEMELDET</div>` : '');
-        const dateColor = c.isTrip ? 'var(--apple-yellow)' : 'var(--apple-orange)';
+        const dateColor = c.isTrip ? 'var(--apple-yellow)' : (isOptionRace ? '#E8B4F8' : 'var(--apple-orange)');
 
         let cardContentHtml = '';
         if (c.heroMetric) {
@@ -4110,7 +4126,7 @@
         return;
       }
       if (mIdx === 8 && day === 11) {
-        keyEl.innerHTML = 'Option: 11. September 2027 · Ultra Trail Müllerthal Shorty (20,9 km · 677 Hm · Heringer Millen) · <a href="https://www.utml.lu/" target="_blank" rel="noopener noreferrer" class="option-reg-link">Infos ↗</a> · <a href="https://tracedetrail.fr/fr/trace/284388" target="_blank" rel="noopener noreferrer" class="option-reg-link">Trace de Trail ↗</a>';
+        keyEl.innerHTML = '11. September 2027 · Ultra Trail Müllerthal Shorty (20,9 km · 677 Hm · Heringer Millen) · <a href="https://www.utml.lu/" target="_blank" rel="noopener noreferrer" class="option-reg-link">Infos ↗</a> · <a href="https://tracedetrail.fr/fr/trace/284388" target="_blank" rel="noopener noreferrer" class="option-reg-link">Trace de Trail ↗</a>';
         openRaceDrawer('muellerthal');
         return;
       }
@@ -4640,7 +4656,7 @@
         }
       },
       muellerthal: {
-        title: 'Ultra Trail Müllerthal [OPTION]',
+        title: 'Ultra Trail Müllerthal',
         subtitle: 'Samstag, 11. September 2027 · Heringer Millen / Luxemburg',
         targetPill: '[OPTION] · UTML Shorty · 20,9 km · 677 Hm D+',
         organizerUrl: 'https://www.utml.lu/',
@@ -4843,7 +4859,7 @@
                 <div style="background:rgba(255,255,255,0.04); padding:14px; border-radius:12px; border:1px solid rgba(255,255,255,0.08); cursor:pointer; transition:all 0.2s;" onclick="openRaceDrawer('muellerthal')">
                   <div style="display:flex; justify-content:space-between; align-items:center;">
                     <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                      <span style="color:var(--apple-cyan); font-size:11px; font-weight:800; letter-spacing:0.5px; text-transform:uppercase;">11. September 2027 · Option</span>
+                      <span style="color:var(--apple-orange); font-size:11px; font-weight:800; letter-spacing:0.5px; text-transform:uppercase;">11. September 2027</span>
                       <span class="badge-utmb-inline">UTMB 20K</span>
                     </div>
                     <span style="color:var(--apple-cyan); font-size:11px; font-weight:700;">Briefing öffnen ›</span>
