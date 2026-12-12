@@ -87,6 +87,23 @@ const kwMap = {
 };
 
 const defaultInitialRuns = [
+  // KW 50 (Lockeres Wandern in der Laufpause)
+  {
+    id: 1797081800000,
+    kw: 50,
+    date: '12.12.2026',
+    dayDate: '12.12',
+    dist: 4.0,
+    distMeters: 4000,
+    hm: 0,
+    duration: '00:50:00',
+    hr: 0,
+    pace: '12:30',
+    type: 'wandern',
+    isErsatz: true,
+    tag: 'Wandern',
+    notes: 'Geloggt: 4.0 km in 50:00 min · Pace 12:30 min/km · Lockeres Wandern in der Laufpause'
+  },
   // KW 49 (Wettkampf: Siebengebirgs-Halbmarathon)
   {
     id: 1796591204000,
