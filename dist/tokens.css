@@ -14,6 +14,8 @@
   --color-brand-red-hover: #FF5D53;
   --color-brand-yellow: #FFD60A;
   --color-brand-blue: #0A84FF;
+  --color-brand-purple: #BF5AF2;
+  --color-brand-purple-light: #E8B4F8;
 
   /* --- 2. LEGACY APPLE ALIASES (BACKWARD COMPATIBILITY) --- */
   --apple-green: var(--color-brand-green);
@@ -22,6 +24,7 @@
   --apple-blue: var(--color-brand-blue);
   --apple-orange: var(--color-brand-orange);
   --apple-red: var(--color-brand-red);
+  --apple-purple: var(--color-brand-purple-light);
 
   /* --- 3. BACKGROUND & SURFACE TOKENS --- */
   --color-bg-app: #0B0B10;
@@ -50,6 +53,10 @@
 
   --color-tint-red-bg: rgba(255, 69, 58, 0.15);
   --color-tint-red-border: rgba(255, 69, 58, 0.30);
+
+  --color-tint-purple-bg: rgba(191, 90, 242, 0.16);
+  --color-tint-purple-border: rgba(191, 90, 242, 0.45);
+  --color-tint-purple-glow: rgba(191, 90, 242, 0.25);
 
   /* --- 4b. PERIODISIERUNG & KALENDER PHASEN-STUFEN (TIERED PHASES) --- */
   --phase-build-light-bg: rgba(100, 210, 255, 0.08);

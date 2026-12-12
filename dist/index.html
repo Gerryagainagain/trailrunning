@@ -16,8 +16,8 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json" crossorigin="use-credentials">
-  <link rel="stylesheet" href="tokens.css?v=12.29">
-  <link rel="stylesheet" href="styles.css?v=12.85">
+  <link rel="stylesheet" href="tokens.css?v=12.30">
+  <link rel="stylesheet" href="styles.css?v=12.86">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -1401,8 +1401,8 @@
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6), 0 0 22px var(--phase-race-glow), inset 0 0 0 1px var(--color-tint-orange-border);
     }
     .shelf-card.is-interactive.is-option-race:hover {
-      border-color: rgba(191, 90, 242, 0.85);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6), 0 0 22px rgba(191, 90, 242, 0.25), inset 0 0 0 1px rgba(191, 90, 242, 0.45);
+      border-color: var(--color-brand-purple, #BF5AF2);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6), 0 0 22px var(--color-tint-purple-glow, rgba(191, 90, 242, 0.25)), inset 0 0 0 1px var(--color-tint-purple-border, rgba(191, 90, 242, 0.45));
     }
     .shelf-card-bg {
       position: absolute;
@@ -1521,13 +1521,13 @@
       box-shadow: 0 4px 12px var(--phase-race-glow);
     }
     .shelf-card.is-interactive.is-option-race:hover .shelf-card-arrow-pill {
-      background: #BF5AF2;
-      border-color: #BF5AF2;
+      background: var(--color-brand-purple, #BF5AF2);
+      border-color: var(--color-brand-purple, #BF5AF2);
       color: var(--color-bg-app);
-      box-shadow: 0 4px 12px rgba(191, 90, 242, 0.45);
+      box-shadow: 0 4px 12px var(--color-tint-purple-glow, rgba(191, 90, 242, 0.45));
     }
     .shelf-card.is-option-race .shelf-card-hero-num {
-      color: #E8B4F8;
+      color: var(--apple-purple, #E8B4F8);
     }
     .shelf-card-date {
       font-size: 0.85rem;
@@ -3105,7 +3105,7 @@
         </svg>
         <span>Sync</span>
       </button>
-      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v12.85</button>
+      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v12.86</button>
     </div>
   </div>
 
@@ -3113,7 +3113,7 @@
 
     <!-- MASTER HEADER MIT SEGMENTED CONTROL & SYNC -->
     <header>
-      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.85</span></div>
+      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.86</span></div>
       
       <!-- NAV-PAGER: Integriert in Kopfzeile (Variante 2) -->
       <div class="season-nav-pager" id="seasonNavPager">
@@ -3214,7 +3214,7 @@
       </div>
 
       <div class="quarter-meta-strip" id="quarterMetaStrip">
-        <div class="quarter-key-event" id="quarterKeyEvent">07. März · Belgenbachtrail (30,7 km · 941 Hm)</div>
+        <div class="quarter-key-event" id="quarterKeyEvent">7. März · 13. Belgenbach-Trail (30,7 km · 941 Hm)</div>
         <button type="button" class="layer-chip-btn active" id="travelMasterBtn" onclick="toggleTravelLayer()" aria-pressed="true" title="Reisen ein-/ausblenden">
           <span class="layer-chip-dot"></span>
           <span id="travelMasterLabel">Reisen: An</span>
@@ -3345,7 +3345,7 @@
     const quartersData = {
       0: {
         heading: 'Jan – März 2027',
-        keyEvent: '07. März · Belgenbachtrail (30,7 km · 941 Hm)',
+        keyEvent: '7. März · 13. Belgenbach-Trail (30,7 km · 941 Hm)',
         months: [
           { 
             name: 'Januar', mIdx: 0, days: 31, startOffset: 4,
@@ -3390,7 +3390,7 @@
       },
       2: {
         heading: 'Juli – Sept 2027',
-        keyEvent: '11. Sept · Ultra Trail Müllerthal (20,9 km · 677 Hm) · Optionen: UTHA (01.08.) & Fantômes (08.08.)',
+        keyEvent: '11. Sept · Ultra Trail Müllerthal (20,9 km · 677 Hm) · Optionen: UTHA (1.8.) & Fantômes (8.8.)',
         months: [
           { name: 'Juli', mIdx: 6, days: 31, startOffset: 3, trips: [] },
           { name: 'August', mIdx: 7, days: 31, startOffset: 6, trips: [] },
@@ -3844,7 +3844,7 @@
         const badgeHtml = (c.isTrip && c.badge)
           ? `<div class="shelf-card-badge ${c.badgeClass}">${c.badge}</div>`
           : (c.isRegistered ? `<div class="shelf-card-badge badge-glass">ANGEMELDET</div>` : '');
-        const dateColor = c.isTrip ? 'var(--apple-yellow)' : (isOptionRace ? '#E8B4F8' : 'var(--apple-orange)');
+        const dateColor = c.isTrip ? 'var(--apple-yellow)' : (isOptionRace ? 'var(--apple-purple, #E8B4F8)' : 'var(--apple-orange)');
 
         let cardContentHtml = '';
         if (c.heroMetric) {
@@ -4081,21 +4081,21 @@
 
       // 1. GESETZTE WETTKÄMPFE (ORANGE)
       if (mIdx === 1026 && day === 8) {
-        keyEl.innerHTML = '08. November 2026 · 48. SFD Martinslauf 10k (Unterbacher See Düsseldorf · Sub 58 min) · <a href="https://www.sfd.de/martinslauf/" target="_blank" rel="noopener noreferrer" class="option-reg-link">Infos ↗</a>';
+        keyEl.innerHTML = '8. November 2026 · 48. SFD Martinslauf 10k (Unterbacher See Düsseldorf · Sub 58 min) · <a href="https://www.sfd.de/martinslauf/" target="_blank" rel="noopener noreferrer" class="option-reg-link">Infos ↗</a>';
         openRaceDrawer('martinslauf');
         return;
       }
       if (mIdx === 1126 && day === 6) {
-        keyEl.innerHTML = '06. Dezember 2026 · Siebengebirgs-HM ✓ FINISHED: 2:33:30 h · 21,14 km · 429 Hm · Ø 138 bpm · <a href="https://www.komoot.com/de-de/tour/3389646526" target="_blank" rel="noopener noreferrer" class="option-reg-link">Komoot-Route ↗</a>';
+        keyEl.innerHTML = '6. Dezember 2026 · Siebengebirgs-HM ✓ FINISHED: 2:33:30 h · 21,14 km · 429 Hm · Ø 138 bpm · <a href="https://www.komoot.com/de-de/tour/3389646526" target="_blank" rel="noopener noreferrer" class="option-reg-link">Komoot-Route ↗</a>';
         openRaceDrawer('7ghm');
         return;
       }
       if (mIdx === 0 && day === 9) {
-        keyEl.innerHTML = 'Sa 09. Januar 2027 · Volksgarten parkrun 5k (09:00 Uhr · verschoben vom 26.12. · Wiedereinstieg nach Laufpause)';
+        keyEl.innerHTML = 'Sa 9. Januar 2027 · Volksgarten parkrun 5k (09:00 Uhr · verschoben vom 26.12. · Wiedereinstieg nach Laufpause)';
         return;
       }
       if (mIdx === 2 && day === 7) {
-        keyEl.innerHTML = '07. März 2027 · 13. Belgenbach-Trail (30,7 km Strong-Trail de Luxe · 941 Hm · Start 09:30 · Fest angemeldet) · <a href="https://belgenbachtrail.de/" target="_blank" rel="noopener noreferrer" class="option-reg-link">Offizielle Website ↗</a>';
+        keyEl.innerHTML = '7. März 2027 · 13. Belgenbach-Trail (30,7 km Strong-Trail de Luxe · 941 Hm · Start 09:30 · Fest angemeldet) · <a href="https://belgenbachtrail.de/" target="_blank" rel="noopener noreferrer" class="option-reg-link">Offizielle Website ↗</a>';
         openRaceDrawer('belgenbach');
         return;
       }
@@ -4117,12 +4117,12 @@
 
       // 2. OPTIONALE LÄUFE (LILA GESTRICHELT MIT KLICKBAREN ANMELDELINKS)
       if (mIdx === 7 && day === 1) {
-        keyEl.innerHTML = 'Option: 01. August 2027 · UTHA 15KM (15,0 km · 503 Hm · Rundkurs Baraque de Fraiture · Start 10:00 · Camper vor Ort) · <a href="https://utha.be/de/epreuves/15km" target="_blank" rel="noopener noreferrer" class="option-reg-link">Zur Ausschreibung / Infos ↗</a>';
+        keyEl.innerHTML = 'Option: 1. August 2027 · UTHA 15KM (15,0 km · 503 Hm · Rundkurs Baraque de Fraiture · Start 10:00 · Camper vor Ort) · <a href="https://utha.be/de/epreuves/15km" target="_blank" rel="noopener noreferrer" class="option-reg-link">Zur Ausschreibung / Infos ↗</a>';
         openRaceDrawer('utha15');
         return;
       }
       if (mIdx === 7 && day === 8) {
-        keyEl.innerHTML = 'Option: 08. August 2027 · Trail des Fantômes 15KM (15,0 km · ~600–740 Hm · > 90 % Singletrails · La Roche / Nisramont · ~280–380 Starter · Früh buchen) · <a href="https://trailrun.be/trailrunbe/trail-des-fantomes/en" target="_blank" rel="noopener noreferrer" class="option-reg-link">Zur Anmeldung / Infos ↗</a>';
+        keyEl.innerHTML = 'Option: 8. August 2027 · Trail des Fantômes 15KM (15,0 km · ~600–740 Hm · > 90 % Singletrails · La Roche / Nisramont · ~280–380 Starter · Früh buchen) · <a href="https://trailrun.be/trailrunbe/trail-des-fantomes/en" target="_blank" rel="noopener noreferrer" class="option-reg-link">Zur Anmeldung / Infos ↗</a>';
         return;
       }
       if (mIdx === 8 && day === 11) {
@@ -4131,7 +4131,7 @@
         return;
       }
       if (mIdx === 10 && day === 7) {
-        keyEl.innerHTML = 'Option: 07. November 2027 · 49. SFD Martinslauf 10k (10,0 km · flach · Unterbacher See Düsseldorf) · <a href="https://www.sfd.de/martinslauf/" target="_blank" rel="noopener noreferrer" class="option-reg-link">Zur Anmeldung / Infos ↗</a>';
+        keyEl.innerHTML = 'Option: 7. November 2027 · 49. SFD Martinslauf 10k (10,0 km · flach · Unterbacher See Düsseldorf) · <a href="https://www.sfd.de/martinslauf/" target="_blank" rel="noopener noreferrer" class="option-reg-link">Zur Anmeldung / Infos ↗</a>';
         openRaceDrawer('martinslauf27');
         return;
       }
@@ -4319,7 +4319,7 @@
     const raceBriefings = {
       martinslauf: {
         title: "48. SFD ’75 Martinslauf",
-        subtitle: 'Sonntag, 08. November 2026 · Düsseldorf, Unterbacher See',
+        subtitle: 'Sonntag, 8. November 2026 · Düsseldorf, Unterbacher See',
         targetPill: 'SUB 58:00 · 5:48 min/km · Start 11:45 Uhr',
         organizerUrl: 'https://www.sfd.de/martinslauf/',
         organizerLabel: 'Ausschreibung & Infos ↗',
@@ -4363,7 +4363,7 @@
       },
       '7ghm': {
         title: 'Siebengebirgs-Halbmarathon',
-        subtitle: 'Sonntag, 06. Dezember 2026 · Aegidienberg',
+        subtitle: 'Sonntag, 6. Dezember 2026 · Aegidienberg',
         targetPill: '✓ FINISHED · 2:33:30 h · 21,14 km · 429 Hm · Ø 138 bpm',
         organizerUrl: 'https://siebengebirgsmarathon.net/',
         organizerLabel: 'Offizielle Ausschreibung ↗',
@@ -4420,7 +4420,7 @@
       belgenbach: {
         title: '13. Belgenbach-Trail 2027',
         isRegistered: true,
-        subtitle: 'Sonntag, 07. März 2027 · Monschau-Konzen · 30,7 km Strong-Trail de Luxe',
+        subtitle: 'Sonntag, 7. März 2027 · Monschau-Konzen · 30,7 km Strong-Trail de Luxe',
         targetPill: '30,7 km · 941 Hm · Steigungsdichte 30,7 m/km',
         organizerUrl: 'https://belgenbachtrail.de/',
         organizerLabel: 'Offizielle Website ↗',
@@ -4601,7 +4601,7 @@
       },
       utha15: {
         title: 'UTHA 15KM [OPTION]',
-        subtitle: 'Sonntag, 01. August 2027 · Baraque de Fraiture / Hochardennen',
+        subtitle: 'Sonntag, 1. August 2027 · Baraque de Fraiture / Hochardennen',
         targetPill: '[OPTION] · 15,0 km · 503 Hm D+ · Rundkurs ab Basecamp',
         organizerUrl: 'https://utha.be/de/epreuves/15km',
         organizerLabel: 'Offizielle Ausschreibung ↗',
@@ -4658,7 +4658,7 @@
       muellerthal: {
         title: 'Ultra Trail Müllerthal',
         subtitle: 'Samstag, 11. September 2027 · Heringer Millen / Luxemburg',
-        targetPill: '[OPTION] · UTML Shorty · 20,9 km · 677 Hm D+',
+        targetPill: 'UTML Shorty · 20,9 km · 677 Hm D+',
         organizerUrl: 'https://www.utml.lu/',
         organizerLabel: 'Offizielle Website ↗',
         routeUrl: 'https://tracedetrail.fr/fr/trace/284388',
@@ -4769,7 +4769,7 @@
       },
       martinslauf27: {
         title: "49. SFD ’75 Martinslauf 10k",
-        subtitle: 'Sonntag, 07. November 2027 · Düsseldorf, Unterbacher See',
+        subtitle: 'Sonntag, 7. November 2027 · Düsseldorf, Unterbacher See',
         targetPill: '[OPTION] · 10,0 km · flach · 2026er Referenz: 58:25 min (Ø 151 bpm)',
         organizerUrl: 'https://www.sfd.de/martinslauf/',
         organizerLabel: 'Ausschreibung & Infos ↗',
@@ -4804,7 +4804,7 @@
                 <div style="background:rgba(255,255,255,0.04); padding:14px; border-radius:12px; border:1px solid rgba(255,255,255,0.08); cursor:pointer; transition:all 0.2s;" onclick="openRaceDrawer('belgenbach')">
                   <div style="display:flex; justify-content:space-between; align-items:center;">
                     <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                      <span style="color:var(--apple-orange); font-size:11px; font-weight:800; letter-spacing:0.5px; text-transform:uppercase;">07. März 2027</span>
+                      <span style="color:var(--apple-orange); font-size:11px; font-weight:800; letter-spacing:0.5px; text-transform:uppercase;">7. März 2027</span>
                       <span class="badge-registered-inline">ANGEMELDET</span>
                     </div>
                     <span style="color:var(--apple-cyan); font-size:11px; font-weight:700;">Briefing öffnen ›</span>
@@ -4838,19 +4838,19 @@
                   <div style="color:rgba(255,255,255,0.7); font-size:13px; font-weight:600;">16,9 km · ~850 Hm · Standlager Camping FiNK Imst</div>
                 </div>
 
-                <div style="background:rgba(255,255,255,0.04); padding:14px; border-radius:12px; border:1px solid rgba(255,255,255,0.08); cursor:pointer; transition:all 0.2s;" onclick="openRaceDrawer('utha15')">
+                <div style="background:rgba(191,90,242,0.05); padding:14px; border-radius:12px; border:1px dashed var(--color-tint-purple-border, rgba(191,90,242,0.45)); cursor:pointer; transition:all 0.2s;" onclick="openRaceDrawer('utha15')">
                   <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span style="color:var(--apple-cyan); font-size:11px; font-weight:800; letter-spacing:0.5px; text-transform:uppercase;">01. August 2027 · Option</span>
-                    <span style="color:var(--apple-cyan); font-size:11px; font-weight:700;">Briefing öffnen ›</span>
+                    <span style="color:var(--apple-purple, #E8B4F8); font-size:11px; font-weight:800; letter-spacing:0.5px; text-transform:uppercase;">1. August 2027 · Option</span>
+                    <span style="color:var(--apple-purple, #E8B4F8); font-size:11px; font-weight:700;">Briefing öffnen ›</span>
                   </div>
                   <div style="color:#FFF; font-size:16px; font-weight:800; margin:4px 0 2px 0;">UTHA 15KM</div>
                   <div style="color:rgba(255,255,255,0.7); font-size:13px; font-weight:600;">15,0 km · 503 Hm · Baraque de Fraiture / Belgien</div>
                 </div>
 
-                <div style="background:rgba(255,255,255,0.04); padding:14px; border-radius:12px; border:1px solid rgba(255,255,255,0.08);">
+                <div style="background:rgba(191,90,242,0.05); padding:14px; border-radius:12px; border:1px dashed var(--color-tint-purple-border, rgba(191,90,242,0.45));">
                   <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span style="color:var(--apple-cyan); font-size:11px; font-weight:800; letter-spacing:0.5px; text-transform:uppercase;">08. August 2027 · Option</span>
-                    <a href="https://trailrun.be/trailrunbe/trail-des-fantomes/en" target="_blank" rel="noopener noreferrer" style="color:var(--apple-cyan); font-size:11px; font-weight:700; text-decoration:underline;">Infos ↗</a>
+                    <span style="color:var(--apple-purple, #E8B4F8); font-size:11px; font-weight:800; letter-spacing:0.5px; text-transform:uppercase;">8. August 2027 · Option</span>
+                    <a href="https://trailrun.be/trailrunbe/trail-des-fantomes/en" target="_blank" rel="noopener noreferrer" style="color:var(--apple-purple, #E8B4F8); font-size:11px; font-weight:700; text-decoration:underline;">Infos ↗</a>
                   </div>
                   <div style="color:#FFF; font-size:16px; font-weight:800; margin:4px 0 2px 0;">Trail des Fantômes 15KM</div>
                   <div style="color:rgba(255,255,255,0.7); font-size:13px; font-weight:600;">15,0 km · ~600 Hm · La Roche / Belgien</div>
@@ -4877,10 +4877,10 @@
                   <div style="color:rgba(255,255,255,0.7); font-size:13px; font-weight:600;">26,0 km · 1.250 Hm · 7 Gipfel Siebengebirge</div>
                 </div>
 
-                <div style="background:rgba(255,255,255,0.04); padding:14px; border-radius:12px; border:1px solid rgba(255,255,255,0.08); cursor:pointer; transition:all 0.2s;" onclick="openRaceDrawer('martinslauf27')">
+                <div style="background:rgba(191,90,242,0.05); padding:14px; border-radius:12px; border:1px dashed var(--color-tint-purple-border, rgba(191,90,242,0.45)); cursor:pointer; transition:all 0.2s;" onclick="openRaceDrawer('martinslauf27')">
                   <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span style="color:var(--apple-cyan); font-size:11px; font-weight:800; letter-spacing:0.5px; text-transform:uppercase;">07. November 2027 · Option</span>
-                    <span style="color:var(--apple-cyan); font-size:11px; font-weight:700;">Briefing öffnen ›</span>
+                    <span style="color:var(--apple-purple, #E8B4F8); font-size:11px; font-weight:800; letter-spacing:0.5px; text-transform:uppercase;">7. November 2027 · Option</span>
+                    <span style="color:var(--apple-purple, #E8B4F8); font-size:11px; font-weight:700;">Briefing öffnen ›</span>
                   </div>
                   <div style="color:#FFF; font-size:16px; font-weight:800; margin:4px 0 2px 0;">Martinslauf 10k</div>
                   <div style="color:rgba(255,255,255,0.7); font-size:13px; font-weight:600;">10,0 km · flach · Unterbacher See Düsseldorf</div>
