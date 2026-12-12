@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json" crossorigin="use-credentials">
   <link rel="stylesheet" href="tokens.css?v=12.29">
-  <link rel="stylesheet" href="styles.css?v=12.81">
+  <link rel="stylesheet" href="styles.css?v=12.82">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -511,7 +511,7 @@
     .hero-val-wrap {
       display: flex;
       align-items: baseline;
-      gap: 0.02rem;
+      gap: 0;
       margin: 0.2rem 0 0.25rem 0;
       min-height: 54px;
     }
@@ -520,8 +520,10 @@
       font-size: 3.15rem;
       font-weight: 900;
       line-height: 0.94;
-      letter-spacing: -1.6px;
-      font-feature-settings: "tnum";
+      letter-spacing: -0.055em;
+      font-variant-numeric: proportional-nums;
+      font-feature-settings: "pnum", "kern";
+      font-kerning: normal;
       color: var(--apple-green, #30D158);
     }
 
@@ -530,7 +532,7 @@
       font-weight: 900;
       line-height: 0.94;
       color: var(--apple-green, #30D158);
-      letter-spacing: -1.6px;
+      letter-spacing: -0.055em;
       text-transform: uppercase;
       opacity: 1;
     }
@@ -1527,8 +1529,10 @@
       font-weight: 900;
       color: var(--color-brand-orange, #FF9F0A);
       line-height: 0.88;
-      letter-spacing: -2px;
-      font-feature-settings: "tnum";
+      letter-spacing: -0.05em;
+      font-variant-numeric: proportional-nums;
+      font-feature-settings: "pnum", "kern";
+      font-kerning: normal;
       text-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
       margin: 2px 0 4px 0;
     }
@@ -3088,7 +3092,7 @@
         </svg>
         <span>Sync</span>
       </button>
-      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v12.81</button>
+      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v12.82</button>
     </div>
   </div>
 
@@ -3096,7 +3100,7 @@
 
     <!-- MASTER HEADER MIT SEGMENTED CONTROL & SYNC -->
     <header>
-      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.81</span></div>
+      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.82</span></div>
       
       <!-- NAV-PAGER: Integriert in Kopfzeile (Variante 2) -->
       <div class="season-nav-pager" id="seasonNavPager">
