@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json" crossorigin="use-credentials">
   <link rel="stylesheet" href="tokens.css?v=12.29">
-  <link rel="stylesheet" href="styles.css?v=12.75">
+  <link rel="stylesheet" href="styles.css?v=12.76">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -391,10 +391,10 @@
       background: #141622;
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 18px;
-      padding: 1.25rem 1.05rem;
-      height: 215px !important;
-      min-height: 215px !important;
-      max-height: 215px !important;
+      padding: 1.35rem 1.05rem;
+      height: 255px !important;
+      min-height: 255px !important;
+      max-height: 255px !important;
       box-sizing: border-box;
       display: flex;
       flex-direction: column;
@@ -486,12 +486,12 @@
 
     .day-header {
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: center;
       font-size: 0.85rem;
-      font-weight: 900;
+      font-weight: 800;
       color: var(--text-secondary);
-      letter-spacing: 0.05em;
+      letter-spacing: 0.03em;
     }
 
     .day-header .date-num {
@@ -504,33 +504,39 @@
     .day-hero-box {
       display: flex;
       flex-direction: column;
-      gap: 0.2rem;
+      gap: 0.3rem;
       margin: 0.25rem 0;
     }
 
     .hero-val-wrap {
       display: flex;
       align-items: baseline;
-      gap: 0.25rem;
-      margin: 0.2rem 0 0.1rem 0;
-      min-height: 38px;
+      gap: 0.08rem;
+      margin: 0.2rem 0 0.15rem 0;
+      min-height: 48px;
     }
 
     .hero-val {
-      font-size: 2.35rem;
+      font-size: 3.15rem;
       font-weight: 900;
-      line-height: 1.0;
-      letter-spacing: -0.8px;
+      line-height: 0.95;
+      letter-spacing: -1.5px;
       font-feature-settings: "tnum";
       color: var(--apple-green, #30D158);
     }
 
+    .hero-val.is-decimal {
+      font-size: 2.5rem;
+      letter-spacing: -1px;
+    }
+
     .hero-unit {
-      font-size: 0.65rem;
+      font-size: 1.05rem;
       font-weight: 700;
       color: var(--apple-green, #30D158);
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
+      letter-spacing: 0;
+      text-transform: none;
+      opacity: 0.85;
     }
 
     .hero-word-val {
@@ -3086,7 +3092,7 @@
         </svg>
         <span>Sync</span>
       </button>
-      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v12.75</button>
+      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v12.76</button>
     </div>
   </div>
 
@@ -3094,7 +3100,7 @@
 
     <!-- MASTER HEADER MIT SEGMENTED CONTROL & SYNC -->
     <header>
-      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.75</span></div>
+      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.76</span></div>
       
       <!-- NAV-PAGER: Integriert in Kopfzeile (Variante 2) -->
       <div class="season-nav-pager" id="seasonNavPager">
@@ -5463,10 +5469,21 @@
       let planned = 0, done = 0;
       const days = getEffectiveWeekDays(kwNum);
 
+      const shortDayMap = { MON: 'Mo', DIE: 'Di', MIT: 'Mi', DON: 'Do', FRE: 'Fr', SAM: 'Sa', SON: 'So' };
+      function formatCompactKm(rawVal) {
+        const num = parseFloat(String(rawVal).replace(',', '.'));
+        if (Number.isNaN(num)) return String(rawVal);
+        const rounded = Math.round(num * 10) / 10;
+        return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+      }
+
       days.forEach((day, idx) => {
         const parts = day.d.split(' ');
         const dayName = parts[0];
         const dayDate = parts[1];
+        const shortDay = shortDayMap[dayName.toUpperCase()] || dayName.slice(0, 2);
+        const dayNum = dayDate ? parseInt(dayDate.split('.')[0], 10) : '';
+        const compactDateLabel = dayNum ? `${shortDay} ${dayNum}.` : shortDay;
         const run = isRunDay(day);
         const isRest = (day.val === '—');
         const isRace = !!day.isRace;
@@ -5528,10 +5545,12 @@
               <div class="hero-sub-micro">${renderCardSubLines(day.sub || 'Rumpf & Mobility')}</div>
             `;
           } else {
+            const distStr = formatCompactKm(log.dist);
+            const decCls = distStr.includes('.') ? ' is-decimal' : '';
             heroHtml = `
               <div class="hero-val-wrap">
-                <span class="hero-val" style="color:var(--apple-green);">${Number(log.dist).toFixed(1)}</span>
-                <span class="hero-unit" style="color:var(--apple-green);">KM</span>
+                <span class="hero-val${decCls}" style="color:var(--apple-green);">${distStr}</span>
+                <span class="hero-unit" style="color:var(--apple-green);">k</span>
               </div>
               <div class="hero-tag" style="color:var(--apple-green);">✓ ${day.tag.replace(/^✓\s*/, '') || 'Erledigt'}</div>
               <div class="hero-sub-micro">${renderCardSubLines('', log)}</div>
@@ -5563,10 +5582,14 @@
           let valColor = isRace ? 'var(--apple-orange)' : (day.isLongrun ? 'var(--apple-blue)' : 'var(--apple-green)');
           const tagStyle = isRace ? 'style="color:var(--apple-orange);"' : (day.isLongrun ? 'style="color:var(--apple-blue);"' : '');
           const subStyle = isRace ? 'style="color:var(--apple-orange);"' : '';
+          const unitRaw = (day.unit || 'KM').toUpperCase();
+          const unitStr = unitRaw === 'KM' ? 'k' : day.unit;
+          const valStr = unitRaw === 'KM' ? formatCompactKm(day.val) : day.val;
+          const decCls = String(valStr).includes('.') ? ' is-decimal' : '';
           heroHtml = `
             <div class="hero-val-wrap">
-              <span class="hero-val" style="color:${valColor};">${day.val}</span>
-              <span class="hero-unit" style="color:${valColor};">${day.unit || 'KM'}</span>
+              <span class="hero-val${decCls}" style="color:${valColor};">${valStr}</span>
+              <span class="hero-unit" style="color:${valColor};">${unitStr}</span>
             </div>
             <div class="hero-tag" ${tagStyle}>${day.tag}</div>
             <div class="hero-sub-micro" ${subStyle}>${renderCardSubLines(day.sub)}</div>
@@ -5582,8 +5605,7 @@
           <div class="${cardClass}" ${cardClick}>
             ${todayBadge}
             <div class="day-header">
-              <span class="day-name" style="${headerStyle}">${dayName}</span>
-              <span class="date-num" style="${headerStyle}">${dayDate}</span>
+              <span class="date-num" style="${headerStyle}">${compactDateLabel}</span>
             </div>
             <div class="day-hero-box">
               ${heroHtml}
