@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json" crossorigin="use-credentials">
   <link rel="stylesheet" href="tokens.css?v=12.30">
-  <link rel="stylesheet" href="styles.css?v=12.97">
+  <link rel="stylesheet" href="styles.css?v=12.98">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -1716,6 +1716,48 @@
       border-color: rgba(255, 255, 255, 0.28);
       color: var(--text-white);
     }
+    .tracks-pool-wrap {
+      position: relative;
+      display: none;
+    }
+    .tracks-pool-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      min-width: 190px;
+      background: rgba(16, 18, 28, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 4px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      display: none;
+      flex-direction: column;
+      z-index: 25;
+    }
+    .tracks-pool-menu.open {
+      display: flex;
+    }
+    .tracks-pool-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      background: transparent;
+      border: 0;
+      color: var(--text-white);
+      font-family: var(--font-text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .tracks-pool-item:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
     .track-chart-box {
       position: relative;
       padding: 0.25rem 0;
@@ -3321,7 +3363,7 @@
         </svg>
         <span>Sync</span>
       </button>
-      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v12.97</button>
+      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v12.98</button>
     </div>
   </div>
 
@@ -3329,7 +3371,7 @@
 
     <!-- MASTER HEADER MIT SEGMENTED CONTROL & SYNC -->
     <header>
-      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.97</span></div>
+      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.98</span></div>
       
       <!-- NAV-PAGER: Integriert in Kopfzeile (Variante 2) -->
       <div class="season-nav-pager" id="seasonNavPager">
@@ -3462,6 +3504,10 @@
             <div class="tracks-mode-switch" role="tablist" aria-label="Höhenprofil-Modus">
               <button type="button" class="tracks-mode-btn active" id="trackModeRel" onclick="setTrackCompareMode('relative')">Profil</button>
               <button type="button" class="tracks-mode-btn" id="trackModeCum" onclick="setTrackCompareMode('cumulative')">Σ D+</button>
+            </div>
+            <div class="tracks-pool-wrap" id="tracksPoolWrap">
+              <button type="button" class="tracks-upload-btn" onclick="toggleTracksPoolMenu(event)" title="Gelöschte Saison-Strecken wieder hinzufügen">Pool</button>
+              <div class="tracks-pool-menu" id="tracksPoolMenu"></div>
             </div>
             <button type="button" class="tracks-upload-btn" onclick="document.getElementById('gpxFileInput').click()" title="GPX-Dateien laden oder direkt hier ablegen">+ GPX</button>
             <input type="file" id="gpxFileInput" accept=".gpx" multiple style="display:none;" onchange="handleGpxFileInput(this.files)">
@@ -7199,6 +7245,49 @@
       renderTrackCompare();
     }
 
+    function restorePresetTrack(presetId) {
+      const preset = PRESET_TRACKS.find(p => p.id === presetId);
+      if (!preset) return;
+      if (!compareTracks.some(t => t.id === presetId)) {
+        compareTracks.push(Object.assign({}, preset, { active: true, isPreset: false }));
+        saveCompareTracks();
+      }
+      const menu = document.getElementById('tracksPoolMenu');
+      if (menu) menu.classList.remove('open');
+      renderTrackCompare();
+    }
+
+    function toggleTracksPoolMenu(evt) {
+      if (evt) evt.stopPropagation();
+      const menu = document.getElementById('tracksPoolMenu');
+      if (menu) menu.classList.toggle('open');
+    }
+
+    function updateTracksPoolMenu() {
+      const wrap = document.getElementById('tracksPoolWrap');
+      const menu = document.getElementById('tracksPoolMenu');
+      if (!wrap || !menu) return;
+      const existing = new Set(compareTracks.map(t => t.id));
+      const missing = PRESET_TRACKS.filter(p => !existing.has(p.id));
+      if (!missing.length) {
+        wrap.style.display = 'none';
+        menu.classList.remove('open');
+        return;
+      }
+      wrap.style.display = 'inline-block';
+      menu.innerHTML = missing.map(p => `
+        <button type="button" class="tracks-pool-item" onclick="restorePresetTrack('${p.id}')">
+          <span class="track-tooltip-dot" style="background:${p.color};"></span>
+          <span>${p.name}</span>
+        </button>
+      `).join('');
+    }
+
+    document.addEventListener('click', () => {
+      const menu = document.getElementById('tracksPoolMenu');
+      if (menu) menu.classList.remove('open');
+    });
+
     function setHoveredTrack(trackId) {
       if (hoveredTrackId === trackId) return;
       hoveredTrackId = trackId;
@@ -7246,6 +7335,7 @@
       const svg = document.getElementById('trackCompareSvg');
       const tbody = document.getElementById('tracksTableBody');
       if (!svg || !tbody) return;
+      updateTracksPoolMenu();
 
       const activeTracks = compareTracks.filter(t => t.active && t.pts && t.pts.length > 1);
 
@@ -7524,6 +7614,8 @@
     window.setTrackCompareMode = setTrackCompareMode;
     window.toggleCompareTrack = toggleCompareTrack;
     window.removeCompareTrack = removeCompareTrack;
+    window.restorePresetTrack = restorePresetTrack;
+    window.toggleTracksPoolMenu = toggleTracksPoolMenu;
     window.setHoveredTrack = setHoveredTrack;
     window.handleGpxFileInput = handleGpxFileInput;
     window.renderTrackCompare = renderTrackCompare;
