@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json" crossorigin="use-credentials">
   <link rel="stylesheet" href="tokens.css?v=12.30">
-  <link rel="stylesheet" href="styles.css?v=12.95">
+  <link rel="stylesheet" href="styles.css?v=12.96">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -1639,19 +1639,20 @@
        TAB 3: STRECKEN-VERGLEICH (MINIMALIST MULTI-GPX COMPARE · DESKTOP MBP)
        ========================================================================== */
     .tracks-stage-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-top: 1px solid var(--card-border-top);
-      border-radius: var(--border-radius-card-large, 22px);
-      padding: 1.4rem 1.6rem 1.25rem;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 16px;
+      padding: 0.35rem 0 1.25rem;
       display: flex;
       flex-direction: column;
       gap: 1.25rem;
-      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      transition: border-color 0.18s ease, background 0.18s ease;
     }
     .tracks-stage-card.drag-over {
+      background: rgba(255, 159, 10, 0.04);
       border-color: var(--apple-orange);
-      box-shadow: 0 0 0 2px rgba(255, 159, 10, 0.22);
+      border-style: dashed;
+      padding: 0.35rem 1rem 1.25rem;
     }
     .tracks-toolbar {
       display: flex;
@@ -3320,7 +3321,7 @@
         </svg>
         <span>Sync</span>
       </button>
-      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v12.95</button>
+      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v12.96</button>
     </div>
   </div>
 
@@ -3328,7 +3329,7 @@
 
     <!-- MASTER HEADER MIT SEGMENTED CONTROL & SYNC -->
     <header>
-      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.95</span></div>
+      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.96</span></div>
       
       <!-- NAV-PAGER: Integriert in Kopfzeile (Variante 2) -->
       <div class="season-nav-pager" id="seasonNavPager">
