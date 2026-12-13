@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json" crossorigin="use-credentials">
   <link rel="stylesheet" href="tokens.css?v=12.30">
-  <link rel="stylesheet" href="styles.css?v=12.98">
+  <link rel="stylesheet" href="styles.css?v=12.99">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -3363,7 +3363,7 @@
         </svg>
         <span>Sync</span>
       </button>
-      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v12.98</button>
+      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v12.99</button>
     </div>
   </div>
 
@@ -3371,7 +3371,7 @@
 
     <!-- MASTER HEADER MIT SEGMENTED CONTROL & SYNC -->
     <header>
-      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.98</span></div>
+      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v12.99</span></div>
       
       <!-- NAV-PAGER: Integriert in Kopfzeile (Variante 2) -->
       <div class="season-nav-pager" id="seasonNavPager">
@@ -3502,8 +3502,8 @@
           <div class="tracks-title">Strecken</div>
           <div class="tracks-controls">
             <div class="tracks-mode-switch" role="tablist" aria-label="Höhenprofil-Modus">
-              <button type="button" class="tracks-mode-btn active" id="trackModeRel" onclick="setTrackCompareMode('relative')">Profil</button>
-              <button type="button" class="tracks-mode-btn" id="trackModeCum" onclick="setTrackCompareMode('cumulative')">Σ D+</button>
+              <button type="button" class="tracks-mode-btn active" id="trackModeCum" onclick="setTrackCompareMode('cumulative')">Σ D+</button>
+              <button type="button" class="tracks-mode-btn" id="trackModeRel" onclick="setTrackCompareMode('relative')">Profil</button>
             </div>
             <div class="tracks-pool-wrap" id="tracksPoolWrap">
               <button type="button" class="tracks-upload-btn" onclick="toggleTracksPoolMenu(event)" title="Gelöschte Saison-Strecken wieder hinzufügen">Pool</button>
@@ -7217,7 +7217,7 @@
     }
 
     let compareTracks = loadStoredCompareTracks();
-    let trackCompareMode = 'relative'; // 'relative' | 'cumulative'
+    let trackCompareMode = 'cumulative'; // 'cumulative' | 'relative'
     let hoveredTrackId = null;
 
     function setTrackCompareMode(mode) {
