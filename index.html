@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json" crossorigin="use-credentials">
   <link rel="stylesheet" href="tokens.css?v=12.30">
-  <link rel="stylesheet" href="styles.css?v=13.04">
+  <link rel="stylesheet" href="styles.css?v=13.05">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -3363,7 +3363,7 @@
         </svg>
         <span>Sync</span>
       </button>
-      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v13.04</button>
+      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v13.05</button>
     </div>
   </div>
 
@@ -3371,7 +3371,7 @@
 
     <!-- MASTER HEADER MIT SEGMENTED CONTROL & SYNC -->
     <header>
-      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v13.04</span></div>
+      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v13.05</span></div>
       
       <!-- NAV-PAGER: Integriert in Kopfzeile (Variante 2) -->
       <div class="season-nav-pager" id="seasonNavPager">
@@ -7375,20 +7375,19 @@
       }
 
       const maxKm = Math.max(...activeTracks.map(t => t.pts[t.pts.length - 1][0]), 5);
-      const yIdx = trackCompareMode === 'cumulative' ? 2 : 1;
-      let minY = 0, maxY = 100;
-      if (trackCompareMode === 'cumulative') {
-        minY = 0;
-        maxY = Math.max(...activeTracks.map(t => t.pts[t.pts.length - 1][2]), 200);
-      } else {
-        minY = Math.min(0, ...activeTracks.flatMap(t => t.pts.map(p => p[1])));
-        maxY = Math.max(100, ...activeTracks.flatMap(t => t.pts.map(p => p[1])));
-      }
+      const minRelMap = {};
+      activeTracks.forEach(t => {
+        minRelMap[t.id] = Math.min(...t.pts.map(p => p[1]));
+      });
+      const getPlotY = (t, rel, cum) => trackCompareMode === 'cumulative' ? cum : (rel - minRelMap[t.id]);
+
+      const minY = 0;
+      const maxY = trackCompareMode === 'cumulative'
+        ? Math.max(...activeTracks.map(t => t.pts[t.pts.length - 1][2]), 200)
+        : Math.max(100, ...activeTracks.flatMap(t => t.pts.map(p => p[1] - minRelMap[t.id])));
       const yRange = Math.max(100, maxY - minY);
-      const yPadTop = yRange * 0.08;
-      const yPadBot = trackCompareMode === 'cumulative' ? 0 : yRange * 0.06;
-      const domMinY = minY - yPadBot;
-      const domMaxY = maxY + yPadTop;
+      const domMinY = 0;
+      const domMaxY = maxY + yRange * 0.08;
 
       const xScale = km => padL + (km / maxKm) * plotW;
       const yScale = val => padT + plotH - ((val - domMinY) / (domMaxY - domMinY)) * plotH;
@@ -7416,7 +7415,7 @@
 
       let pathsHtml = '';
       activeTracks.forEach(t => {
-        const dStr = t.pts.map((p, idx) => `${idx === 0 ? 'M' : 'L'}${xScale(p[0]).toFixed(1)},${yScale(p[yIdx]).toFixed(1)}`).join(' ');
+        const dStr = t.pts.map((p, idx) => `${idx === 0 ? 'M' : 'L'}${xScale(p[0]).toFixed(1)},${yScale(getPlotY(t, p[1], p[2])).toFixed(1)}`).join(' ');
         pathsHtml += `<path class="track-line" data-track-id="${t.id}" d="${dStr}" fill="none" stroke="${t.color}" stroke-width="2.5" stroke-opacity="0.92" stroke-linejoin="round" stroke-linecap="round"/>`;
       });
 
@@ -7455,11 +7454,12 @@
           activeTracks.forEach(t => {
             const sample = interpolateTrackAtKm(t, km);
             if (!sample) return;
-            const cy = yScale(trackCompareMode === 'cumulative' ? sample.cum : sample.rel);
+            const plotVal = getPlotY(t, sample.rel, sample.cum);
+            const cy = yScale(plotVal);
             dotsHtml += `<circle cx="${clampedX.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.5" fill="${t.color}" stroke="#0D0F17" stroke-width="1.5"/>`;
             const valStr = trackCompareMode === 'cumulative'
               ? `+${Math.round(sample.cum)} m`
-              : `${sample.rel >= 0 ? '+' : ''}${Math.round(sample.rel)} m · ${sample.grade >= 0 ? '+' : ''}${sample.grade.toFixed(0)}%`;
+              : `+${Math.round(plotVal)} m · ${sample.grade >= 0 ? '+' : ''}${sample.grade.toFixed(0)}%`;
             rowsHtml += `
               <div class="track-tooltip-row">
                 <span class="track-tooltip-name"><span class="track-tooltip-dot" style="background:${t.color};"></span>${t.name}</span>
