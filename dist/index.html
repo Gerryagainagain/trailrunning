@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json" crossorigin="use-credentials">
   <link rel="stylesheet" href="tokens.css?v=12.30">
-  <link rel="stylesheet" href="styles.css?v=13.05">
+  <link rel="stylesheet" href="styles.css?v=13.06">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -1826,7 +1826,10 @@
       border-collapse: collapse;
       font-size: 0.80rem;
       font-variant-numeric: tabular-nums;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      margin-top: 0.25rem;
+    }
+    .tracks-table thead tr {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
     .tracks-table th {
       text-align: left;
@@ -1835,27 +1838,61 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--text-muted);
-      padding: 10px 8px 6px;
+      padding: 6px 8px 8px;
     }
     .tracks-table th.num,
     .tracks-table td.num {
       text-align: right;
     }
     .tracks-table tr.track-row {
-      border-top: 1px solid rgba(255, 255, 255, 0.04);
+      border: 0;
       cursor: pointer;
       transition: background 0.14s ease, opacity 0.14s ease;
     }
     .tracks-table tr.track-row:hover {
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(255, 255, 255, 0.035);
     }
     .tracks-table tr.track-row.is-inactive {
-      opacity: 0.35;
+      opacity: 0.34;
     }
     .tracks-table td {
       padding: 9px 8px;
       color: var(--text-secondary);
       font-weight: 600;
+    }
+    .tracks-table td.steep-hi {
+      color: var(--apple-red, #FF453A);
+      font-weight: 700;
+    }
+    .track-sm-row {
+      padding: 0.35rem 0 0.55rem;
+    }
+    .track-sm-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      margin-bottom: 2px;
+      padding: 0 4px 0 52px;
+    }
+    .track-sm-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--text-white);
+      font-weight: 700;
+    }
+    .track-sm-live {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      margin-left: 4px;
+    }
+    .track-sm-meta {
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
     }
     .track-name-cell {
       display: flex;
@@ -3363,7 +3400,7 @@
         </svg>
         <span>Sync</span>
       </button>
-      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v13.05</button>
+      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v13.06</button>
     </div>
   </div>
 
@@ -3371,7 +3408,7 @@
 
     <!-- MASTER HEADER MIT SEGMENTED CONTROL & SYNC -->
     <header>
-      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v13.05</span></div>
+      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v13.06</span></div>
       
       <!-- NAV-PAGER: Integriert in Kopfzeile (Variante 2) -->
       <div class="season-nav-pager" id="seasonNavPager">
@@ -3499,7 +3536,7 @@
     <div id="tab-tracks" class="view-panel">
       <div class="tracks-stage-card" id="tracksStageCard">
         <div class="tracks-toolbar">
-          <div class="tracks-title">Strecken</div>
+          <div class="tracks-title">Strecken<span id="trackLiveKmHeader" class="track-sm-live" style="font-size:0.76rem; margin-left:10px;"></span></div>
           <div class="tracks-controls">
             <div class="tracks-mode-switch" role="tablist" aria-label="Höhenprofil-Modus">
               <button type="button" class="tracks-mode-btn active" id="trackModeCum" onclick="setTrackCompareMode('cumulative')">Σ D+</button>
@@ -3516,6 +3553,7 @@
 
         <div class="track-chart-box" id="trackChartBox">
           <svg id="trackCompareSvg" class="track-chart-svg" viewBox="0 0 1000 380" preserveAspectRatio="none"></svg>
+          <div id="trackMultiplesBox" style="display:none;"></div>
           <div class="track-tooltip" id="trackTooltip"></div>
         </div>
 
@@ -3528,6 +3566,7 @@
               <th class="num">Hm/km</th>
               <th class="num">Max ↑</th>
               <th class="num">Max ↓</th>
+              <th class="num">Steil (&gt;10%)</th>
               <th class="num"></th>
             </tr>
           </thead>
@@ -7333,15 +7372,34 @@
       return { km, rel, cum, grade };
     }
 
+    function computeSteepPct(track) {
+      const pts = track.pts;
+      if (!pts || pts.length < 2) return 0;
+      let steepKm = 0, totKm = 0;
+      for (let i = 1; i < pts.length; i++) {
+        const dk = pts[i][0] - pts[i - 1][0];
+        if (dk <= 0) continue;
+        totKm += dk;
+        const grade = Math.abs(((pts[i][1] - pts[i - 1][1]) / (dk * 1000)) * 100);
+        if (grade >= 10) steepKm += dk;
+      }
+      return totKm > 0 ? Math.round((steepKm / totKm) * 100) : 0;
+    }
+
     function renderTrackCompare() {
       const svg = document.getElementById('trackCompareSvg');
+      const multBox = document.getElementById('trackMultiplesBox');
       const tbody = document.getElementById('tracksTableBody');
-      if (!svg || !tbody) return;
+      const liveHdr = document.getElementById('trackLiveKmHeader');
+      if (!svg || !tbody || !multBox) return;
+      if (liveHdr) liveHdr.textContent = '';
       updateTracksPoolMenu();
 
       const activeTracks = compareTracks.filter(t => t.active && t.pts && t.pts.length > 1);
 
       tbody.innerHTML = compareTracks.map(t => {
+        const steepPct = computeSteepPct(t);
+        const steepCls = steepPct >= 30 ? ' steep-hi' : '';
         const rmBtn = `<button type="button" class="track-remove-btn" onclick="removeCompareTrack('${t.id}', event)" title="Track entfernen">✕</button>`;
         return `
           <tr class="track-row${t.active ? '' : ' is-inactive'}"
@@ -7359,37 +7417,150 @@
             <td class="num">${t.hmPerKm.toFixed(1).replace('.', ',')}</td>
             <td class="num">+${t.maxClimb} m</td>
             <td class="num">-${t.maxDrop} m</td>
+            <td class="num${steepCls}">${steepPct}%</td>
             <td class="num">${rmBtn}</td>
           </tr>
         `;
       }).join('');
 
-      const W = 1000, H = 380;
+      const W = 1000, H = 360;
       const padL = 52, padR = 16, padT = 16, padB = 30;
       const plotW = W - padL - padR;
       const plotH = H - padT - padB;
 
       if (!activeTracks.length) {
+        svg.style.display = 'block';
+        multBox.style.display = 'none';
         svg.innerHTML = `<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="#6E6E73" font-size="13" font-weight="600">Strecke auswählen oder GPX-Datei hier ablegen</text>`;
         return;
       }
 
       const maxKm = Math.max(...activeTracks.map(t => t.pts[t.pts.length - 1][0]), 5);
+      const xScale = km => padL + (km / maxKm) * plotW;
+
+      // MODUS: PROFIL -> SMALL MULTIPLES (1:1 km- & Höhenmaßstab, >10% Power-Hiking rot)
+      if (trackCompareMode === 'relative') {
+        svg.style.display = 'none';
+        multBox.style.display = 'block';
+        const tooltip = document.getElementById('trackTooltip');
+        if (tooltip) tooltip.style.display = 'none';
+
+        const minRelMap = {};
+        activeTracks.forEach(t => { minRelMap[t.id] = Math.min(...t.pts.map(p => p[1])); });
+        const globalMaxY = Math.max(100, ...activeTracks.flatMap(t => t.pts.map(p => p[1] - minRelMap[t.id])));
+        const domMaxY = globalMaxY * 1.08;
+        const rowH = activeTracks.length <= 3 ? 92 : 76;
+        const rPadT = 8, rPadB = 4, rPlotH = rowH - rPadT - rPadB;
+        const yS = v => rPadT + rPlotH - (v / domMaxY) * rPlotH;
+        const baseY = yS(0).toFixed(1);
+        const midTick = Math.max(50, Math.round((globalMaxY / 2) / 50) * 50);
+
+        const rowsHtml = activeTracks.map(t => {
+          const minR = minRelMap[t.id];
+          const coords = t.pts.map(p => [xScale(p[0]), yS(p[1] - minR)]);
+          const lineD = coords.map((c, idx) => `${idx === 0 ? 'M' : 'L'}${c[0].toFixed(1)},${c[1].toFixed(1)}`).join(' ');
+          const areaD = `${lineD} L${coords[coords.length - 1][0].toFixed(1)},${baseY} L${coords[0][0].toFixed(1)},${baseY} Z`;
+          let steepSegs = '';
+          for (let i = 1; i < t.pts.length; i++) {
+            const dk = t.pts[i][0] - t.pts[i - 1][0];
+            const de = t.pts[i][1] - t.pts[i - 1][1];
+            if (dk > 0 && (de / (dk * 1000)) * 100 >= 10) {
+              steepSegs += `<line x1="${coords[i - 1][0].toFixed(1)}" y1="${coords[i - 1][1].toFixed(1)}" x2="${coords[i][0].toFixed(1)}" y2="${coords[i][1].toFixed(1)}" stroke="#FF453A" stroke-width="2.8" stroke-linecap="round"/>`;
+            }
+          }
+          const gradId = 'smg_' + t.id.replace(/[^a-zA-Z0-9_]/g, '');
+          return `
+            <div class="track-sm-row">
+              <div class="track-sm-head">
+                <span class="track-sm-name">
+                  <span class="track-tooltip-dot" style="background:${t.color};"></span>
+                  <span>${t.name}</span>
+                  <span class="track-sm-live" id="sm_live_${t.id}"></span>
+                </span>
+                <span class="track-sm-meta">Max ↑ +${t.maxClimb} m</span>
+              </div>
+              <svg style="width:100%; height:${rowH}px; display:block; overflow:visible;" viewBox="0 0 ${W} ${rowH}" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="${t.color}" stop-opacity="0.20"/>
+                    <stop offset="100%" stop-color="${t.color}" stop-opacity="0.01"/>
+                  </linearGradient>
+                </defs>
+                <line x1="${padL}" y1="${yS(midTick).toFixed(1)}" x2="${W - padR}" y2="${yS(midTick).toFixed(1)}" stroke="rgba(255,255,255,0.035)" stroke-width="1"/>
+                <line x1="${padL}" y1="${baseY}" x2="${W - padR}" y2="${baseY}" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                <text x="${padL - 8}" y="${(yS(midTick) + 3.5).toFixed(1)}" text-anchor="end" fill="#6E6E73" font-size="10" font-weight="600">+${midTick}</text>
+                <text x="${padL - 8}" y="${baseY}" text-anchor="end" fill="#6E6E73" font-size="10" font-weight="600">0</text>
+                <path d="${areaD}" fill="url(#${gradId})"/>
+                <path d="${lineD}" fill="none" stroke="${t.color}" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+                ${steepSegs}
+                <g id="sm_ch_${t.id}" style="display:none;">
+                  <line id="sm_chl_${t.id}" x1="0" y1="${rPadT}" x2="0" y2="${baseY}" stroke="rgba(255,255,255,0.35)" stroke-width="1" stroke-dasharray="3 3"/>
+                  <circle id="sm_chd_${t.id}" cx="0" cy="0" r="3.8" fill="${t.color}" stroke="#0B0B10" stroke-width="1.5"/>
+                </g>
+                <rect class="sm-hover-catcher" x="${padL}" y="${rPadT}" width="${plotW}" height="${rPlotH}" fill="transparent" style="cursor:crosshair;"/>
+              </svg>
+            </div>
+          `;
+        }).join('');
+
+        const kmStep = maxKm > 25 ? 5 : (maxKm > 12 ? 2 : 1);
+        let xTicks = '';
+        for (let k = 0; k <= maxKm + 0.01; k += kmStep) {
+          xTicks += `<text x="${xScale(k).toFixed(1)}" y="14" text-anchor="middle" fill="#6E6E73" font-size="10.5" font-weight="600">${k}K</text>`;
+        }
+        multBox.innerHTML = `${rowsHtml}<svg style="width:100%; height:20px; display:block;" viewBox="0 0 ${W} 20" preserveAspectRatio="none">${xTicks}</svg>`;
+
+        multBox.querySelectorAll('.sm-hover-catcher').forEach(rectEl => {
+          rectEl.onmousemove = evt => {
+            const r = rectEl.ownerSVGElement.getBoundingClientRect();
+            const cx = Math.max(padL, Math.min(W - padR, ((evt.clientX - r.left) / r.width) * W));
+            const km = ((cx - padL) / plotW) * maxKm;
+            if (liveHdr) liveHdr.textContent = `KM ${km.toFixed(1).replace('.', ',')}`;
+            activeTracks.forEach(t => {
+              const s = interpolateTrackAtKm(t, km);
+              const g = document.getElementById('sm_ch_' + t.id);
+              const live = document.getElementById('sm_live_' + t.id);
+              if (s && g) {
+                const plotY = s.rel - minRelMap[t.id];
+                g.style.display = 'block';
+                document.getElementById('sm_chl_' + t.id).setAttribute('x1', cx.toFixed(1));
+                document.getElementById('sm_chl_' + t.id).setAttribute('x2', cx.toFixed(1));
+                document.getElementById('sm_chd_' + t.id).setAttribute('cx', cx.toFixed(1));
+                document.getElementById('sm_chd_' + t.id).setAttribute('cy', yS(plotY).toFixed(1));
+                if (live) live.textContent = `· +${Math.round(plotY)} m (${s.grade >= 0 ? '+' : ''}${s.grade.toFixed(0)}%)`;
+              } else {
+                if (g) g.style.display = 'none';
+                if (live) live.textContent = '';
+              }
+            });
+          };
+          rectEl.onmouseleave = () => {
+            if (liveHdr) liveHdr.textContent = '';
+            activeTracks.forEach(t => {
+              const g = document.getElementById('sm_ch_' + t.id);
+              const live = document.getElementById('sm_live_' + t.id);
+              if (g) g.style.display = 'none';
+              if (live) live.textContent = '';
+            });
+          };
+        });
+        return;
+      }
+
+      // MODUS: Σ D+ -> OVERLAY
+      svg.style.display = 'block';
+      multBox.style.display = 'none';
       const minRelMap = {};
       activeTracks.forEach(t => {
         minRelMap[t.id] = Math.min(...t.pts.map(p => p[1]));
       });
-      const getPlotY = (t, rel, cum) => trackCompareMode === 'cumulative' ? cum : (rel - minRelMap[t.id]);
+      const getPlotY = (t, rel, cum) => cum;
 
       const minY = 0;
-      const maxY = trackCompareMode === 'cumulative'
-        ? Math.max(...activeTracks.map(t => t.pts[t.pts.length - 1][2]), 200)
-        : Math.max(100, ...activeTracks.flatMap(t => t.pts.map(p => p[1] - minRelMap[t.id])));
+      const maxY = Math.max(...activeTracks.map(t => t.pts[t.pts.length - 1][2]), 200);
       const yRange = Math.max(100, maxY - minY);
       const domMinY = 0;
       const domMaxY = maxY + yRange * 0.08;
-
-      const xScale = km => padL + (km / maxKm) * plotW;
       const yScale = val => padT + plotH - ((val - domMinY) / (domMaxY - domMinY)) * plotH;
 
       let gridHtml = '';
