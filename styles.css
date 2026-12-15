@@ -2159,9 +2159,9 @@ body, body.clean-theme {
 /* Fixed Content Viewport: Height remains identical across all 3 tabs, zero jumping */
 .briefing-tab-viewport {
   position: relative;
-  height: 580px;
-  min-height: 580px;
-  max-height: 580px;
+  height: 620px;
+  min-height: 620px;
+  max-height: 620px;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -2170,25 +2170,25 @@ body, body.clean-theme {
 
 @media (max-height: 900px) {
   .briefing-tab-viewport {
+    height: 590px;
+    min-height: 590px;
+    max-height: 590px;
+  }
+}
+
+@media (max-height: 800px) {
+  .briefing-tab-viewport {
     height: 520px;
     min-height: 520px;
     max-height: 520px;
   }
 }
 
-@media (max-height: 800px) {
-  .briefing-tab-viewport {
-    height: 460px;
-    min-height: 460px;
-    max-height: 460px;
-  }
-}
-
 @media (max-height: 720px) {
   .briefing-tab-viewport {
-    height: 400px;
-    min-height: 400px;
-    max-height: 400px;
+    height: 440px;
+    min-height: 440px;
+    max-height: 440px;
   }
 }
 
@@ -2346,9 +2346,13 @@ body, body.clean-theme {
 
 .race-elev-svg {
   width: 100%;
-  height: 106px;
+  height: 118px;
   display: block;
   overflow: visible;
+}
+
+.briefing-tab-view.view-map .map-img {
+  object-position: center center;
 }
 
 @media (max-height: 760px) {
