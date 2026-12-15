@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json" crossorigin="use-credentials">
   <link rel="stylesheet" href="tokens.css?v=12.30">
-  <link rel="stylesheet" href="styles.css?v=13.14">
+  <link rel="stylesheet" href="styles.css?v=13.15">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -5315,11 +5315,15 @@
           res.finish = 'Schluss ' + mf[1];
           return;
         }
-        const mm = txt.match(/KM\s*([0-9]+(?:[.,][0-9]+)?)/i);
+        const mm = txt.match(/KM\s*([0-9]+(?:[.,][0-9]+)?)(?:\s*:\s*([0-9]{1,2}:[0-9]{2}))?/i);
         if (mm) {
-          res.mids.push(mm[1].replace('.', ',') + 'K');
+          const km = parseFloat(mm[1].replace(',', '.'));
+          if (!isNaN(km) && km > 0) {
+            res.mids.push({ km, time: mm[2] || (mm[1].replace('.', ',') + 'K') });
+          }
         }
       });
+      res.mids.sort((a, b2) => a.km - b2.km);
       return res;
     }
 
@@ -5329,7 +5333,7 @@
       return PRESET_TRACKS.find(t => t.id === targetId) || null;
     }
 
-    function renderRaceModalElevation(svgEl, readoutEl, track, vps, distKm) {
+    function renderRaceModalElevation(svgEl, readoutEl, track, vps, distKm, cutoffs) {
       if (!svgEl || !track || !Array.isArray(track.pts) || track.pts.length < 2) return;
       const pts = track.pts;
       const W = 1080, H = 106;
@@ -5339,12 +5343,21 @@
 
       const maxKm = pts[pts.length - 1][0];
       const totalDist = distKm && distKm > 0 ? distKm : maxKm;
+      const scale = maxKm / Math.max(0.1, totalDist);
       const eles = pts.map(p => p[1]);
       const minE = Math.min(...eles) - 10;
       const maxE = Math.max(...eles) + 10;
 
       const xOf = km => padL + (Math.min(maxKm, Math.max(0, km)) / maxKm) * plotW;
       const yOf = e => padT + plotH - ((e - minE) / Math.max(1, maxE - minE)) * plotH;
+
+      const midCutoffs = Array.isArray(cutoffs)
+        ? cutoffs.map(co => ({
+            km: co.km,
+            time: co.time,
+            x: xOf(Math.min(maxKm, co.km * scale))
+          }))
+        : [];
 
       function sampleAtKm(km) {
         for (let i = 1; i < pts.length; i++) {
@@ -5380,6 +5393,7 @@
       const stepK = maxKm > 22 ? 5 : (maxKm > 12 ? 4 : 2);
       for (let k = 0; k <= Math.floor(maxKm); k += stepK) {
         const x = xOf(k);
+        if (midCutoffs.some(co => Math.abs(co.x - x) < 34)) continue;
         const anchor = k === 0 ? 'start' : (k >= maxKm - 1.5 ? 'end' : 'middle');
         html += `<text x="${x}" y="${H - 3}" text-anchor="${anchor}" fill="#6E6E73" font-size="10" font-weight="600">${k}K</text>`;
       }
@@ -5402,7 +5416,6 @@
       }
 
       if (vps && vps.length) {
-        const scale = maxKm / Math.max(0.1, totalDist);
         const stops = [0, ...vps.map(v => v.km), totalDist];
         for (let i = 0; i < stops.length - 1; i++) {
           const midKm = ((stops[i] + stops[i + 1]) / 2) * scale;
@@ -5416,6 +5429,15 @@
           html += `<line x1="${x}" y1="15" x2="${x}" y2="${padT + plotH}" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>`;
           html += `<circle cx="${x}" cy="${y}" r="3.5" fill="#111218" stroke="#FFFFFF" stroke-width="1.6"/>`;
           html += `<text x="${x}" y="11" text-anchor="middle" fill="#A1A1A6" font-size="9" font-weight="700">${vp.label}</text>`;
+        });
+      }
+
+      if (midCutoffs.length) {
+        midCutoffs.forEach(co => {
+          const x = co.x.toFixed(1);
+          html += `<line x1="${x}" y1="${padT - 4}" x2="${x}" y2="${padT + plotH}" stroke="var(--color-brand-red)" stroke-opacity="0.65" stroke-width="1.2" stroke-dasharray="3 3"/>`;
+          html += `<circle cx="${x}" cy="${padT + plotH}" r="2.2" fill="var(--color-brand-red)"/>`;
+          html += `<text x="${x}" y="${H - 3}" text-anchor="middle" fill="var(--color-brand-red)" font-size="9.5" font-weight="700">${co.time}</text>`;
         });
       }
 
@@ -5491,6 +5513,7 @@
         }
 
         const presetTrack = findRacePresetTrack(raceKey, b);
+        const raceCutoffs = extractRaceCutoffs(b);
         const m0 = (b.metrics && b.metrics[0]) ? b.metrics[0] : null;
         const m1 = (b.metrics && b.metrics[1]) ? b.metrics[1] : null;
         const m2 = (b.metrics && b.metrics[2]) ? b.metrics[2] : null;
@@ -5538,7 +5561,7 @@
               ${presetTrack ? `
                 <div class="race-elev-block">
                   <div class="race-elev-top">
-                    <span class="race-elev-label">Höhenprofil · &gt;10 % rot</span>
+                    <span class="race-elev-label">Höhenprofil · &gt;10 % rot${raceCutoffs.mids.length ? ' · Cut-Off gestrichelt' : ''}</span>
                     <span id="raceModalElevReadout" class="race-elev-readout"></span>
                   </div>
                   <svg id="raceModalElevSvg" class="race-elev-svg" viewBox="0 0 1080 106" preserveAspectRatio="none"></svg>
@@ -5721,7 +5744,7 @@
         const rmReadout = document.getElementById('raceModalElevReadout');
         if (rmTrack && rmSvg) {
           const distN = (b.metrics && b.metrics[0]) ? parseFloat(String(b.metrics[0].val).replace(',', '.')) : rmTrack.distKm;
-          renderRaceModalElevation(rmSvg, rmReadout, rmTrack, extractRaceVps(b), distN);
+          renderRaceModalElevation(rmSvg, rmReadout, rmTrack, extractRaceVps(b), distN, extractRaceCutoffs(b).mids);
         }
       }
 
