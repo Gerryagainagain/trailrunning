@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json" crossorigin="use-credentials">
   <link rel="stylesheet" href="tokens.css?v=12.30">
-  <link rel="stylesheet" href="styles.css?v=13.13">
+  <link rel="stylesheet" href="styles.css?v=13.14">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -3400,7 +3400,7 @@
         </svg>
         <span>Sync</span>
       </button>
-      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v13.13</button>
+      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v13.14</button>
     </div>
   </div>
 
@@ -3408,7 +3408,7 @@
 
     <!-- MASTER HEADER MIT SEGMENTED CONTROL & SYNC -->
     <header>
-      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v13.13</span></div>
+      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v13.14</span></div>
       
       <!-- NAV-PAGER: Integriert in Kopfzeile (Variante 2) -->
       <div class="season-nav-pager" id="seasonNavPager">
@@ -5500,7 +5500,7 @@
         const distHero = m0 ? (String(m0.val).replace('.', ',').replace(/,0$/, '') + 'K') : (presetTrack ? (String(presetTrack.distKm).replace('.', ',') + 'K') : '—');
         const elevHero = m1 ? (String(m1.val).replace(/\s*m$/i, '').trim() + 'M') : (presetTrack ? ('+' + presetTrack.dPlus + 'M') : '—');
         const thirdHeroHtml = b.estDuration
-          ? `<div class="race-kpi-hero" title="${b.estTooltip || 'Schätzung'}">${b.estDuration}<sup class="race-kpi-star">*</sup></div>`
+          ? `<div class="race-kpi-hero" title="${b.estTooltip || 'Schätzung'}">${b.estDuration}<span class="race-kpi-est-label">Schätzung</span></div>`
           : `<div class="race-kpi-hero">${m2 ? String(m2.val).trim() : '—'}</div>`;
 
         contentHtml = `

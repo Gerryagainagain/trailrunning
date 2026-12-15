@@ -2251,13 +2251,14 @@ body, body.clean-theme {
   color: var(--color-brand-orange);
 }
 
-.race-kpi-star {
-  font-size: 1.25rem;
+.race-kpi-est-label {
+  font-size: 0.62rem;
   font-weight: 700;
-  color: var(--color-text-secondary);
-  vertical-align: super;
-  margin-left: 2px;
-  letter-spacing: 0;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-left: 8px;
+  vertical-align: baseline;
 }
 
 .race-elev-block {
