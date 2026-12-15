@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json" crossorigin="use-credentials">
   <link rel="stylesheet" href="tokens.css?v=12.30">
-  <link rel="stylesheet" href="styles.css?v=13.11">
+  <link rel="stylesheet" href="styles.css?v=13.12">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -3400,7 +3400,7 @@
         </svg>
         <span>Sync</span>
       </button>
-      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v13.11</button>
+      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v13.12</button>
     </div>
   </div>
 
@@ -3408,7 +3408,7 @@
 
     <!-- MASTER HEADER MIT SEGMENTED CONTROL & SYNC -->
     <header>
-      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v13.11</span></div>
+      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v13.12</span></div>
       
       <!-- NAV-PAGER: Integriert in Kopfzeile (Variante 2) -->
       <div class="season-nav-pager" id="seasonNavPager">
@@ -4819,6 +4819,8 @@
           { val: '6°C', lbl: 'Bewölkt' }
         ],
         mapImg: 'assets/belgenbach_route_map.jpg?v=13.11',
+        estDuration: '4:25H',
+        estTooltip: 'Rechnerische Schätzung aus Realdaten (Limit 4h 45m · Start 09:30)',
         komootUrl: 'https://www.peak-flow.app/?rennen=79ad147d-c935-4c51-a356-6efd4af7edff',
         roadbook: [
           {
@@ -5491,75 +5493,26 @@
         }
 
         const presetTrack = findRacePresetTrack(raceKey, b);
-        const raceVps = extractRaceVps(b);
-        const raceCutoffs = extractRaceCutoffs(b);
         const m0 = (b.metrics && b.metrics[0]) ? b.metrics[0] : null;
         const m1 = (b.metrics && b.metrics[1]) ? b.metrics[1] : null;
         const m2 = (b.metrics && b.metrics[2]) ? b.metrics[2] : null;
-        const m3 = (b.metrics && b.metrics[3]) ? b.metrics[3] : null;
-        const m4 = (b.metrics && b.metrics[4]) ? b.metrics[4] : null;
 
-        const distValNum = m0 ? parseFloat(String(m0.val).replace(',', '.')) : (presetTrack ? presetTrack.distKm : 0);
-        const distHero = m0 ? (String(m0.val).replace('.', ',').replace(/\.0$/, '').replace(/,0$/, '') + 'K') : (presetTrack ? (String(presetTrack.distKm).replace('.', ',') + 'K') : '—');
+        const distHero = m0 ? (String(m0.val).replace('.', ',').replace(/,0$/, '') + 'K') : (presetTrack ? (String(presetTrack.distKm).replace('.', ',') + 'K') : '—');
         const elevHero = m1 ? (String(m1.val).replace(/\s*m$/i, '').trim() + 'M') : (presetTrack ? ('+' + presetTrack.dPlus + 'M') : '—');
-        const startHero = m2 ? String(m2.val).trim() : '—';
-        const startEyebrow = m2 ? String(m2.lbl || 'Start') : 'Start';
-        const densityStr = m3 ? (String(m3.val).replace('.', ',') + ' m/km') : (presetTrack ? (String(presetTrack.hmPerKm).replace('.', ',') + ' m/km') : '');
-        const steepPct = (presetTrack && typeof computeSteepPct === 'function') ? computeSteepPct(presetTrack) : null;
-
-        const vpStageHtml = raceVps.length ? `
-          <div class="race-stage-wrap">
-            <div class="race-stage-line">
-              <span class="race-stage-dot is-end" style="left:0%"></span>
-              ${raceVps.map(vp => {
-                const pct = Math.max(4, Math.min(96, (vp.km / Math.max(0.1, distValNum)) * 100)).toFixed(1);
-                return `<span class="race-stage-dot" style="left:${pct}%" title="${vp.label} · ${String(vp.km).replace('.', ',')}K"></span>`;
-              }).join('')}
-              <span class="race-stage-dot is-end" style="left:100%"></span>
-            </div>
-            <div class="race-stage-meta">${raceVps.map(v => String(v.km).replace('.', ',').replace(/,0$/, '')).join(' · ')}K</div>
-          </div>
-        ` : (b.subtitle ? `<div class="race-kpi-sub"><span class="dim">${b.subtitle.split('·').slice(1, 2).join('').trim() || ''}</span></div>` : '');
-
-        const elevSubParts = [];
-        if (densityStr) elevSubParts.push(densityStr);
-        if (steepPct !== null) elevSubParts.push(`<span class="dim">· ${steepPct} % steil (&gt;10 %)</span>`);
-
-        const startSubParts = [];
-        if (raceCutoffs.finish) startSubParts.push(raceCutoffs.finish);
-        const startDimParts = [];
-        if (m4 && m4.val) {
-          const v4 = String(m4.val).replace(/°c$/i, ' °C');
-          startDimParts.push(/°C/i.test(v4) ? v4 : ((m4.lbl ? m4.lbl.replace(/\s*\[Opt\.\]/i, '') + ' ' : '') + v4));
-        }
-        if (raceCutoffs.mids.length) startDimParts.push('Cut-Off ' + raceCutoffs.mids.join(' / '));
-        const startSubHtml = [
-          startSubParts.join(' · '),
-          startDimParts.length ? `<span class="dim">${startSubParts.length ? '· ' : ''}${startDimParts.join(' · ')}</span>` : ''
-        ].filter(Boolean).join(' ');
+        const thirdHeroHtml = b.estDuration
+          ? `<div class="race-kpi-hero" title="${b.estTooltip || 'Schätzung'}">${b.estDuration}<sup class="race-kpi-star">*</sup></div>`
+          : `<div class="race-kpi-hero">${m2 ? String(m2.val).trim() : '—'}</div>`;
 
         contentHtml = `
           <!-- Tab Viewport (Fixed Height: Zero jumping) -->
           <div class="briefing-tab-viewport">
-            <!-- VIEW 1: STRECKE (Variante A: Hero KPI + Flex Map + Elevation Profile) -->
+            <!-- VIEW 1: STRECKE (Minimalist 3-Figure Hero + Flex Map + Elevation Profile) -->
             <div class="briefing-tab-view view-map active">
               ${b.metrics ? `
                 <div class="race-kpi-row">
-                  <div>
-                    <div class="race-kpi-eyebrow">Distanz${raceVps.length ? ` · ${raceVps.length} VPs` : ''}</div>
-                    <div class="race-kpi-hero">${distHero}</div>
-                    ${vpStageHtml}
-                  </div>
-                  <div>
-                    <div class="race-kpi-eyebrow">Anstieg</div>
-                    <div class="race-kpi-hero is-orange">${elevHero}</div>
-                    ${elevSubParts.length ? `<div class="race-kpi-sub">${elevSubParts.join(' ')}</div>` : ''}
-                  </div>
-                  <div>
-                    <div class="race-kpi-eyebrow">${startEyebrow}</div>
-                    <div class="race-kpi-hero">${startHero}</div>
-                    ${startSubHtml ? `<div class="race-kpi-sub">${startSubHtml}</div>` : ''}
-                  </div>
+                  <div class="race-kpi-hero">${distHero}</div>
+                  <div class="race-kpi-hero is-orange">${elevHero}</div>
+                  ${thirdHeroHtml}
                 </div>
               ` : ''}
 
