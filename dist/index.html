@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json" crossorigin="use-credentials">
   <link rel="stylesheet" href="tokens.css?v=12.30">
-  <link rel="stylesheet" href="styles.css?v=13.07">
+  <link rel="stylesheet" href="styles.css?v=13.08">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -3400,7 +3400,7 @@
         </svg>
         <span>Sync</span>
       </button>
-      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v13.07</button>
+      <button type="button" class="m-version-tag" id="mobileVersionTag" onclick="forceHardReload()" aria-label="Build-Version und Hard Reload">v13.08</button>
     </div>
   </div>
 
@@ -3408,7 +3408,7 @@
 
     <!-- MASTER HEADER MIT SEGMENTED CONTROL & SYNC -->
     <header>
-      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v13.07</span></div>
+      <div class="brand-title" onclick="forceHardReload()" onkeydown="if(event.key==='Enter'||event.key===' ')forceHardReload()" role="button" tabindex="0" title="Hard Reload erzwingen (Cache leeren & neu laden)">Trailrunning 2027<span class="brand-version" id="appVersionTag">v13.08</span></div>
       
       <!-- NAV-PAGER: Integriert in Kopfzeile (Variante 2) -->
       <div class="season-nav-pager" id="seasonNavPager">
@@ -7216,7 +7216,7 @@
 
     const TRACKS_STORAGE_KEY = 'trail_compare_tracks_v1';
     const TRACKS_SEEN_KEY = 'trail_compare_seen_presets_v1';
-    const TRACKS_DEFAULT_VER_KEY = 'trail_compare_default_v2';
+    const TRACKS_DEFAULT_VER_KEY = 'trail_compare_default_v3';
     function loadStoredCompareTracks() {
       try {
         const raw = localStorage.getItem(TRACKS_STORAGE_KEY);
@@ -7235,7 +7235,7 @@
             PRESET_TRACKS.forEach(p => {
               if (!seen.includes(p.id)) {
                 seen.push(p.id);
-                if (!existingIds.has(p.id)) {
+                if (p.active && !existingIds.has(p.id)) {
                   parsed.push(Object.assign({}, p, { isPreset: false }));
                   changed = true;
                 }
@@ -7243,17 +7243,24 @@
             });
             try {
               if (!localStorage.getItem(TRACKS_DEFAULT_VER_KEY)) {
-                const presetMap = new Map(PRESET_TRACKS.map((p, idx) => [p.id, { active: p.active, idx }]));
-                parsed.forEach(t => {
-                  if (presetMap.has(t.id)) {
-                    t.active = presetMap.get(t.id).active;
+                const presetMap = new Map(PRESET_TRACKS.map((p, idx) => [p.id, { preset: p, idx }]));
+                const kept = parsed.filter(t => !presetMap.has(t.id) || presetMap.get(t.id).preset.active);
+                const keptIds = new Set(kept.map(t => t.id));
+                PRESET_TRACKS.forEach(p => {
+                  if (p.active && !keptIds.has(p.id)) {
+                    kept.push(Object.assign({}, p, { isPreset: false }));
                   }
                 });
-                parsed.sort((a, b) => {
+                kept.forEach(t => {
+                  if (presetMap.has(t.id)) t.active = true;
+                });
+                kept.sort((a, b) => {
                   const ia = presetMap.has(a.id) ? presetMap.get(a.id).idx : 999;
                   const ib = presetMap.has(b.id) ? presetMap.get(b.id).idx : 999;
                   return ia - ib;
                 });
+                parsed.length = 0;
+                kept.forEach(x => parsed.push(x));
                 localStorage.setItem(TRACKS_DEFAULT_VER_KEY, '1');
                 changed = true;
               }
@@ -7270,7 +7277,7 @@
         localStorage.setItem(TRACKS_SEEN_KEY, JSON.stringify(PRESET_TRACKS.map(p => p.id)));
         localStorage.setItem(TRACKS_DEFAULT_VER_KEY, '1');
       } catch (e5) {}
-      return PRESET_TRACKS.map(t => Object.assign({}, t, { isPreset: false }));
+      return PRESET_TRACKS.filter(t => t.active).map(t => Object.assign({}, t, { isPreset: false }));
     }
     function saveCompareTracks() {
       try {
