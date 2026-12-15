@@ -1177,10 +1177,6 @@ body, body.clean-theme {
   text-overflow: ellipsis;
   max-width: 100%;
 }
-}
-  padding: 0.2rem 0.55rem;
-  border-radius: 6px;
-}
 
 .day-pill-badge.pill-completed {
   color: var(--color-brand-green, #30D158) !important;
