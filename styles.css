@@ -2219,12 +2219,155 @@ body, body.clean-theme {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* View 1: Map & Profile (Key metrics bar is ONLY here) */
+/* View 1: Map & Profile (Variante A: Frameless Hero KPI + Flex Map + Elevation Profile) */
 .briefing-tab-view.view-map {
-  align-items: center;
+  align-items: stretch;
   justify-content: flex-start;
+  gap: 10px;
   overflow: hidden;
   height: 100%;
+}
+
+.race-kpi-row {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+  padding: 2px 2px 4px;
+}
+
+.race-kpi-eyebrow {
+  font-size: 0.60rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 4px;
+}
+
+.race-kpi-hero {
+  font-size: 2.50rem;
+  font-weight: 900;
+  line-height: 0.94;
+  letter-spacing: -0.055em;
+  font-variant-numeric: proportional-nums;
+  font-feature-settings: "pnum", "kern";
+  color: var(--color-text-white);
+}
+
+.race-kpi-hero.is-orange {
+  color: var(--color-brand-orange);
+}
+
+.race-kpi-sub {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  margin-top: 7px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.race-kpi-sub .dim {
+  color: var(--color-text-muted);
+}
+
+.race-stage-wrap {
+  margin-top: 8px;
+  max-width: 240px;
+}
+
+.race-stage-line {
+  position: relative;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  margin: 4px 3px 5px;
+}
+
+.race-stage-dot {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #111218;
+  border: 1.5px solid var(--color-text-secondary);
+}
+
+.race-stage-dot.is-end {
+  width: 5px;
+  height: 5px;
+  background: var(--color-brand-orange);
+  border-color: var(--color-brand-orange);
+}
+
+.race-stage-meta {
+  font-size: 0.65rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.race-elev-block {
+  flex: 0 0 auto;
+  padding: 2px 2px 0;
+}
+
+.race-elev-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 2px;
+  min-height: 14px;
+}
+
+.race-elev-label {
+  font-size: 0.60rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.race-elev-readout {
+  font-size: 0.68rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-secondary);
+}
+
+.race-elev-readout strong {
+  color: var(--color-text-white);
+  font-weight: 700;
+}
+
+.race-elev-svg {
+  width: 100%;
+  height: 106px;
+  display: block;
+  overflow: visible;
+}
+
+@media (max-height: 760px) {
+  .race-kpi-hero { font-size: 2.20rem; }
+  .race-elev-svg { height: 92px; }
+}
+
+@media (max-width: 768px) {
+  .race-kpi-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 16px;
+  }
+  .race-kpi-row > :first-child {
+    grid-column: 1 / -1;
+  }
+  .race-kpi-hero { font-size: 2.15rem; }
+  .briefing-tab-view.view-map .map-frame {
+    min-height: 200px;
+  }
 }
 
 .briefing-tab-view.view-map .metrics-bar-5 {
@@ -2297,9 +2440,9 @@ body, body.clean-theme {
 
 
 .briefing-tab-view.view-map .map-frame {
-  flex: 1;
-  min-height: 0;
-  max-height: calc(100% - 76px);
+  flex: 1 1 0;
+  min-height: 140px;
+  max-height: none;
   display: flex;
   width: 100%;
   align-items: center;
