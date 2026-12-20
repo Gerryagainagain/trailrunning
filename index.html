@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json" crossorigin="use-credentials">
   <link rel="stylesheet" href="tokens.css?v=12.30">
-  <link rel="stylesheet" href="styles.css?v=13.15">
+  <link rel="stylesheet" href="styles.css?v=13.16">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -3767,6 +3767,23 @@
           bg: 'linear-gradient(135deg, #2b2714, #17150a)'
         },
         {
+          id: 'straberg',
+          isTrip: false,
+          isConfirmed: true,
+          isRegistered: true,
+          raceKey: 'straberg',
+          title: '29. Straberger Crosslauf',
+          shortTitle: 'Straberger Cross',
+          date: '16.1.',
+          km: '5,75',
+          hm: '',
+          heroMetric: '5,75K',
+          subMetric: 'Straberger Cross · 14:00',
+          imageUrl: 'assets/straberg_cover.jpg',
+          bgPosition: 'center 35%',
+          bg: 'linear-gradient(135deg, #252b1a, #12170c)'
+        },
+        {
           id: 'belgenbach',
           isTrip: false,
           isConfirmed: true,
@@ -3859,6 +3876,7 @@
           id: 'ts16',
           isTrip: false,
           isConfirmed: true,
+          isRegistered: true,
           raceKey: 'ts16',
           title: 'Tschirgant Sky Run TS16',
           shortTitle: 'Tschirgant Sky Run',
@@ -3970,7 +3988,7 @@
         return '';
       }
       if (mIdx === 0) { // Jan
-        if (d === 16) return 'option'; // Option: 29. Straberger Crosslauf (5,75 km · Start 14:00)
+        if (d === 16) return 'race'; // 29. Straberger Crosslauf (5,75 km · Start 14:00 · Fest angemeldet)
         if (d >= 6 && d <= 17) return 'build-light'; // KW 1–2: Re-Aktivierung & sanfte Basis
         if (d >= 18) return 'build'; // KW 3–4: Spezifischer Aufbau
         return '';
@@ -4445,7 +4463,8 @@
         return;
       }
       if (mIdx === 0 && day === 16) {
-        keyEl.innerHTML = 'Option: Sa 16. Januar 2027 · 29. Straberger Crosslauf (5,75 km · Start 14:00 · Dormagen-Straberg) · <a href="https://www.fc-straberg.de/index.php/termine/eventdetail/39/11,12,20/29-straberger-crosslauf" target="_blank" rel="noopener noreferrer" class="option-reg-link">Infos ↗</a>';
+        keyEl.innerHTML = '16. Januar 2027 · 29. Straberger Crosslauf (5,75 km · Start 14:00 · Dormagen-Straberg · Fest angemeldet) · <a href="https://www.fc-straberg.de/index.php/termine/eventdetail/39/11,12,20/29-straberger-crosslauf" target="_blank" rel="noopener noreferrer" class="option-reg-link">Infos ↗</a>';
+        openRaceDrawer('straberg');
         return;
       }
       if (mIdx === 2 && day === 7) {
@@ -4459,7 +4478,7 @@
         return;
       }
       if (mIdx === 5 && day === 12) {
-        keyEl.innerHTML = '12. Juni 2027 · Tschirgant Sky Run TS16 (16,9 km · ~850 Hm) · <a href="https://tracedetrail.fr/en/trace/224096" target="_blank" rel="noopener noreferrer" class="option-reg-link">Trace de Trail ↗</a> · <a href="https://www.alpenvereinaktiv.com/de/tour/tschirgantskyrun-ts16/207466148/#caml=a14,1s2n7d,7t8fm9,0,0&dm=1" target="_blank" rel="noopener noreferrer" class="option-reg-link">Alpenvereinaktiv ↗</a>';
+        keyEl.innerHTML = '12. Juni 2027 · Tschirgant Sky Run TS16 (16,9 km · ~850 Hm · Fest angemeldet) · <a href="https://tracedetrail.fr/en/trace/224096" target="_blank" rel="noopener noreferrer" class="option-reg-link">Trace de Trail ↗</a> · <a href="https://www.alpenvereinaktiv.com/de/tour/tschirgantskyrun-ts16/207466148/#caml=a14,1s2n7d,7t8fm9,0,0&dm=1" target="_blank" rel="noopener noreferrer" class="option-reg-link">Alpenvereinaktiv ↗</a>';
         openRaceDrawer('ts16');
         return;
       }
@@ -4799,6 +4818,31 @@
           ]
         }
       },
+      straberg: {
+        title: '29. Straberger Crosslauf',
+        isRegistered: true,
+        subtitle: 'Samstag, 16. Januar 2027 · Dormagen-Straberg · Nordrhein Cross Cup',
+        targetPill: '5,75 km Cross · Lauf 8 · Start 14:00 Uhr',
+        organizerUrl: 'https://www.fc-straberg.de/index.php/termine/eventdetail/39/11,12,20/29-straberger-crosslauf',
+        organizerLabel: 'Offizielle Infos ↗',
+        sections: [
+          {
+            title: 'Strecke & Logistik',
+            type: 'logistics',
+            items: [
+              { label: 'Wettbewerb', val: 'Lauf 8 · 5.750 m (Männer/Frauen, U18 und älter)' },
+              { label: 'Startzeit', val: 'Samstag, 16.01.2027 · 14:00 Uhr' },
+              { label: 'Start & Ziel', val: 'Walddorfstadion FC Straberg, Mühlenbuschweg 93, 41542 Dormagen' },
+              { label: 'Serie', val: 'Nordrhein Cross Cup (LV Nordrhein)' }
+            ]
+          },
+          {
+            title: 'Einordnung Saison 2027',
+            type: 'text',
+            text: 'Früher Cross-Wettkampfreiz in der Re-Aktivierungsphase (KW 2) – sieben Wochen vor dem Belgenbach-Trail (07.03.).'
+          }
+        ]
+      },
       belgenbach: {
         title: '13. Belgenbach-Trail 2027',
         isRegistered: true,
@@ -4925,6 +4969,7 @@
       },
       ts16: {
         title: 'Tschirgant Sky Run TS16',
+        isRegistered: true,
         subtitle: 'Samstag, 12. Juni 2027 · Imst / Tirol',
         targetPill: '16,9 km · ~850 Hm D+ · Steigungsdichte 50,3 m/km',
         organizerUrl: 'https://tschirgant-sky.run/trailrun-tirol-ts16-adventure/',
@@ -5185,6 +5230,18 @@
             type: 'text',
             text: `
               <div style="display:flex; flex-direction:column; gap:12px; margin-top:0;">
+                <div style="background:rgba(255,255,255,0.04); padding:14px; border-radius:12px; border:1px solid rgba(255,255,255,0.08); cursor:pointer; transition:all 0.2s;" onclick="openRaceDrawer('straberg')">
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                      <span style="color:var(--apple-orange); font-size:11px; font-weight:800; letter-spacing:0.5px; text-transform:uppercase;">16. Januar 2027</span>
+                      <span class="badge-registered-inline">ANGEMELDET</span>
+                    </div>
+                    <span style="color:var(--apple-cyan); font-size:11px; font-weight:700;">Briefing öffnen ›</span>
+                  </div>
+                  <div style="color:#FFF; font-size:16px; font-weight:800; margin:4px 0 2px 0;">29. Straberger Crosslauf</div>
+                  <div style="color:rgba(255,255,255,0.7); font-size:13px; font-weight:600;">5,75 km Cross · Start 14:00 · Walddorfstadion Dormagen-Straberg</div>
+                </div>
+
                 <div style="background:rgba(255,255,255,0.04); padding:14px; border-radius:12px; border:1px solid rgba(255,255,255,0.08); cursor:pointer; transition:all 0.2s;" onclick="openRaceDrawer('belgenbach')">
                   <div style="display:flex; justify-content:space-between; align-items:center;">
                     <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
@@ -5214,6 +5271,7 @@
                   <div style="display:flex; justify-content:space-between; align-items:center;">
                     <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                       <span style="color:var(--apple-orange); font-size:11px; font-weight:800; letter-spacing:0.5px; text-transform:uppercase;">12. Juni 2027</span>
+                      <span class="badge-registered-inline">ANGEMELDET</span>
                       <span class="badge-utmb-inline">UTMB 20K</span>
                     </div>
                     <span style="color:var(--apple-cyan); font-size:11px; font-weight:700;">Briefing öffnen ›</span>
