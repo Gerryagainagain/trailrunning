@@ -45,6 +45,7 @@ Verbindliche Gestaltungs- und Textregeln für das gesamte Frontend (`index.html`
   - VPs und Abschnitt-Distanzen stehen oben.
   - Steilstücke `> 10 %` sind in der Kurve rot markiert.
   - Nur **Strecken-Cut-Offs** (kein Zielschluss) werden als gestrichelte rote Vertikallinie (`var(--color-brand-red)`) mit kompaktem Zeit-Label unten auf der KM-Achsen-Ebene dargestellt (inkl. Kollisionsschutz zu nahen KM-Ticks).
+- **Option-Races (kein Modal):** Reine Optionen erhalten **kein** eigenes Briefing-Modal und kein Höhenprofil; Shelf-Karte (`externalUrl`), Kalender-Statuszeile und `SAISON 2027`-Liste verlinken direkt auf `Offizielle Website ↗`.
 - **Kleine / flache Läufe (z. B. Straberg, Martinslauf):** Nutzen das kompakte Text-Modal (`sections`) ohne Streckenkarte, GPX-Profil und 3-Reiter-Navigation.
 - **Kein Modal für parkrun:** Bleibt schlank auf Tageskarte + normalem Logging-Sheet.
 
