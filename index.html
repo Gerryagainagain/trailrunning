@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json" crossorigin="use-credentials">
   <link rel="stylesheet" href="tokens.css?v=12.30">
-  <link rel="stylesheet" href="styles.css?v=13.18">
+  <link rel="stylesheet" href="styles.css?v=13.19">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -3592,7 +3592,7 @@
       <div class="race-drawer-title-wrap">
         <h2 class="race-drawer-title" id="drawerTitle">—</h2>
         <span id="drawerRegisteredBadge" class="badge-registered-inline" style="display:none;">ANGEMELDET</span>
-        <a id="drawerOrganizerLink" class="race-drawer-org-btn" target="_blank" rel="noopener noreferrer" style="display:none;">Ausschreibung ↗</a>
+        <a id="drawerOrganizerLink" class="race-drawer-org-btn" target="_blank" rel="noopener noreferrer" style="display:none;">Offizielle Website ↗</a>
       </div>
       <button class="race-drawer-close" onclick="closeRaceDrawer()" aria-label="Schließen">✕</button>
     </div>
@@ -4723,7 +4723,7 @@
         subtitle: 'Sonntag, 8. November 2026 · Düsseldorf, Unterbacher See',
         targetPill: 'SUB 58:00 · 5:48 min/km · Start 11:45 Uhr',
         organizerUrl: 'https://www.sfd.de/martinslauf/',
-        organizerLabel: 'Ausschreibung & Infos ↗',
+        organizerLabel: 'Offizielle Website ↗',
         sections: [
           {
             title: 'Strecke & Logistik',
@@ -4767,7 +4767,7 @@
         subtitle: 'Sonntag, 6. Dezember 2026 · Aegidienberg',
         targetPill: '✓ FINISHED · 2:33:30 h · 21,14 km · 429 Hm · Ø 138 bpm',
         organizerUrl: 'https://siebengebirgsmarathon.net/',
-        organizerLabel: 'Offizielle Ausschreibung ↗',
+        organizerLabel: 'Offizielle Website ↗',
         routeUrl: 'https://www.komoot.com/de-de/tour/3389646526',
         routeLabel: 'Komoot Strecken-Route ↗',
         useCockpit: true,
@@ -4824,7 +4824,7 @@
         subtitle: 'Samstag, 16. Januar 2027 · Dormagen-Straberg · Nordrhein Cross Cup',
         targetPill: '5,75 km Cross · Lauf 8 · Start 14:00 Uhr',
         organizerUrl: 'https://www.fc-straberg.de/index.php/termine/eventdetail/39/11,12,20/29-straberger-crosslauf',
-        organizerLabel: 'Offizielle Infos ↗',
+        organizerLabel: 'Offizielle Website ↗',
         sections: [
           {
             title: 'Strecke & Logistik',
@@ -4973,7 +4973,7 @@
         subtitle: 'Samstag, 12. Juni 2027 · Imst / Tirol',
         targetPill: '16,9 km · ~850 Hm D+ · Steigungsdichte 50,3 m/km',
         organizerUrl: 'https://tschirgant-sky.run/trailrun-tirol-ts16-adventure/',
-        organizerLabel: 'Offizielle Ausschreibung ↗',
+        organizerLabel: 'Offizielle Website ↗',
         routeUrl: 'https://tracedetrail.fr/en/trace/224096',
         routeLabel: 'Trace de Trail Track ↗',
         routeLinks: [
@@ -5033,7 +5033,7 @@
         subtitle: 'Sonntag, 1. August 2027 · Baraque de Fraiture / Hochardennen',
         targetPill: '[OPTION] · 15,0 km · 503 Hm D+ · Rundkurs ab Basecamp',
         organizerUrl: 'https://utha.be/de/epreuves/15km',
-        organizerLabel: 'Offizielle Ausschreibung ↗',
+        organizerLabel: 'Offizielle Website ↗',
         routeUrl: 'https://utha.be/de/epreuves/15km',
         routeLabel: 'UTHA 15KM Profil ↗',
         useCockpit: true,
@@ -5201,7 +5201,7 @@
         subtitle: 'Sonntag, 7. November 2027 · Düsseldorf, Unterbacher See',
         targetPill: '10,0 km · flach · 2026er Referenz: 58:25 min (Ø 151 bpm)',
         organizerUrl: 'https://www.sfd.de/martinslauf/',
-        organizerLabel: 'Ausschreibung & Infos ↗',
+        organizerLabel: 'Offizielle Website ↗',
         sections: [
           {
             title: 'Strecke & Logistik',
@@ -5560,7 +5560,7 @@
         if (orgLinkEl) {
           if (b.organizerUrl) {
             orgLinkEl.href = b.organizerUrl;
-            orgLinkEl.innerText = b.organizerLabel || 'Ausschreibung ↗';
+            orgLinkEl.innerText = b.organizerLabel || 'Offizielle Website ↗';
             orgLinkEl.style.display = 'inline-flex';
           } else {
             orgLinkEl.style.display = 'none';
@@ -5702,7 +5702,7 @@
         if (orgLinkEl) {
           if (b.organizerUrl) {
             orgLinkEl.href = b.organizerUrl;
-            orgLinkEl.innerText = b.organizerLabel || 'Ausschreibung ↗';
+            orgLinkEl.innerText = b.organizerLabel || 'Offizielle Website ↗';
             orgLinkEl.style.display = 'inline-flex';
           } else {
             orgLinkEl.style.display = 'none';
@@ -6959,7 +6959,7 @@
         }
 
         const orgBtnHtml = rb.organizerUrl
-          ? `<a href="${rb.organizerUrl}" target="_blank" rel="noopener noreferrer" class="s-brief-link">${rb.organizerLabel || 'Offizielle Ausschreibung & Infos ↗'}</a>`
+          ? `<a href="${rb.organizerUrl}" target="_blank" rel="noopener noreferrer" class="s-brief-link">${rb.organizerLabel || 'Offizielle Website ↗'}</a>`
           : '';
         const defaultDistVal = parseFloat(day.val) ? parseFloat(day.val).toFixed(1) : '10.0';
         const defaultDurPlaceholder = rKey === 'martinslauf' ? '58:00' : '2:30:00';
