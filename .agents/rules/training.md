@@ -1,3 +1,7 @@
+---
+trigger: always_on
+---
+
 # Trainings-, Daten- & Sportwissenschafts-Regeln
 
 Verbindliche Regeln für Trainingsplanung, Analysen, Verpflegung und Wettkampf-Auswertung im Projekt `running_guide`.

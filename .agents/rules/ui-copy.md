@@ -1,3 +1,7 @@
+---
+trigger: always_on
+---
+
 # UI-, Copy- & Design-Konventionen
 
 Verbindliche Gestaltungs- und Textregeln für das gesamte Frontend (`index.html`, `styles.css`, `tokens.css`, `app.js`).

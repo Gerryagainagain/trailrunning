@@ -1,3 +1,7 @@
+---
+trigger: always_on
+---
+
 # Verbindliche Prozeduren & Deployment-Protokoll
 
 Wiederkehrende Aufgaben werden nicht improvisiert, sondern streng nach diesen Checklisten abgearbeitet.
