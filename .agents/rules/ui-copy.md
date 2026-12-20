@@ -19,7 +19,11 @@ Verbindliche Gestaltungs- und Textregeln für das gesamte Frontend (`index.html`
   3. `Angemeldet` — orange im Kalender (`'race'`), `isConfirmed: true`, `isRegistered: true`, `ANGEMELDET`-Badge.
   - **Verbot:** Niemals Zusätze wie `Fest angemeldet` verwenden — immer nur `Angemeldet`.
 - **Kein Büro-Sprech in der UI:** Keine `Q1`–`Q4`-Labels in sichtbaren Texten; immer Monatsbereiche (`Jan – März 2027`, etc.).
-- **Datumsformat ohne führende Nullen:** `7.3.`, `16.1.`, `1.8.`, `26.–30.3.` (nie `07.03.` oder `01.08.`).
+- **Datumsformat (genau 2 Formen, immer ohne führende Nullen und ohne `2027` im laufenden Saisonjahr):**
+  - *Kompakt* (Shelf-Karten, kurze Querverweise): `7.3.`, `16.1.`, `1.8.`, `26.–30.3.` (nie `07.03.` oder `01.08.`).
+  - *Ausgeschrieben* (`SAISON 2027`-Liste, Modal-Untertitel, Kalender-Statuszeilen): `16. Januar`, `7. März`, `Samstag, 16. Januar` — **ohne** redundantes `2027`.
+  - *Jahreszahl nur bei Abweichung:* Ausschließlich für andere Jahre (z. B. 2026er Rückblicke wie `8. November 2026`, `6. Dezember 2026`) sowie in übergeordneten Kontext-Überschriften (`Trailrunning 2027`, `SAISON 2027`, `Jan – März 2027`).
+  - *Kein doppeltes Datum* in Detailzeilen (z. B. `Startzeit: 14:00 Uhr`).
 - **Reise-Karten im Shelf:** Einwort-Headlines (`Holland`, `Halle`, `Sing!`, `re:publica`, `Tirol`, `Kaub`; Ausnahme: konkrete Orts-/Hausnamen wie `Chalet du Tchession`).
 - **Organisator-Link im Modal & Kalender:** Einheitliches Label `Offizielle Website ↗` (keine Mischformen wie `Offizielle Ausschreibung ↗`, `Offizielle Infos ↗` oder `Ausschreibung & Infos ↗`).
 - **Schätzungen:** Nur nach ausdrücklicher Freigabe des Athleten; dann zwingend mit Inline-Label `SCHÄTZUNG` (nie Sternchen `*`).
