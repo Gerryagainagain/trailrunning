@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json" crossorigin="use-credentials">
   <link rel="stylesheet" href="tokens.css?v=12.30">
-  <link rel="stylesheet" href="styles.css?v=13.23">
+  <link rel="stylesheet" href="styles.css?v=13.24">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -3734,7 +3734,7 @@
       },
       2: {
         heading: 'Juli – Sept 2027',
-        keyEvent: '11. Sept · Ultra Trail Müllerthal (20,9 km · 677 Hm) · Optionen: UTHA (1.8.) & Fantômes (8.8.)',
+        keyEvent: '11. Sept · Ultra Trail Müllerthal (20,9 km · 677 Hm) · Optionen: UTHA (1.8.) & Fantômes (7.8.)',
         months: [
           { name: 'Juli', mIdx: 6, days: 31, startOffset: 3, trips: [] },
           { name: 'August', mIdx: 7, days: 31, startOffset: 6, trips: [] },
@@ -3914,14 +3914,14 @@
           bg: 'linear-gradient(135deg, #201a2b, #100d18)'
         },
         {
-          id: 'fantomes15',
+          id: 'fantomes20',
           isTrip: false,
           externalUrl: 'https://trailrun.be/trailrunbe/trail-des-fantomes/en',
-          title: 'Trail des Fantômes 15KM (Option)',
+          title: 'Trail des Fantômes 20KM (Option)',
           shortTitle: 'Fantômes (Option)',
-          date: '8.8.',
-          km: '15,0',
-          hm: '600',
+          date: '7.8.',
+          km: '19,5',
+          hm: '901',
           imageUrl: 'assets/utha_cover.webp',
           bgPosition: 'center 60%',
           bg: 'linear-gradient(135deg, #201a2b, #100d18)'
@@ -4037,7 +4037,7 @@
       }
       if (mIdx === 7) { // Aug
         if (d === 1) return 'option'; // Option: UTHA 15KM (15,0 km · 503 Hm · Baraque de Fraiture)
-        if (d === 8) return 'option'; // Option: Trail des Fantômes 15KM (15,0 km · ~600–740 Hm · La Roche-en-Ardenne)
+        if (d === 7) return 'option'; // Option: Trail des Fantômes 20KM (19,5 km · 901 Hm · La Roche-en-Ardenne)
         if (d >= 23) return 'build-light'; // Ab KW 34 (23.–31. Aug): Einstieg Höhenmeteraufbau Drachenlauf
         return ''; // 02.–22. Aug (KW 31–33): Reiner Grundlagenerhalt & Sommer (neutral)
       }
@@ -4493,8 +4493,8 @@
         keyEl.innerHTML = 'Option: 1. August · UTHA 15KM (15,0 km · 503 Hm · Rundkurs Baraque de Fraiture · Start 10:00 · Camper vor Ort) · <a href="https://utha.be/de/epreuves/15km" target="_blank" rel="noopener noreferrer" class="option-reg-link">Offizielle Website ↗</a>';
         return;
       }
-      if (mIdx === 7 && day === 8) {
-        keyEl.innerHTML = 'Option: 8. August · Trail des Fantômes 15KM (15,0 km · ~600–740 Hm · > 90 % Singletrails · La Roche / Nisramont · ~280–380 Starter · Früh buchen) · <a href="https://trailrun.be/trailrunbe/trail-des-fantomes/en" target="_blank" rel="noopener noreferrer" class="option-reg-link">Offizielle Website ↗</a>';
+      if (mIdx === 7 && day === 7) {
+        keyEl.innerHTML = 'Option: 7. August · Trail des Fantômes 20KM (19,5 km · 901 Hm · 46,3 Hm/km · > 90 % Singletrails · La Roche-en-Ardenne) · <a href="https://trailrun.be/trailrunbe/trail-des-fantomes/en" target="_blank" rel="noopener noreferrer" class="option-reg-link">Offizielle Website ↗</a>';
         return;
       }
       if (mIdx === 8 && day === 11) {
@@ -5234,11 +5234,11 @@
 
                 <div style="background:rgba(191,90,242,0.05); padding:14px; border-radius:12px; border:1px dashed var(--color-tint-purple-border, rgba(191,90,242,0.45));">
                   <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span style="color:var(--apple-purple, #E8B4F8); font-size:11px; font-weight:800; letter-spacing:0.5px; text-transform:uppercase;">8. August · Option</span>
+                    <span style="color:var(--apple-purple, #E8B4F8); font-size:11px; font-weight:800; letter-spacing:0.5px; text-transform:uppercase;">7. August · Option</span>
                     <a href="https://trailrun.be/trailrunbe/trail-des-fantomes/en" target="_blank" rel="noopener noreferrer" style="color:var(--apple-purple, #E8B4F8); font-size:11px; font-weight:700; text-decoration:underline;">Offizielle Website ↗</a>
                   </div>
-                  <div style="color:#FFF; font-size:16px; font-weight:800; margin:4px 0 2px 0;">Trail des Fantômes 15KM</div>
-                  <div style="color:rgba(255,255,255,0.7); font-size:13px; font-weight:600;">15,0 km · ~600 Hm · La Roche / Belgien</div>
+                  <div style="color:#FFF; font-size:16px; font-weight:800; margin:4px 0 2px 0;">Trail des Fantômes 20KM</div>
+                  <div style="color:rgba(255,255,255,0.7); font-size:13px; font-weight:600;">19,5 km · 901 Hm · La Roche / Belgien</div>
                 </div>
 
                 <div style="background:rgba(255,255,255,0.04); padding:14px; border-radius:12px; border:1px solid rgba(255,255,255,0.08); cursor:pointer; transition:all 0.2s;" onclick="openRaceDrawer('muellerthal')">
