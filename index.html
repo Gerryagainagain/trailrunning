@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json" crossorigin="use-credentials">
   <link rel="stylesheet" href="tokens.css?v=12.30">
-  <link rel="stylesheet" href="styles.css?v=13.17">
+  <link rel="stylesheet" href="styles.css?v=13.18">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -3988,7 +3988,7 @@
         return '';
       }
       if (mIdx === 0) { // Jan
-        if (d === 16) return 'race'; // 29. Straberger Crosslauf (5,75 km · Start 14:00 · Fest angemeldet)
+        if (d === 16) return 'race'; // 29. Straberger Crosslauf (5,75 km · Start 14:00 · Angemeldet)
         if (d >= 6 && d <= 17) return 'build-light'; // KW 1–2: Re-Aktivierung & sanfte Basis
         if (d >= 18) return 'build'; // KW 3–4: Spezifischer Aufbau
         return '';
@@ -4011,7 +4011,7 @@
         if (d <= 4) return 'build'; // KW 13: 01.–04. Apr Spezifischer Aufbau RET22 (Hügel Erkrath)
         if (d >= 5 && d <= 9) return 'build-peak'; // KW 14: 05.–09. Apr Peak-Reiz RET22 vor Sing!
         if (d >= 10 && d <= 16) return 'taper'; // 10.–16. Apr: 7-Tage-Tapering RET22 (inkl. Sing! 10.–12.04.)
-        if (d === 17) return 'race'; // 17.04.2027: Rureifel Trail RET22 (22,8 km · 851 Hm D+ · Fest angemeldet)
+        if (d === 17) return 'race'; // 17.04.2027: Rureifel Trail RET22 (22,8 km · 851 Hm D+ · Angemeldet)
         if (d === 18) return 'rekom-acute'; // Post-Race Tag: Akute Erholung RET22
         if (d >= 19 && d <= 25) return 'rekom-light'; // KW 16: Post-Race Woche Aktive Erholung RET22
         return 'build-light'; // KW 17: 26.–30. Apr Frühjahrs-Reaktivierung vor TS16-Bergblock
@@ -4463,22 +4463,22 @@
         return;
       }
       if (mIdx === 0 && day === 16) {
-        keyEl.innerHTML = '16. Januar 2027 · 29. Straberger Crosslauf (5,75 km · Start 14:00 · Dormagen-Straberg · Fest angemeldet) · <a href="https://www.fc-straberg.de/index.php/termine/eventdetail/39/11,12,20/29-straberger-crosslauf" target="_blank" rel="noopener noreferrer" class="option-reg-link">Infos ↗</a>';
+        keyEl.innerHTML = '16. Januar 2027 · 29. Straberger Crosslauf (5,75 km · Start 14:00 · Dormagen-Straberg · Angemeldet) · <a href="https://www.fc-straberg.de/index.php/termine/eventdetail/39/11,12,20/29-straberger-crosslauf" target="_blank" rel="noopener noreferrer" class="option-reg-link">Infos ↗</a>';
         openRaceDrawer('straberg');
         return;
       }
       if (mIdx === 2 && day === 7) {
-        keyEl.innerHTML = '7. März 2027 · 13. Belgenbach-Trail (30,7 km Strong-Trail de Luxe · 941 Hm · Start 09:30 · Fest angemeldet) · <a href="https://belgenbachtrail.de/" target="_blank" rel="noopener noreferrer" class="option-reg-link">Offizielle Website ↗</a>';
+        keyEl.innerHTML = '7. März 2027 · 13. Belgenbach-Trail (30,7 km Strong-Trail de Luxe · 941 Hm · Start 09:30 · Angemeldet) · <a href="https://belgenbachtrail.de/" target="_blank" rel="noopener noreferrer" class="option-reg-link">Offizielle Website ↗</a>';
         openRaceDrawer('belgenbach');
         return;
       }
       if (mIdx === 3 && day === 17) {
-        keyEl.innerHTML = '17. April 2027 · Rureifel Trail RET22 (22,8 km · 851 Hm D+ · Fest angemeldet) · <a href="https://tracedetrail.fr/fr/trace/275720" target="_blank" rel="noopener noreferrer" class="option-reg-link">Strecken-Track (Trace de Trail) ↗</a>';
+        keyEl.innerHTML = '17. April 2027 · Rureifel Trail RET22 (22,8 km · 851 Hm D+ · Angemeldet) · <a href="https://tracedetrail.fr/fr/trace/275720" target="_blank" rel="noopener noreferrer" class="option-reg-link">Strecken-Track (Trace de Trail) ↗</a>';
         openRaceDrawer('ret22');
         return;
       }
       if (mIdx === 5 && day === 12) {
-        keyEl.innerHTML = '12. Juni 2027 · Tschirgant Sky Run TS16 (16,9 km · ~850 Hm · Fest angemeldet) · <a href="https://tracedetrail.fr/en/trace/224096" target="_blank" rel="noopener noreferrer" class="option-reg-link">Trace de Trail ↗</a> · <a href="https://www.alpenvereinaktiv.com/de/tour/tschirgantskyrun-ts16/207466148/#caml=a14,1s2n7d,7t8fm9,0,0&dm=1" target="_blank" rel="noopener noreferrer" class="option-reg-link">Alpenvereinaktiv ↗</a>';
+        keyEl.innerHTML = '12. Juni 2027 · Tschirgant Sky Run TS16 (16,9 km · ~850 Hm · Angemeldet) · <a href="https://tracedetrail.fr/en/trace/224096" target="_blank" rel="noopener noreferrer" class="option-reg-link">Trace de Trail ↗</a> · <a href="https://www.alpenvereinaktiv.com/de/tour/tschirgantskyrun-ts16/207466148/#caml=a14,1s2n7d,7t8fm9,0,0&dm=1" target="_blank" rel="noopener noreferrer" class="option-reg-link">Alpenvereinaktiv ↗</a>';
         openRaceDrawer('ts16');
         return;
       }
