@@ -87,6 +87,23 @@ const kwMap = {
 };
 
 const defaultInitialRuns = [
+  // KW 52 (Wiedereinstieg nach Laufpause)
+  {
+    id: 1797930000000,
+    kw: 52,
+    date: '22.12.2026',
+    dayDate: '22.12',
+    dist: 4.3,
+    distMeters: 4300,
+    hm: 27,
+    duration: '00:33:31',
+    hr: 116,
+    pace: '7:48',
+    type: 'laufen',
+    isErsatz: false,
+    tag: 'Easy Einlaufen',
+    notes: 'Geloggt: 4.3 km in 33:31 min · Pace 7:48 min/km · Ø 116 bpm · 27 Hm'
+  },
   // KW 50 (Lockeres Wandern in der Laufpause)
   {
     id: 1797081800000,

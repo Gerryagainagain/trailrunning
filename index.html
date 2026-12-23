@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json" crossorigin="use-credentials">
   <link rel="stylesheet" href="tokens.css?v=12.30">
-  <link rel="stylesheet" href="styles.css?v=13.26">
+  <link rel="stylesheet" href="styles.css?v=13.27">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -5882,19 +5882,19 @@
         ]
       },
       52: {
-        title: 'KW 52 • Feiertage & Wiedereinstieg',
-        shortTitle: 'Feiertage',
+        title: 'KW 52 • Wiedereinstieg',
+        shortTitle: 'Wiedereinstieg',
         dates: '21. – 27. Dezember 2026',
-        benchmark: '9,0 km',
+        benchmark: '9,3 km',
         benchmarkType: 'green',
-        summary: 'Mo 21.12. Ende der Laufpause · Di 22.12. 4 km Easy-Wiedereinstieg (< 118 bpm) · Sa 26.12. 5 km optional (Volksgarten parkrun).',
+        summary: 'Mo 21.12. Ende der Laufpause · Di 22.12. 4,3 km Easy-Wiedereinstieg (116 bpm) · Fr 25.12. 5 km locker GA1.',
         days: [
           { d: 'MON 21.12', val: '—', tag: 'Laufpause', sub: 'Letzter Pausentag' },
-          { d: 'DIE 22.12', val: '4.0', unit: 'KM', tag: 'Easy Einlaufen', sub: 'Locker GA1 < 118 bpm' },
+          { d: 'DIE 22.12', val: '4.3', unit: 'KM', tag: 'Easy Einlaufen', sub: 'Locker GA1 < 118 bpm' },
           { d: 'MIT 23.12', val: '—', tag: 'Ruhe', sub: 'Erholung nach Wiedereinstieg' },
-          { d: 'DON 24.12', val: '—', tag: 'Heiligabend', sub: 'Familienzeit' },
-          { d: 'FRE 25.12', val: '—', tag: 'Ruhe', sub: '1. Feiertag' },
-          { d: 'SAM 26.12', val: '5.0', unit: 'KM', tag: 'Optional: parkrun', sub: '2. Feiertag · Volksgarten 09:00' },
+          { d: 'DON 24.12', val: '—', tag: 'Ruhe', sub: 'Erholung' },
+          { d: 'FRE 25.12', val: '5.0', unit: 'KM', tag: 'Locker GA1', sub: 'Ruhig < 118 bpm' },
+          { d: 'SAM 26.12', val: '—', tag: 'Ruhe', sub: 'Erholung' },
           { d: 'SON 27.12', val: '—', tag: 'Ruhe', sub: 'Jahresausklang' }
         ]
       }
@@ -6190,6 +6190,22 @@
     const SEASON_YEAR = 2026;
 
     const seedDefaultRuns = [
+      {
+        id: 1797930000000,
+        kw: 52,
+        date: "22.12.2026",
+        dayDate: "22.12",
+        dist: 4.3,
+        distMeters: 4300,
+        hm: 27,
+        duration: "00:33:31",
+        hr: 116,
+        pace: "7:48",
+        type: "laufen",
+        isErsatz: false,
+        tag: "Easy Einlaufen",
+        notes: "Geloggt: 4.3 km in 33:31 min · Pace 7:48 min/km · Ø 116 bpm · 27 Hm"
+      },
       {
         id: 1797081800000,
         kw: 50,
