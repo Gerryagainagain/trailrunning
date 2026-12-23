@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json" crossorigin="use-credentials">
   <link rel="stylesheet" href="tokens.css?v=12.30">
-  <link rel="stylesheet" href="styles.css?v=13.28">
+  <link rel="stylesheet" href="styles.css?v=13.29">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -5952,24 +5952,35 @@
       }
     }
 
+    function getWeekBaseSig(kwNum) {
+      const w = weeksData[kwNum];
+      return w && w.days ? JSON.stringify(w.days) : '';
+    }
+
     function getEffectiveWeekDays(kwNum) {
       const w = weeksData[kwNum];
       if (!w || !w.days) return [];
       const overrides = loadScheduleOverrides();
-      const kwOverrides = overrides[kwNum];
-      if (Array.isArray(kwOverrides) && kwOverrides.length === w.days.length) {
+      const kwEntry = overrides[kwNum];
+      const baseSig = getWeekBaseSig(kwNum);
+      if (kwEntry && !Array.isArray(kwEntry) && kwEntry.baseSig === baseSig && Array.isArray(kwEntry.days) && kwEntry.days.length === w.days.length) {
         // Guarantee slot dates (d) remain immutable for calendar alignment
-        return kwOverrides.map((day, idx) => ({
+        return kwEntry.days.map((day, idx) => ({
           ...day,
           d: w.days[idx].d
         }));
+      }
+      if (kwEntry) {
+        delete overrides[kwNum];
+        saveScheduleOverrides(overrides);
       }
       return w.days;
     }
 
     function hasWeekOverride(kwNum) {
       const overrides = loadScheduleOverrides();
-      return Array.isArray(overrides[kwNum]);
+      const kwEntry = overrides[kwNum];
+      return Boolean(kwEntry && !Array.isArray(kwEntry) && kwEntry.baseSig === getWeekBaseSig(kwNum) && Array.isArray(kwEntry.days));
     }
 
     function resetWeekSchedule(kwNum) {
@@ -5993,7 +6004,7 @@
       current[idxB] = { d: originalDays[idxB].d, ...contentA };
 
       const overrides = loadScheduleOverrides();
-      overrides[kwNum] = current;
+      overrides[kwNum] = { baseSig: getWeekBaseSig(kwNum), days: current };
       saveScheduleOverrides(overrides);
 
       switchWeek(kwNum);
