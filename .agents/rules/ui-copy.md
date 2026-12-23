@@ -18,6 +18,7 @@ Verbindliche Gestaltungs- und Textregeln für das gesamte Frontend (`index.html`
   2. Geplant — orange im Kalender (`'race'`), `isConfirmed: true`, ohne `ANGEMELDET`-Badge.
   3. `Angemeldet` — orange im Kalender (`'race'`), `isConfirmed: true`, `isRegistered: true`, `ANGEMELDET`-Badge.
   - **Verbot:** Niemals Zusätze wie `Fest angemeldet` verwenden — immer nur `Angemeldet`.
+- **Keine Feiertags-Texte auf Trainingswochenkarten:** Auf Wochen- und Tageskarten (`weeksData`) keine Feiertags-Bezeichnungen wie `Heiligabend`, `1./2. Feiertag`, `Silvester` oder `Neujahr` verwenden (gelbe Feiertags-Micro-Dots im Jahreskalender 2027 bleiben unberührt).
 - **Kein Büro-Sprech in der UI:** Keine `Q1`–`Q4`-Labels in sichtbaren Texten; immer Monatsbereiche (`Jan – März 2027`, etc.).
 - **Datumsformat (genau 2 Formen, immer ohne führende Nullen und ohne `2027` im laufenden Saisonjahr):**
   - *Kompakt* (Shelf-Karten, kurze Querverweise): `7.3.`, `16.1.`, `1.8.`, `26.–30.3.` (nie `07.03.` oder `01.08.`).
