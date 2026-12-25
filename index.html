@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json" crossorigin="use-credentials">
   <link rel="stylesheet" href="tokens.css?v=12.30">
-  <link rel="stylesheet" href="styles.css?v=13.29">
+  <link rel="stylesheet" href="styles.css?v=13.30">
   <style>
     /* ==========================================================================
        APPLE HIG & DESIGN.md HARMONIZED MASTER SPECIFICATION
@@ -5889,15 +5889,15 @@
         title: 'KW 52 • Wiedereinstieg',
         shortTitle: 'Wiedereinstieg',
         dates: '21. – 27. Dezember 2026',
-        benchmark: '9,3 km',
+        benchmark: '10,3 km',
         benchmarkType: 'green',
-        summary: 'Mo 21.12. Ende der Laufpause · Di 22.12. 4,3 km Easy-Wiedereinstieg (116 bpm) · Fr 25.12. 5 km locker GA1.',
+        summary: 'Mo 21.12. Ende der Laufpause · Di 22.12. 4,3 km (116 bpm) · Fr 25.12. 6,0 km in 45:00 min (129 bpm · 29 Hm).',
         days: [
           { d: 'MON 21.12', val: '—', tag: 'Laufpause', sub: 'Letzter Pausentag' },
           { d: 'DIE 22.12', val: '4.3', unit: 'KM', tag: 'Easy Einlaufen', sub: 'Locker GA1 < 118 bpm' },
           { d: 'MIT 23.12', val: '—', tag: 'Ruhe', sub: 'Erholung nach Wiedereinstieg' },
           { d: 'DON 24.12', val: '—', tag: 'Ruhe', sub: 'Erholung' },
-          { d: 'FRE 25.12', val: '5.0', unit: 'KM', tag: 'Locker GA1', sub: 'Ruhig < 118 bpm' },
+          { d: 'FRE 25.12', val: '6.0', unit: 'KM', tag: 'Locker GA1', sub: '6,0 km · 45:00 · 129 bpm' },
           { d: 'SAM 26.12', val: '—', tag: 'Ruhe', sub: 'Erholung' },
           { d: 'SON 27.12', val: '—', tag: 'Ruhe', sub: 'Jahresausklang' }
         ]
@@ -6222,6 +6222,22 @@
     const SEASON_YEAR = 2026;
 
     const seedDefaultRuns = [
+      {
+        id: 1798200000000,
+        kw: 52,
+        date: "25.12.2026",
+        dayDate: "25.12",
+        dist: 6.0,
+        distMeters: 6000,
+        hm: 29,
+        duration: "00:45:00",
+        hr: 129,
+        pace: "7:30",
+        type: "laufen",
+        isErsatz: false,
+        tag: "Locker GA1",
+        notes: "Geloggt: 6.0 km in 45:00 min · Pace 7:30 min/km · Ø 129 bpm · 29 Hm"
+      },
       {
         id: 1797930000000,
         kw: 52,

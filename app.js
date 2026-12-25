@@ -87,6 +87,23 @@ const kwMap = {
 };
 
 const defaultInitialRuns = [
+  // KW 52 (Wiedereinstieg Fr 25.12.)
+  {
+    id: 1798200000000,
+    kw: 52,
+    date: '25.12.2026',
+    dayDate: '25.12',
+    dist: 6.0,
+    distMeters: 6000,
+    hm: 29,
+    duration: '00:45:00',
+    hr: 129,
+    pace: '7:30',
+    type: 'laufen',
+    isErsatz: false,
+    tag: 'Locker GA1',
+    notes: 'Geloggt: 6.0 km in 45:00 min · Pace 7:30 min/km · Ø 129 bpm · 29 Hm'
+  },
   // KW 52 (Wiedereinstieg nach Laufpause)
   {
     id: 1797930000000,
