@@ -96,13 +96,13 @@ const defaultInitialRuns = [
     dist: 6.0,
     distMeters: 6000,
     hm: 29,
-    duration: '00:59:00',
-    hr: 119,
-    pace: '9:50',
+    duration: '00:50:59',
+    hr: 118,
+    pace: '8:30',
     type: 'laufen',
     isErsatz: false,
     tag: 'Locker GA1',
-    notes: 'Geloggt: 6.0 km in 59:00 min · Pace 9:50 min/km · Ø 119 bpm · 29 Hm (Rhein)'
+    notes: 'Geloggt: 6.0 km in 50:59 min · Pace 8:30 min/km · Ø 118 bpm · 29 Hm (Rhein)'
   },
   // KW 52 (Wiedereinstieg Fr 25.12.)
   {
