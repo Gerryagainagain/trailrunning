@@ -87,6 +87,23 @@ const kwMap = {
 };
 
 const defaultInitialRuns = [
+  // KW 53 (Locker GA1 Rhein Mo 28.12.)
+  {
+    id: 1798450000000,
+    kw: 53,
+    date: '28.12.2026',
+    dayDate: '28.12',
+    dist: 6.0,
+    distMeters: 6000,
+    hm: 29,
+    duration: '00:59:00',
+    hr: 119,
+    pace: '9:50',
+    type: 'laufen',
+    isErsatz: false,
+    tag: 'Locker GA1',
+    notes: 'Geloggt: 6.0 km in 59:00 min · Pace 9:50 min/km · Ø 119 bpm · 29 Hm (Rhein)'
+  },
   // KW 52 (Wiedereinstieg Fr 25.12.)
   {
     id: 1798200000000,
